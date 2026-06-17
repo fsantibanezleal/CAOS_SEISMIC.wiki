@@ -13,13 +13,35 @@
 **Methodology & History**
 - [[Methodology-History]]
 
-**Models**
-- [[Models-Classical]]
-- [[Models-ML]]
+**Classical models**
+- [[Models-Classical]] · index
+- [[Gutenberg-Richter-Law]]
+- [[Omori-Utsu-Law]]
+- [[ETAS-Model]]
+- [[Reasenberg-Jones-Model]]
+- [[STEP-Model]]
+- [[EEPAS-Model]]
+- [[Smoothed-Seismicity]]
+- [[Brownian-Passage-Time]]
+- [[Rate-and-State-and-Coulomb]]
+
+**ML & analytical methods**
+- [[Models-ML]] · index
+- [[Temporal-Point-Processes]]
+- [[RMTPP]]
+- [[Neural-Hawkes-Process]]
+- [[Transformer-Hawkes-Process]]
+- [[RECAST-and-FERN]]
+- [[CNN-Spatial-Models]]
+- [[Graph-and-Recurrent-Networks]]
+- [[Detection-vs-Forecasting]]
+
+**Models employed**
 - [[Models-Employed]]
 
 **Data**
 - [[Data-Sources]]
+- [[Data-Types-and-Features]]
 
 **Architecture**
 - [[Technical-Architecture]]
@@ -31,5 +53,6 @@
 **Progress**
 - [[Changelog-and-Progress]]
 
-**Glossary**
+**Reference**
+- [[References]]
 - [[Glossary]]

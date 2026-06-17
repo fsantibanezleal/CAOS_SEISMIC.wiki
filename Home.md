@@ -77,6 +77,11 @@ flow.
 
 ## Table of contents
 
+This wiki is structured into deep, single-topic sub-pages. Each model and method has its own page —
+intuition and history, governing equations (with derivation), assumptions, parameter estimation,
+strengths and limitations, its role in operational forecasting, a worked illustration, and a
+References section with DOIs. The two **index** pages link the sub-pages with one-line summaries.
+
 ### Overview
 - **[[Home]]** — this page: what CAOS_SEISMIC is and is not, the creed, the thesis.
 - **[[Honest-Limits]]** — the epistemics: why prediction is impossible, the absolute-vs-relative
@@ -86,19 +91,37 @@ flow.
 - **[[Methodology-History]]** — the scientific methodology, the project's design decisions, and
   how the deep-research synthesis became the authoritative spec.
 
-### Models
-- **[[Models-Classical]]** — the analytical, physics-informed and statistical baseline:
-  Gutenberg–Richter, Omori–Utsu, ETAS, Reasenberg–Jones, STEP, EEPAS, smoothed seismicity,
-  BPT/renewal, and rate-and-state + Coulomb stress, each with its governing equation and reference.
-- **[[Models-ML]]** — temporal point processes, neural TPPs (RECAST, FERN), the honest
-  ML-vs-ETAS verdict (EarthquakeNPP, 2026), the DeVries cautionary tale, and "detection is not
-  forecasting."
+### Classical models
+- **[[Models-Classical]]** — *index* of the analytical, physics-informed and statistical baseline.
+- **[[Gutenberg-Richter-Law]]** — the frequency–magnitude relation; the magnitude term of every forecast.
+- **[[Omori-Utsu-Law]]** — the modified Omori aftershock-decay law and its productivity.
+- **[[ETAS-Model]]** — the Epidemic-Type Aftershock Sequence; the de-facto operational baseline to beat.
+- **[[Reasenberg-Jones-Model]]** — the original operational next-day aftershock-probability model.
+- **[[STEP-Model]]** — Short-Term Earthquake Probability; the production daily-map reference shape.
+- **[[EEPAS-Model]]** — Every Earthquake a Precursor According to Scale; the medium-term scaling model.
+- **[[Smoothed-Seismicity]]** — the time-independent spatial background $\mu(x,y)$ and mandatory null.
+- **[[Brownian-Passage-Time]]** — the BPT renewal model for long-term fault recurrence.
+- **[[Rate-and-State-and-Coulomb]]** — the mechanistic stress-transfer layer (Dieterich, $\Delta$CFS).
+
+### ML & analytical methods
+- **[[Models-ML]]** — *index* of the analytical / machine-learning model family and the honest verdict.
+- **[[Temporal-Point-Processes]]** — the unifying conditional-intensity framework behind every model.
+- **[[RMTPP]]** — Recurrent Marked Temporal Point Process; the first neural TPP.
+- **[[Neural-Hawkes-Process]]** — the continuous-time LSTM self-modulating point process.
+- **[[Transformer-Hawkes-Process]]** — attention-based TPPs (THP / self-attentive Hawkes).
+- **[[RECAST-and-FERN]]** — the two neural TPPs built specifically for earthquakes.
+- **[[CNN-Spatial-Models]]** — CNN spatial forecasting and the DeVries (2018) cautionary tale.
+- **[[Graph-and-Recurrent-Networks]]** — GNN/RNN/LSTM approaches and where they fit.
+- **[[Detection-vs-Forecasting]]** — the hard line: detection is not forecasting.
+
+### Models employed
 - **[[Models-Employed]]** — the models CAOS_SEISMIC actually runs: the ETAS reference + smoothed
   Poisson null, the tiled global conditioning by tectonic regime, and the gated neural challenger.
 
 ### Data
 - **[[Data-Sources]]** — the catalog spine and regional networks, the long-term homogeneous
   anchor, mechanism and geophysical enrichers, the tidal covariate, licensing, and attribution.
+- **[[Data-Types-and-Features]]** — the catalog schema, derived features, and the hygiene order.
 
 ### Architecture
 - **[[Technical-Architecture]]** — the deploy architecture: GPU-laptop compute, git-as-data
@@ -114,7 +137,8 @@ flow.
 ### Progress
 - **[[Changelog-and-Progress]]** — the project history, phases, releases, and current status.
 
-### Glossary
+### Reference
+- **[[References]]** — the consolidated, deduplicated bibliography (every citation, with DOIs).
 - **[[Glossary]]** — precise, sourced definitions of every domain term used across the project.
 
 ---
