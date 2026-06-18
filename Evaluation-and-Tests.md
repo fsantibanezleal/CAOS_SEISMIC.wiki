@@ -788,6 +788,46 @@ These stay in the product framing — they are part of being trustworthy:
 
 ---
 
+## 16b. Real results (live, first published 2026-06) — every model, honest failures included
+
+These are the **real, leakage-free** numbers produced by the harness above and rendered live on the
+[Back-analysis page](https://seismic.fasl-work.com) (not a sample). Full provenance and the justification
+for every modelling change are in the repository
+[experiment register](https://github.com/fsantibanezleal/CAOS_SEISMIC/blob/main/docs/experiments.md).
+
+**Model + catalog.** Regime-tiled ETAS, **195 ETAS tiles**, b = 1.337, M_c = 5.35, fit on **97,230 real
+events** (USGS ComCat, 1990–2026, M ≥ 4.5; Scordilis-2006 Mw homogenization). The N-test is **not yet
+passed** (the forecast count needs calibrating) — surfaced, not hidden.
+
+**Pseudo-prospective back-analysis** (60-day window, 8 views, IGPE vs the Poisson null, in nats):
+
+| Result | Value | Reading |
+|---|---|---|
+| Global whole-Earth field vs null (1 d) | **+0.0835** | the global context contribution — higher than any single country (aggregated worldwide triggering) |
+| High − low seismicity gap (1 d) | **+0.0184** | skill concentrates in active zones — the measured bias (Japan leads at +0.072; low-seismicity interiors ≈ 0) |
+| Context channel (neural) | **≈ 0** | by construction until geodetic/stress covariates are wired — consistent with the field (no NPP beats ETAS prospectively as of 2026) |
+
+**Multi-model benchmark** (single-window leakage-free IGPE vs the null; *every* model, including ones we
+do **not** ship):
+
+| View | obs | ETAS | Ensemble | Reasenberg–Jones |
+|---|---:|---:|---:|---:|
+| Global | 248 | **+3.712** | +2.795 | −0.025 |
+| Chile | 11 | **+0.036** | −0.061 | −0.182 |
+| Japan | 5 | −0.081 | −0.013 | −0.438 |
+
+**Honest finding.** ETAS is the best single model; the **naive equal-weight ensemble underperforms ETAS**
+because averaging in the null and the weak Reasenberg–Jones dilutes the triggering signal that *is* the
+skill. This matches the literature (ensembles help only when **score-weighted with strong members**;
+Marzocchi-Zechar-Jordan 2012, Herrmann & Marzocchi 2023), so we do **not** ship the naive ensemble — the
+next lever is score-weighted stacking of ETAS variants. The full cited evidence base is in
+[improvement-evidence](https://github.com/fsantibanezleal/CAOS_SEISMIC/blob/main/docs/improvement-evidence.md).
+
+> Reported honestly: negative and zero results are kept. A model that does not beat its baseline is shown
+> as such; that is the entire point of the CSEP discipline above.
+
+---
+
 ## 17. References
 
 1. Field, E. H. (2007). Overview of the Working Group for the Development of RELM. *SRL*,
