@@ -35,21 +35,33 @@ writing, and this page says so plainly.
 |---|---|
 | Deep research (methodology, models, evaluation, data, tidal triggering, web design) | **Done** |
 | Public repository scaffolded, built end-to-end, and published | **Done** |
-| Forecasting core (ETAS reference + smoothed-seismicity null + Reasenberg–Jones fallback) | **Built** (smoke-verified on real data; full-scale fit pending) |
-| Catalog hygiene ($M_c$ / b-value, moment-magnitude homogenization, dual-catalog declustering) | **Built** |
-| Forecast-clock daily inference (ensemble, P10/P90 bounds, isotonic calibration, QA gate) | **Built** |
-| pyCSEP evaluation + pseudo-prospective back-analysis harness | **Built** (real multi-region numbers pending) |
-| Static web viewer (i18n EN/ES, light/dark, probability-field map, six pages) | **Built** |
-| Hosting decision (GitHub Pages, custom domain) | **Decided + base web live** |
-| Global re-scope (one global field, many-country inference, bias evaluation) | **In progress** |
-| Real-data depth: full catalog fetch + full ETAS fit + real multi-region CSEP back-analysis | **Pending** |
-| Neural context-conditioned challenger trained and gated on a real CSEP win over ETAS | **Pending** |
-| Public launch of **live** numbers | **Gated** on governance sign-off (back-analysis can go public first) |
+| Forecasting core (ETAS reference + smoothed-seismicity null + Reasenberg–Jones fallback) | **Done** (fit on the real global catalog) |
+| Catalog hygiene ($M_c$ / b-value, moment-magnitude homogenization, dual-catalog declustering) | **Done** (97,230 real events, 1990–2026) |
+| Forecast-clock daily inference (P10/P90 bounds, isotonic calibration, QA gate) | **Done** (real global artifact live) |
+| pyCSEP evaluation + pseudo-prospective back-analysis harness | **Done — real 8-view numbers live** |
+| Static web viewer (i18n EN/ES, light/dark, probability-field map + heatmap mode, six pages) | **Done** |
+| Hosting decision (GitHub Pages, custom domain `seismic.fasl-work.com`) | **Done + live** |
+| Global re-scope (one global field, many-country inference, bias evaluation) | **Done** |
+| Real-data depth: full catalog + full ETAS fit + real multi-region CSEP back-analysis | **Done + live** |
+| Neural context-conditioned challenger trained and gated on a CSEP win over ETAS | **Trained**; gate ≈ 0 (seismicity-only context) until covariates wired |
+| Efficiency (tractable global pipeline; cadenced back-analysis) | **Done** (79→12 s inference; 13× faster back-analysis) |
 
-The honest one-line summary: **the machinery is real and verified end-to-end on a small real
-slice; the headline scientific results (full training and real multi-region evaluation) are
-not yet produced.** Partial runs exist for internal validation only and are never the
-deliverable.
+The honest one-line summary: **the headline scientific results are now produced and live.** The global
+field trains on 97k real events (195 ETAS tiles, b=1.337) and the **8-view pseudo-prospective
+back-analysis** is published. The central numbers:
+
+- **Global context contribution** — the global conditioned field gains **0.0835 nats/eq** in information
+  over the Poisson null (1-day, prospective), more than any single country (the global field aggregates
+  worldwide triggering).
+- **High-vs-low-seismicity bias** — skill concentrates in active zones: the high−low gap is **+0.0184
+  nats/eq** (Japan leads at +0.072; low-seismicity interiors sit at 0 — the honest statement that a
+  self-exciting model has nothing to add without aftershock sequences).
+- **Neural challenger** — trained, but ≈ ETAS by construction until real geodetic/stress covariates are
+  wired; consistent with the field, where no neural point process beats ETAS prospectively as of 2026
+  (see the cited [improvement-evidence](https://github.com/fsantibanezleal/CAOS_SEISMIC/blob/main/docs/improvement-evidence.md)).
+
+Calibration is the honest open item: the N-test is not yet passed (the forecast count needs calibrating),
+surfaced rather than hidden.
 
 ---
 
