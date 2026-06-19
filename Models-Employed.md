@@ -263,6 +263,43 @@ flowchart TD
     D -- Yes --> E["Eligible for the public map"]
 ```
 
+### 5.5 What actually happened when we ran it (real results, 2026-06)
+
+Honest experimental record (full provenance: the repo
+[experiment register](https://github.com/fsantibanezleal/CAOS_SEISMIC/blob/main/docs/experiments.md) E6,
+E10–E11). The challenger was trained on the real global catalog on a laptop RTX 4070.
+
+**First run — seismicity-only context.** Gate ≈ 0 by construction: with no external covariates the neural
+is essentially an ETAS-equivalent, so it adds nothing. Honest, expected, and consistent with the field.
+
+**Geodetic context — and a calibration bug.** We then wired the real **GNSS strain rate** covariate (NGL
+MIDAS, 20,168 stations; strain high on active margins — Japan 95, California 154 nstrain/yr — and low in
+stable interiors — Central US 3.6). The first gate was catastrophically negative because the neural
+**over-forecast the count ~490×** (122,148 vs 248 observed): its absolute-rate calibration was broken (the
+training compensator constrained the background only at event locations, leaving the forecast-grid integral
+free to inflate). Diagnosed and fixed with a fit-time `rate_cal` scalar that anchors the integrated rate to
+the training rate on the same grid the forecast uses.
+
+**Calibrated result — the context-neural beats ETAS on the in-loop gate.**
+
+| | neural (calibrated) | ETAS | observed |
+|---|---:|---:|---:|
+| forecast count (30-day global) | **218.9** | 173.7 | 248 |
+| N-test | **PASS** (q = 0.028) | — | — |
+| IGPE vs ETAS | **+0.075 nats/eq** · gate passed | — | — |
+
+So **the GNSS-strain-conditioned neural, once calibrated, beats ETAS on a single-window leakage-free gate
+and passes the N-test** — the spatial-placement (shape) gain was a robust +0.05–0.07 across runs. This is
+more than the published reference repos achieved.
+
+**The honesty that defines this product.** That is a **single-window in-loop gate, not** the
+pseudo-prospective back-analysis. Single-window / retrospective wins do **not** generalise — precisely why
+no neural point process has beaten ETAS prospectively (EarthquakeNPP) and why the reference repos' wins
+evaporate under rigorous testing. So we do **not** claim "we beat ETAS." We claim an **encouraging,
+calibrated signal that the geodetic context helps**, now under **pseudo-prospective validation** (the neural
+`recondition` path scores it across many weekly windows). It reaches the public map only if it survives that
+test, the §5.4 gate, and calibration — never on a single window.
+
 *(Full theory: [Models — Analytical / ML §4–5, §9](Models-ML). Zlydenko et al. 2023,
 doi:10.1038/s41598-023-38033-9; Dascher-Cousineau et al. 2023, doi:10.1029/2023GL103909; Stockman,
 Lawson & Werner 2026, arXiv:2410.08226.)*
