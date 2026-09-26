@@ -1,4 +1,4 @@
-# Models — Analytical / ML Approaches (index)
+# Models: Analytical / ML Approaches (index)
 
 > A rigorous, skeptical survey of the analytical and machine-learning model family relevant to a
 > *conditional probabilistic seismic forecasting* product. This page is an **index**: each method
@@ -8,7 +8,7 @@
 
 **The verdict, stated up front (honesty over hype).** As of 2026, **no machine-learning model has
 been shown to reliably beat a well-fit ETAS for short-term earthquake forecasting under fair,
-prospective, CSEP-style testing.** This is not a vibe — it is the explicit conclusion of the most
+prospective, CSEP-style testing.** This is not a vibe, it is the explicit conclusion of the most
 rigorous benchmark to date (EarthquakeNPP; see [[RECAST-and-FERN]] and [[Detection-vs-Forecasting]]).
 ML *does* add genuine value, but in specific, honest places: better catalogs upstream (detection),
 multivariate covariate ingestion, learned spatial anisotropy, and inference speed. This is why the
@@ -20,8 +20,8 @@ model gated as a challenger that must beat ETAS in our own prospective [[Evaluat
 
 ## The forecasting target (shared by every method)
 
-A seismicity catalog is a realization of a **marked spatio-temporal point process**. Every method —
-statistical or neural — is ultimately estimating the **conditional intensity function**
+A seismicity catalog is a realization of a **marked spatio-temporal point process**. Every method, 
+statistical or neural, is ultimately estimating the **conditional intensity function**
 $\lambda^*(t,x,y,m \mid \mathcal{H}_t)$, the instantaneous expected rate of events given history.
 The log-likelihood over $[0,T]$,
 
@@ -29,7 +29,7 @@ $$\log \mathcal{L} = \sum_{i=1}^{n} \log \lambda^*(t_i) \;-\; \int_0^T \lambda^*
 
 contains a **compensator / survival** term (the integral) that makes a model *probabilistic and
 calibratable* rather than a regressor. A forecasting system that does not evaluate this term is not
-doing point-process forecasting — the structural root of most ML-forecasting failures. The full
+doing point-process forecasting, the structural root of most ML-forecasting failures. The full
 treatment is in [[Temporal-Point-Processes]].
 
 ```mermaid
@@ -51,25 +51,25 @@ flowchart TD
 
 ---
 
-## The methods — one line each
+## The methods: one line each
 
-- **[[Temporal-Point-Processes]]** — the unifying framework: conditional intensity $\lambda^*$, the
+- **[[Temporal-Point-Processes]]**: the unifying framework: conditional intensity $\lambda^*$, the
   compensator, the log-likelihood, thinning/simulation, and residual analysis. Every other method is
   a special case.
-- **[[RMTPP]]** — Recurrent Marked Temporal Point Process (Du et al., 2016): the first neural TPP, an
+- **[[RMTPP]]**: Recurrent Marked Temporal Point Process (Du et al., 2016): the first neural TPP, an
   RNN that embeds event history into a vector and parameterizes the intensity.
-- **[[Neural-Hawkes-Process]]** — Mei & Eisner (2017): a continuous-time LSTM whose hidden state
+- **[[Neural-Hawkes-Process]]**: Mei & Eisner (2017): a continuous-time LSTM whose hidden state
   decays between events, generalizing the Hawkes self-excitation to learned, non-additive dynamics.
-- **[[Transformer-Hawkes-Process]]** — Zuo et al. (2020) and self-attentive Hawkes: attention over
+- **[[Transformer-Hawkes-Process]]**: Zuo et al. (2020) and self-attentive Hawkes: attention over
   the event history for long-range dependencies, with the same likelihood/compensator machinery.
-- **[[RECAST-and-FERN]]** — the two neural TPPs built specifically for earthquakes; the honest
+- **[[RECAST-and-FERN]]**: the two neural TPPs built specifically for earthquakes; the honest
   benchmark evidence (EarthquakeNPP) on where they match, and where they do not yet beat, ETAS.
-- **[[CNN-Spatial-Models]]** — CNN spatial forecasting and the canonical cautionary tale: DeVries
-  (2018) vs. Mignan & Broccardo (2019) — why a single neuron matched a deep net, and the leakage/AUC
+- **[[CNN-Spatial-Models]]**: CNN spatial forecasting and the canonical cautionary tale: DeVries
+  (2018) vs. Mignan & Broccardo (2019), why a single neuron matched a deep net, and the leakage/AUC
   lessons.
-- **[[Graph-and-Recurrent-Networks]]** — GNN/RNN/LSTM approaches; where graph structure and recurrence
+- **[[Graph-and-Recurrent-Networks]]**: GNN/RNN/LSTM approaches; where graph structure and recurrence
   genuinely help (associations, upstream catalogs) and where they underwhelm for forecasting.
-- **[[Detection-vs-Forecasting]]** — the hard line: deep learning is transformative for *detection*
+- **[[Detection-vs-Forecasting]]**: the hard line: deep learning is transformative for *detection*
   and phase-picking (PhaseNet, EQTransformer) but that is **not** forecasting; the two must not be
   conflated.
 
@@ -82,7 +82,7 @@ flowchart TD
 | Detection / phase-picking → **better, more complete catalogs** upstream ([[Detection-vs-Forecasting]]) | Short-term rate forecasting vs. a well-fit **ETAS** under fair prospective CSEP testing |
 | Ingesting **multivariate covariates** a parametric ETAS cannot easily absorb | Any claim resting on **AUC / classification** framings (calibration-blind; banned as a primary metric) |
 | Learned **spatial anisotropy** and flexible kernels | Anything trained or evaluated with **temporal leakage** (the DeVries lesson) |
-| **Inference speed** and scalable conditioning | Deterministic "yes/no" prediction — impossible, never claimed |
+| **Inference speed** and scalable conditioning | Deterministic "yes/no" prediction, impossible, never claimed |
 
 The discipline that keeps this honest is in [[Evaluation-and-Tests]] and [[Honest-Limits]].
 

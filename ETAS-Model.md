@@ -1,15 +1,15 @@
-# ETAS — Epidemic-Type Aftershock Sequence model
+# ETAS: Epidemic-Type Aftershock Sequence model
 
-> **The model to beat.** ETAS is a self-exciting point process in which *every* earthquake — main,
-> fore, or after — can trigger its own offspring, which in turn trigger theirs, so that observed
+> **The model to beat.** ETAS is a self-exciting point process in which *every* earthquake, main,
+> fore, or after, can trigger its own offspring, which in turn trigger theirs, so that observed
 > seismicity is a superposition of a stationary background and an "epidemic" of cascading triggered
 > events. It is the de-facto operational baseline for short-term earthquake forecasting: any
 > candidate model, classical or neural, must demonstrate positive, significant information gain over
 > a **well-fit ETAS** in prospective [CSEP](Evaluation-and-Tests) testing before it can claim
 > forecasting skill. v0 of this product ships an ETAS-class core (see [[Models-Employed]]).
 
-**Honest framing.** ETAS produces a **conditional intensity** — an instantaneous expected *rate*,
-given the history — never a deterministic prediction. Integrated over a horizon and combined with
+**Honest framing.** ETAS produces a **conditional intensity**, an instantaneous expected *rate*,
+given the history, never a deterministic prediction. Integrated over a horizon and combined with
 the [Gutenberg–Richter](Gutenberg-Richter-Law) magnitude term, it yields a bounded, calibrated
 probability shown next to its long-term baseline. Even at the peak of an active sequence, the
 absolute probability of a large event in the next day is usually well under a few percent; the
@@ -30,7 +30,7 @@ $b$ is the [Gutenberg–Richter](Gutenberg-Richter-Law) slope and $\beta = b\ln 
 5. [Omori–Utsu temporal kernel $g(t)$](#5-temporal-kernel)
 6. [Spatial kernel $f(r\mid m)$](#6-spatial-kernel)
 7. [Branching ratio and the two stability gates](#7-branching)
-8. [Estimation — MLE and stochastic declustering](#8-estimation)
+8. [Estimation: MLE and stochastic declustering](#8-estimation)
 9. [The dual-catalog rule](#9-dual-catalog)
 10. [From intensity to the published probability](#10-to-probability)
 11. [Assumptions and honest limits](#11-limits)
@@ -49,7 +49,7 @@ The classical [Omori–Utsu law](Omori-Utsu-Law) describes the aftershocks of *o
 aftershocks have aftershocks, foreshocks are simply mainshocks of smaller events that came first,
 and real catalogs are a tangle of overlapping cascades. Yosihiko Ogata's insight (1988) was to stop
 labelling events as "main" or "after" and instead model seismicity as a **self-exciting point
-process** — a *Hawkes process* — in which every event, regardless of label, contributes a burst of
+process**, a *Hawkes process*, in which every event, regardless of label, contributes a burst of
 elevated rate to its space–time neighborhood, and those bursts superpose.
 
 The name is deliberately epidemiological. Each earthquake is like an infected individual: it
@@ -59,11 +59,11 @@ triggering on top of a steady background of spontaneous (independent) events dri
 tectonic loading. Ogata (1998) extended the temporal model to **space–time**, adding a spatial
 triggering kernel so the model forecasts *where* as well as *how many* and *how big*.
 
-ETAS is "physics-free" in the sense that it encodes no fault mechanics directly — only the
+ETAS is "physics-free" in the sense that it encodes no fault mechanics directly, only the
 empirical [Gutenberg–Richter](Gutenberg-Richter-Law), [Omori–Utsu](Omori-Utsu-Law), and Utsu
 productivity scaling laws. Yet it remains, decades on, the model that neural and physics-based
 forecasters are measured against, because it captures the dominant, most predictable feature of
-seismicity — clustering — with a handful of interpretable parameters (see [[Methodology-History]]
+seismicity, clustering, with a handful of interpretable parameters (see [[Methodology-History]]
 and [[Models-ML]]).
 
 ---
@@ -82,15 +82,15 @@ $$\boxed{\;\lambda(t, x, y \mid \mathcal{H}_t)
 
 Each past event $i$ at $(t_i, x_i, y_i, m_i)$ adds a separable burst built from three factors:
 
-- $k(m_i)$ — **productivity**: how many offspring an event of magnitude $m_i$ seeds (§4),
-- $g(t - t_i)$ — **temporal decay**: the [Omori–Utsu](Omori-Utsu-Law) kernel, how that burst fades
+- $k(m_i)$: **productivity**: how many offspring an event of magnitude $m_i$ seeds (§4),
+- $g(t - t_i)$: **temporal decay**: the [Omori–Utsu](Omori-Utsu-Law) kernel, how that burst fades
   in time (§5),
-- $f(x - x_i, y - y_i \mid m_i)$ — **spatial spread**: where the offspring land relative to the
+- $f(x - x_i, y - y_i \mid m_i)$: **spatial spread**: where the offspring land relative to the
   parent (§6),
 
 on top of $\mu(x,y)$, the time-independent **background** rate of spontaneous events (§3). The
 magnitude of each event is drawn independently from the [Gutenberg–Richter](Gutenberg-Richter-Law)
-density $f(m) = \beta e^{-\beta(m - M_c)}$ — magnitude is *separable* from the time–space triggering
+density $f(m) = \beta e^{-\beta(m - M_c)}$, magnitude is *separable* from the time–space triggering
 (a standard ETAS assumption).
 
 The temporal-only special case (Ogata 1988), useful for intuition and for 1-D testing, is
@@ -109,7 +109,7 @@ $$\lambda(t \mid \mathcal{H}_t) = \mu + \sum_{i:\,t_i < t}
 
 ## 3. Background term $\mu(x,y)$
 
-The background is the rate of **spontaneous** earthquakes — those not triggered by any catalogued
+The background is the rate of **spontaneous** earthquakes, those not triggered by any catalogued
 predecessor, driven by long-term tectonic loading. It is taken time-independent and factored as
 
 $$\mu(x,y) = \mu_0\, u(x,y),$$
@@ -119,7 +119,7 @@ events occur. In practice $u(x,y)$ is supplied by **adaptive smoothed seismicity
 **declustered** catalog (Helmstetter–Kagan–Jackson; see
 [Models-Classical §7](Models-Classical#7-smoothed-seismicity)), and $\mu_0$ either fit jointly or
 recovered by stochastic declustering (§8). The background is also the **floor** to which the
-conditional rate relaxes when no recent events are triggering — and the **mandatory null** any
+conditional rate relaxes when no recent events are triggering, and the **mandatory null** any
 time-dependent model must beat (see [[Evaluation-and-Tests]]). On quiet days, $\lambda$ correctly
 reads near this climatological background.
 
@@ -134,11 +134,11 @@ productivity law):
 
 $$\boxed{\,k(m) = A\, e^{\,\alpha (m - M_0)} \quad(\text{equivalently } K_0\, e^{\alpha(m - M_0)})\,}$$
 
-- $A$ (or $K_0$) — the aftershock-occurrence rate at the reference magnitude $m = M_0$,
-- $\alpha$ — the **productivity parameter**: how strongly a larger event seeds more aftershocks. A
+- $A$ (or $K_0$): the aftershock-occurrence rate at the reference magnitude $m = M_0$,
+- $\alpha$: the **productivity parameter**: how strongly a larger event seeds more aftershocks. A
   larger $\alpha$ means big events dominate the triggering; a smaller $\alpha$ means even small
   events contribute appreciably.
-- $M_0$ — a reference / threshold magnitude (often set at or above $M_c$).
+- $M_0$: a reference / threshold magnitude (often set at or above $M_c$).
 
 $\alpha$ is one of the two parameters that govern stability (§7). Physically it is bounded:
 $\alpha$ is typically found near $\beta = b\ln 10$, and the regime $\alpha < \beta$ versus
@@ -156,8 +156,8 @@ as a **normalized density** in elapsed time (integrating to 1 over $t \in [0,\in
 $$g(t) = \frac{p-1}{c}\left(1 + \frac{t}{c}\right)^{-p}, \qquad
 \int_0^\infty g(t)\,\mathrm{d}t = 1 \ \ (p > 1).$$
 
-- $c$ — the [Omori–Utsu](Omori-Utsu-Law) time offset (hours to a day),
-- $p$ — the decay exponent ($p \approx 1$–1.3 typically).
+- $c$: the [Omori–Utsu](Omori-Utsu-Law) time offset (hours to a day),
+- $p$: the decay exponent ($p \approx 1$–1.3 typically).
 
 This is the same kernel as in the standalone [Omori–Utsu law](Omori-Utsu-Law); ETAS's contribution
 is to attach one such decaying burst to *every* event and sum them, which is what produces secondary
@@ -180,9 +180,9 @@ $$\boxed{\,f(x - x_i,\, y - y_i \mid m_i)
 = \frac{q - 1}{\pi\,\zeta^2}\left(1 + \frac{(x - x_i)^2 + (y - y_i)^2}{\zeta^2}\right)^{-q},
 \qquad \zeta = D\, e^{\,\gamma (m_i - M_0)}\,}$$
 
-- $D$ — the characteristic triggering length at the reference magnitude $M_0$,
-- $\gamma$ — the magnitude scaling of the aftershock-zone size,
-- $q$ — the tail exponent, controlling how far triggering reaches (larger $q$ = tighter clustering).
+- $D$: the characteristic triggering length at the reference magnitude $M_0$,
+- $\gamma$: the magnitude scaling of the aftershock-zone size,
+- $q$: the tail exponent, controlling how far triggering reaches (larger $q$ = tighter clustering).
 
 The bandwidth $\zeta = D\,e^{\gamma(m_i - M_0)}$ encodes the empirical scaling of rupture/aftershock
 dimension with magnitude. A Gaussian spatial kernel is an alternative used in some implementations;
@@ -214,7 +214,7 @@ $n = A\,\beta / (\beta - \alpha)$. This exposes **two logically distinct stabili
 product enforces separately:
 
 1. **Finite branching ($\alpha < \beta$).** If $\alpha \ge \beta$ the productivity × magnitude
-   integral *diverges* — the largest events dominate without bound and the model is improper. The
+   integral *diverges*, the largest events dominate without bound and the model is improper. The
    constraint $\alpha < \beta$ (with $\beta = b\ln 10$) is a genuine real-world fitting gotcha;
    $\alpha$ and $b$ must be estimated consistently.
 2. **Subcriticality / stationarity ($n < 1$).** *Given* $\alpha < \beta$, the branching ratio must
@@ -226,14 +226,14 @@ product enforces separately:
      $n \ge 1$ is rejected as a mis-fit.**
 
 The expected family size $1/(1-n)$ also shows why $n$ near 1 means strong, long-lived sequences and
-why estimating it accurately matters: a small error in $\alpha$ or $b$ moves $n$ — and hence the
-forecast amplitude — substantially.
+why estimating it accurately matters: a small error in $\alpha$ or $b$ moves $n$, and hence the
+forecast amplitude, substantially.
 
 ---
 
 <a name="8-estimation"></a>
 
-## 8. Estimation — MLE and stochastic declustering
+## 8. Estimation: MLE and stochastic declustering
 
 **Maximum likelihood.** The parameters $(\mu_0, A, \alpha, c, p, D, \gamma, q)$ are fit by maximizing
 the space–time point-process log-likelihood on the **full, un-declustered** catalog:
@@ -253,7 +253,7 @@ $$\rho_i = \frac{\mu(x_i, y_i)}{\lambda(t_i, x_i, y_i \mid \mathcal{H}_{t_i})} \
 1 - \rho_i = \text{triggered probability}.$$
 
 Iterating (an EM scheme) between these weights and the parameters both **recovers the background
-field $u(x,y)$** and **decouples background from clustering** — a principled, soft alternative to
+field $u(x,y)$** and **decouples background from clustering**, a principled, soft alternative to
 window-based declustering. It is the standard route to a self-consistent $\mu(x,y)$ for ETAS.
 
 **Bayesian / scalable inference.** For uncertainty quantification and scalability the product can use
@@ -278,13 +278,13 @@ A subtle but decisive pipeline rule distinguishes a correct ETAS deployment from
   nearest-neighbour, or Gardner–Knopoff windowing as a cross-check), so the background reflects
   *independent* mainshocks, not aftershock-inflated rates.
 - **The conditional triggering term** is fit on the **full, un-declustered** catalog, because
-  aftershock/foreshock triggering *is* the predictable short-term signal — declustering it away
+  aftershock/foreshock triggering *is* the predictable short-term signal, declustering it away
   would discard exactly what ETAS exists to model.
 
 Forecasts are **scored on the non-declustered catalog**, because the product deliberately forecasts
 clustering. A consequence that must be stated, not hidden: because most scored events are
 aftershocks, a model that merely reproduces [Omori](Omori-Utsu-Law) decay already passes the
-*consistency* tests — so **skill is established only by winning a comparison test against a real ETAS
+*consistency* tests, so **skill is established only by winning a comparison test against a real ETAS
 baseline** (positive information gain per earthquake; see [[Evaluation-and-Tests]]), never by passing
 consistency tests alone (see [[Models-Employed]]).
 
@@ -328,7 +328,7 @@ climatological background.
 - **Separable magnitude.** Magnitudes are drawn from a fixed [GR](Gutenberg-Richter-Law)
   distribution independent of history; in reality $b$ varies in space and time, and that variation
   is carried separately with uncertainty.
-- **Stationary background.** $\mu(x,y)$ is assumed time-independent — violated near swarms,
+- **Stationary background.** $\mu(x,y)$ is assumed time-independent: violated near swarms,
   slow-slip episodes, and induced/injection-driven seismicity, where the background itself moves.
 - **Post-mainshock incompleteness.** The highest-stakes moment is exactly where the catalog is worst;
   without an incompleteness-aware likelihood, ETAS *under-forecasts* aftershocks right after a large
@@ -349,16 +349,16 @@ ETAS is the **gold-standard physics-free short-term baseline** and the v0 core o
   (an ensemble that includes ETAS) publish calibrated probabilities with uncertainty as scheduled
   services.
 - It is the **benchmark gate**: any neural temporal point process or hybrid must beat a well-fit
-  ETAS in *prospective* [CSEP](Evaluation-and-Tests) testing — and, as of 2026, no pure neural model
+  ETAS in *prospective* [CSEP](Evaluation-and-Tests) testing, and, as of 2026, no pure neural model
   has robustly done so on the public benchmarks to date (see [[Models-ML]]). This is a requirement,
   not a claim that ML can never help.
 - It supplies the **conditional intensity** that, combined with [GR](Gutenberg-Richter-Law) and the
   Poisson wrapper, produces the daily, region-scoped, horizon-specific probabilities the product
   publishes (see [[Models-Employed]] and [[Pipeline]]).
 
-The product ships a **region-refit space–time ETAS** with the full hygiene pipeline — per-region
+The product ships a **region-refit space–time ETAS** with the full hygiene pipeline, per-region
 $M_c(x,y,t)$, $M_w$ homogenization, dual-catalog declustering, propagated parameter uncertainty, and
-full CSEP testability on a fine 0.1° grid — which is materially stronger by design than any
+full CSEP testability on a fine 0.1° grid, which is materially stronger by design than any
 hand-binned or coarse-rectangle Hawkes approximation.
 
 ---
@@ -370,13 +370,13 @@ hand-binned or coarse-rectangle Hawkes approximation.
 Consider a temporal ETAS with reference $M_0 = 3.0$, productivity $A = 0.2$, productivity scaling
 $\alpha = 1.5$, and a [GR](Gutenberg-Richter-Law) slope $b = 1.0$ so $\beta = \ln 10 \approx 2.303$.
 
-**Stability check (gate 1).** Is $\alpha < \beta$? $1.5 < 2.303$ ✓ — the branching ratio integral
+**Stability check (gate 1).** Is $\alpha < \beta$? $1.5 < 2.303$ ✓, the branching ratio integral
 converges. The branching ratio (gate 2):
 
 $$n = \frac{A\,\beta}{\beta - \alpha} = \frac{0.2 \times 2.303}{2.303 - 1.5}
 = \frac{0.4606}{0.803} \approx 0.57 .$$
 
-Since $n = 0.57 < 1$ the process is **subcritical** — accepted. The expected total family size per
+Since $n = 0.57 < 1$ the process is **subcritical**, accepted. The expected total family size per
 event is $1/(1-n) = 1/0.43 \approx 2.3$ direct-plus-indirect descendants, a moderately clustering
 regime. Had a fit returned, say, $\alpha = 2.4 > \beta$, gate 1 would reject it outright (divergent);
 had it returned $n = 1.2$, gate 2 would reject it as supercritical.
@@ -389,7 +389,7 @@ $\int_0^1 g(t)\,\mathrm{d}t = 1 - (1 + 1/c)^{-(p-1)} = 1 - (101)^{-0.1} \approx 
 roughly $4.0 \times 0.37 \approx 1.5$ events $\ge M_0$ are expected in the next day from this one
 parent, **added on top of the background** and the contributions of all other recent events. Folding
 in the [GR](Gutenberg-Richter-Law) exceedance to, say, $M^\ast = 5$ and the Poisson wrapper
-(§10) then yields the small absolute probability of a further large event — large *relative* to the
+(§10) then yields the small absolute probability of a further large event, large *relative* to the
 quiet-day baseline, but still low in absolute terms, exactly the honest message the product conveys.
 
 ---

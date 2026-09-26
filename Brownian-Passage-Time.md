@@ -1,10 +1,10 @@
-# Brownian Passage Time — renewal recurrence and the characteristic earthquake
+# Brownian Passage Time: renewal recurrence and the characteristic earthquake
 
 > A single-topic deep page. The **Brownian Passage Time (BPT)** model is a *renewal* model of
 > earthquake recurrence: it treats a fault as a system that is steadily loaded toward failure and
 > asks, given how long it has been since the last large event on that fault, **how likely the next
-> one is in the coming interval**. Unlike the memoryless Poisson process — for which the answer is
-> always the same regardless of elapsed time — BPT has a *clock*: the hazard climbs as elapsed time
+> one is in the coming interval**. Unlike the memoryless Poisson process, for which the answer is
+> always the same regardless of elapsed time, BPT has a *clock*: the hazard climbs as elapsed time
 > approaches the mean recurrence interval. It is the long-term, fault-specific layer that conditions
 > the **background** over years to decades, and it travels together with the **characteristic
 > earthquake** hypothesis about how large recurring events are distributed.
@@ -12,7 +12,7 @@
 **Honest framing.** This page describes a *forecast*, not a *prediction*. BPT yields a **conditional
 probability** of recurrence over a stated window (e.g. "the 30-year probability of a characteristic
 event on this fault segment is 21 %"), never a date. Its skill over a plain Poisson baseline is
-often *marginal* when the recurrence data are thin — a limitation this page states plainly rather
+often *marginal* when the recurrence data are thin, a limitation this page states plainly rather
 than hiding. It conditions long-term hazard; it does **not** issue alarms.
 
 ---
@@ -22,11 +22,11 @@ than hiding. It conditions long-term hazard; it does **not** issue alarms.
 1. [Intuition and history](#1-intuition-history)
 2. [The Brownian relaxation oscillator](#2-bpt-oscillator)
 3. [The BPT (inverse-Gaussian) recurrence density](#3-bpt-density)
-4. [Hazard rate — the defining property](#4-hazard-rate)
+4. [Hazard rate: the defining property](#4-hazard-rate)
 5. [The conditional recurrence probability (the published number)](#5-conditional-probability)
 6. [Parameter estimation: mean interval and aperiodicity](#6-estimation)
 7. [The characteristic-earthquake hypothesis](#7-characteristic-eq)
-8. [BPT versus Poisson — when time-dependence actually helps](#8-bpt-vs-poisson)
+8. [BPT versus Poisson: when time-dependence actually helps](#8-bpt-vs-poisson)
 9. [Assumptions, strengths and limitations](#9-assumptions-limits)
 10. [A worked illustration](#10-worked-illustration)
 11. [Role in operational earthquake forecasting](#11-oef-role)
@@ -42,21 +42,21 @@ The **elastic-rebound** picture of Reid (1910) is the physical seed: tectonic mo
 energy into a fault at a roughly steady rate; the fault holds until it reaches a failure threshold,
 ruptures in a large earthquake that releases the accumulated strain, and then begins re-loading from
 a lower stress state. If loading were *perfectly* steady and the threshold *perfectly* constant,
-large events on a single fault would be **strictly periodic** — a metronome. They are not: observed
+large events on a single fault would be **strictly periodic**, a metronome. They are not: observed
 recurrence intervals on well-studied faults scatter substantially around their mean. So the right
 model is *quasi-periodic*: a clock with noise.
 
-This motivates a **renewal model** — a model in which the time *since the last event* matters (the
+This motivates a **renewal model**, a model in which the time *since the last event* matters (the
 process "renews" at each event), in contrast to a **Poisson** model, which is *memoryless* (the time
 since the last event is irrelevant; the hazard is constant). Several renewal distributions have been
-used for recurrence times — the **lognormal**, the **Weibull**, the **gamma**, and the **Brownian
+used for recurrence times, the **lognormal**, the **Weibull**, the **gamma**, and the **Brownian
 Passage Time**. BPT, introduced for earthquakes by Matthews, Ellsworth & Reasenberg (2002), is
 distinguished because it is derived from an explicit, physically interpretable **stochastic loading
 process** rather than chosen for analytical convenience, and because its **hazard function has
 exactly the shape elastic rebound predicts**: near-zero immediately after an event, rising to a
 peak, then *plateauing* (not decaying) at long times.
 
-BPT became the recurrence engine of major time-dependent national and regional hazard forecasts —
+BPT became the recurrence engine of major time-dependent national and regional hazard forecasts, 
 the U.S. Working Group on California Earthquake Probabilities (WGCEP) forecasts, **UCERF3-TD**, and
 the Italian and Japanese national seismic-hazard models all use BPT (or close relatives) to push
 the long-term background up or down depending on where each modelled fault sits in its cycle.
@@ -88,10 +88,10 @@ amplitude of the **Brownian perturbations** (the noise that randomizes the timin
 standard Wiener process. An earthquake occurs the **first time** $Y(t)$ reaches a fixed **failure
 barrier** $Y_f$; at that instant the state resets to zero (elastic rebound) and the cycle repeats.
 The recurrence interval $T$ is therefore the **first-passage time** of a drifting Brownian motion to
-a barrier — and that first-passage time has a known distribution: the **inverse Gaussian (Wald)**
+a barrier, and that first-passage time has a known distribution: the **inverse Gaussian (Wald)**
 distribution. This is the entire content of the model: *quasi-periodic loading toward a threshold,
 randomized by additive noise.* The two physical knobs $(\rho, \sigma_B, Y_f)$ collapse, as shown
-next, into just two effective parameters — a mean and a measure of irregularity.
+next, into just two effective parameters, a mean and a measure of irregularity.
 
 The drift $\rho$ sets the *pace* of the clock; the noise-to-drift ratio sets *how good a clock it
 is*. A strong drift with weak noise gives an almost perfect metronome; comparable noise and drift
@@ -112,9 +112,9 @@ $$f(t;\, \mu,\, \alpha) = \sqrt{\frac{\mu}{2\pi\,\alpha^2\, t^3}}\;
 
 with just **two parameters**:
 
-- $\mu$ — the **mean recurrence interval** (the expected time between successive characteristic
+- $\mu$: the **mean recurrence interval** (the expected time between successive characteristic
   events on the fault). It is set by the loading: $\mu = Y_f / \rho$.
-- $\alpha$ — the **aperiodicity**, the coefficient of variation of the recurrence times
+- $\alpha$: the **aperiodicity**, the coefficient of variation of the recurrence times
   ($\alpha = \mathrm{sd}(T)/\mathrm{mean}(T)$). It measures how *irregular* the clock is and is set
   by the noise-to-loading competition.
 
@@ -122,16 +122,16 @@ The mapping from the underlying oscillator to $(\mu, \alpha)$ is
 
 $$\mu = \frac{Y_f}{\rho}, \qquad \alpha^2 = \frac{\sigma_B^2}{\rho\, Y_f},$$
 
-so the three physical quantities $(\rho, \sigma_B, Y_f)$ enter only through these two combinations —
+so the three physical quantities $(\rho, \sigma_B, Y_f)$ enter only through these two combinations, 
 the model is genuinely two-parameter.
 
 The limiting behaviour of $\alpha$ is the key to reading the model:
 
-- $\alpha \to 0$ — **quasi-periodic** (the noise is negligible relative to the drift; the fault is
+- $\alpha \to 0$: **quasi-periodic** (the noise is negligible relative to the drift; the fault is
   an almost perfect metronome, recurrence tightly clustered around $\mu$).
-- $\alpha \approx 0.5$ — moderately irregular; a common empirical value for well-recorded fault
+- $\alpha \approx 0.5$: moderately irregular; a common empirical value for well-recorded fault
   segments.
-- $\alpha \approx 1$ — **near-Poisson**; the recurrence is so irregular that elapsed time carries
+- $\alpha \approx 1$: **near-Poisson**; the recurrence is so irregular that elapsed time carries
   little information, and BPT degenerates toward the memoryless exponential.
 
 The mean and variance of $T$ are $\mathbb{E}[T] = \mu$ and $\mathrm{Var}(T) = \alpha^2 \mu^2$, which
@@ -141,7 +141,7 @@ is why $\alpha$ is exactly the coefficient of variation.
 
 <a name="4-hazard-rate"></a>
 
-## 4. Hazard rate — the defining property
+## 4. Hazard rate: the defining property
 
 The quantity that makes BPT physically attractive is its **hazard rate** (also called the *failure
 rate* or *conditional intensity of recurrence*),
@@ -152,7 +152,7 @@ the instantaneous probability density of rupture *given that no rupture has yet 
 time $t$. For the BPT distribution the hazard has a characteristic three-phase shape:
 
 1. **$h(t) \to 0$ as $t \to 0^+$.** Immediately after an event the fault has just relaxed; it is
-   physically implausible for it to rupture again instantly, and the model encodes this — the hazard
+   physically implausible for it to rupture again instantly, and the model encodes this, the hazard
    starts at essentially zero. (This is the elastic-rebound "stress shadow" expressed as a hazard.)
 2. **$h(t)$ rises to a peak** near the mean recurrence interval $\mu$, as the accumulating load
    carries the state variable toward the barrier.
@@ -163,12 +163,12 @@ This is a sharp, testable contrast with the two obvious alternatives:
 
 | Model | Hazard $h(t)$ behaviour |
 |---|---|
-| **Poisson (exponential)** | **Constant** for all $t$ — memoryless; elapsed time is irrelevant. |
+| **Poisson (exponential)** | **Constant** for all $t$, memoryless; elapsed time is irrelevant. |
 | **Lognormal** | Rises, peaks, then **decreases toward zero** at long $t$ (implies a long-overdue fault becomes *safer*, which is physically odd). |
 | **BPT (inverse Gaussian)** | Rises from ~0, peaks, then **plateaus** at a finite asymptote (a long-overdue fault stays dangerous). |
 
 The plateau is the physically sensible feature: a fault that is *overdue* relative to its mean does
-not become safe (lognormal) and is not unchanged (Poisson) — it remains at an elevated, bounded
+not become safe (lognormal) and is not unchanged (Poisson), it remains at an elevated, bounded
 hazard. This is why BPT is preferred for time-dependent long-term hazard whenever the recurrence
 data are good enough to justify time-dependence at all.
 
@@ -204,10 +204,10 @@ correct conditioning on the present state of the cycle.
 Two limits make the behaviour concrete:
 
 - If the fault is **young in its cycle** ($T_e \ll \mu$), the BPT hazard is still near zero, so the
-  conditional probability is *lower* than the Poisson value — a recently-ruptured fault is, for a
+  conditional probability is *lower* than the Poisson value, a recently-ruptured fault is, for a
   while, safer than average.
 - If the fault is **mature or overdue** ($T_e \gtrsim \mu$), the hazard has risen to its plateau, so
-  the conditional probability is *higher* than the Poisson value — the time-dependence "earns its
+  the conditional probability is *higher* than the Poisson value, the time-dependence "earns its
   keep" exactly here, by raising the long-term background where it should be raised.
 
 This conditional probability is the number that flows into a time-dependent hazard forecast: it
@@ -240,9 +240,9 @@ instrumental record is barely a century long.
 
 When several recurrence intervals are available, $(\mu, \alpha)$ are fit by maximum likelihood under
 the BPT density, ideally in a **Bayesian** framework that carries the (large) parameter uncertainty
-all the way through to the conditional probability — reporting a *distribution* of 30-year
+all the way through to the conditional probability, reporting a *distribution* of 30-year
 probabilities rather than a single deceptively precise number. Open-paleoseismic-record uncertainty,
-dating uncertainty, and the open interval since the last event (which is *censored* data — we know
+dating uncertainty, and the open interval since the last event (which is *censored* data, we know
 only that $T > T_e$) all belong in the likelihood, not swept under a point estimate.
 
 > **Honesty point.** With few observed cycles, $\alpha$ is poorly constrained, and the conditional
@@ -258,14 +258,14 @@ only that $T > T_e$) all belong in the likelihood, not swept under a point estim
 
 BPT is usually paired with the **characteristic-earthquake** hypothesis of Schwartz & Coppersmith
 (1984): a given fault (or fault segment) tends to rupture repeatedly in earthquakes of a
-*similar*, characteristic size — set by the segment's dimensions — rather than producing a full
+*similar*, characteristic size, set by the segment's dimensions, rather than producing a full
 Gutenberg–Richter spectrum of sizes. The two ideas fit together naturally: *renewal recurrence
 (BPT) describes the timing of the characteristic event, and the characteristic-earthquake hypothesis
 describes its size.*
 
 The empirical signature is a frequency–magnitude distribution that follows
 [Gutenberg–Richter](Models-Classical#1-gutenbergrichter) for small and moderate events but shows a
-**bump (an excess) at the large, characteristic magnitude** — more large events than the
+**bump (an excess) at the large, characteristic magnitude**, more large events than the
 extrapolated GR line predicts, because the segment "saves up" for and repeatedly produces its
 signature rupture.
 
@@ -275,14 +275,14 @@ This is **contested.** Critics argue the apparent characteristic bump is partly 
 to the regional small-event rate), and **magnitude-bin choices**. A pure, self-similar
 Gutenberg–Richter distribution remains a viable competing description on many faults. The product
 therefore treats "characteristic vs. pure GR" as an **open, region-specific modelling choice with
-its uncertainty reported**, not a settled fact — and never lets a contested characteristic bump
+its uncertainty reported**, not a settled fact, and never lets a contested characteristic bump
 silently inflate a public tail probability.
 
 ---
 
 <a name="8-bpt-vs-poisson"></a>
 
-## 8. BPT versus Poisson — when time-dependence actually helps
+## 8. BPT versus Poisson: when time-dependence actually helps
 
 The **Poisson process is the null**: constant hazard, memoryless, no clock. BPT is the
 *time-dependent challenger*. The honest question is not "is BPT more sophisticated?" (it obviously
@@ -299,7 +299,7 @@ flowchart TB
 
 The practical guidance the system follows:
 
-- **Use BPT only where the recurrence data genuinely justify it** — a paleoseismic or historical
+- **Use BPT only where the recurrence data genuinely justify it**: a paleoseismic or historical
   record long enough to constrain both $\mu$ and (at least regionally) $\alpha$. On faults with one
   or two dated intervals, the gain over Poisson is **marginal**, and a confident-looking BPT number
   is mostly an artifact of a guessed $\alpha$.
@@ -325,11 +325,11 @@ the short-term layer it is [smoothed seismicity](Smoothed-Seismicity) and
   conditions only on *that segment's* elapsed time, ignoring stress interaction with neighbouring
   faults (which static [Coulomb stress transfer](Rate-and-State-and-Coulomb) does address).
 - **Steady mean loading.** The long-term loading rate $\rho$ (hence $\mu$) is constant over many
-  cycles — questionable where loading is itself episodic (e.g. modulated by slow slip or post-seismic
+  cycles, questionable where loading is itself episodic (e.g. modulated by slow slip or post-seismic
   relaxation).
 - **Fixed failure barrier and full reset.** Every characteristic event releases the accumulated load
-  back to the same baseline — an idealization of the real, partial, variable stress drops.
-- **A characteristic size** (when paired with the characteristic-earthquake hypothesis) — itself
+  back to the same baseline, an idealization of the real, partial, variable stress drops.
+- **A characteristic size** (when paired with the characteristic-earthquake hypothesis): itself
   contested (§7).
 
 **Strengths.**
@@ -347,7 +347,7 @@ the short-term layer it is [smoothed seismicity](Smoothed-Seismicity) and
 - **Data starvation.** Large recurring earthquakes are rare; $\mu$ and especially $\alpha$ are
   estimated from a handful of paleoseismic dates with large uncertainties. The forecast inherits
   that uncertainty and must report it.
-- **Marginal gain over Poisson** when $\alpha$ is poorly constrained — the most important honesty
+- **Marginal gain over Poisson** when $\alpha$ is poorly constrained: the most important honesty
   point, repeated deliberately.
 - **Single-fault blindness.** It ignores stress transfer between faults; a neighbour's rupture can
   load *this* segment in a way BPT's elapsed-time clock cannot see.
@@ -367,10 +367,10 @@ rupture was $T_e = 150$ years ago. We want the **30-year conditional probability
 characteristic event ($\Delta T = 30$ years).
 
 1. **Survival to the present.** Compute $1 - F(150)$ under the BPT density with $(\mu, \alpha) =
-   (200, 0.5)$ — the probability the segment has *not* yet ruptured in 150 years. The fault is at
+   (200, 0.5)$, the probability the segment has *not* yet ruptured in 150 years. The fault is at
    $T_e/\mu = 0.75$ of its mean cycle: past the low-hazard early phase, on the rising limb of the
    hazard curve.
-2. **Window mass.** Compute $F(180) - F(150)$ — the probability mass between 150 and 180 years.
+2. **Window mass.** Compute $F(180) - F(150)$: the probability mass between 150 and 180 years.
 3. **Conditional probability.**
    $$P = \frac{F(180) - F(150)}{1 - F(150)}.$$
    For these parameters this evaluates to roughly **0.18–0.22** (about a 1-in-5 chance in 30 years).
@@ -380,13 +380,13 @@ characteristic event ($\Delta T = 30$ years).
 
 So at $T_e = 150$ years the BPT conditional probability (~0.20) is **higher** than Poisson (~0.14),
 because the segment is on the rising limb of its hazard. Had the segment ruptured only $T_e = 20$
-years ago ($T_e/\mu = 0.10$), BPT would instead read **below** Poisson — the recently-relaxed fault
+years ago ($T_e/\mu = 0.10$), BPT would instead read **below** Poisson, the recently-relaxed fault
 is temporarily safer. **The whole value of BPT is in this elapsed-time-dependent deviation from the
 flat Poisson line.**
 
 A vital caveat for this very example: the answer is *sensitive to $\alpha$*. Recomputing with
 $\alpha = 0.3$ (more regular) pushes the 30-year probability up; with $\alpha = 0.7$ (more
-irregular) it pulls it back toward — and eventually below — the Poisson value. Because $\alpha$ is
+irregular) it pulls it back toward, and eventually below, the Poisson value. Because $\alpha$ is
 usually the least-constrained parameter, the honest deliverable is a **band of 30-year
 probabilities** spanning the plausible $\alpha$ range, not a single figure.
 
@@ -397,7 +397,7 @@ probabilities** spanning the plausible $\alpha$ range, not a single figure.
 ## 11. Role in operational earthquake forecasting
 
 BPT lives in the **long-term, fault-specific** layer of the system, far from the daily clock. Its
-job is to *condition the background* — to tell the slowly-varying part of the forecast that a given
+job is to *condition the background*, to tell the slowly-varying part of the forecast that a given
 modelled fault is early, mature, or overdue in its cycle, nudging that segment's baseline rate down
 or up over years to decades. It is the renewal engine behind time-dependent national hazard models
 (UCERF3-TD, the Italian and Japanese models), and the product treats it the same way: a regional,
@@ -409,7 +409,7 @@ What BPT is **not**, and what the product is careful never to let it pretend to 
   elevated; that is the work of [ETAS](Models-Classical#3-etas) and the aftershock models. BPT's
   output enters only as a slow prior on the **background**.
 - It is **not** an alarm or a countdown. "Overdue" in a BPT sense means an elevated *long-term*
-  conditional probability — it does not name a year, and a fault can remain "overdue" for a long
+  conditional probability, it does not name a year, and a fault can remain "overdue" for a long
   time. Communicating this without inviting alarm is part of the product's
   [honest-limits](Honest-Limits) discipline.
 - It is **not** to be used where the data do not support it. A confident BPT number on a fault with
@@ -417,8 +417,8 @@ What BPT is **not**, and what the product is careful never to let it pretend to 
   so.
 
 In short, BPT is the system's *patient, decade-scale* clock: it makes the long-term background
-honestly time-dependent where the recurrence record earns it, and it steps aside — back to the
-Poisson null — where it does not.
+honestly time-dependent where the recurrence record earns it, and it steps aside, back to the
+Poisson null, where it does not.
 
 ---
 
@@ -451,7 +451,7 @@ Poisson null — where it does not.
 
 ---
 
-*See also: [Models — Classical](Models-Classical) · [Smoothed Seismicity](Smoothed-Seismicity) ·
+*See also: [Models, Classical](Models-Classical) · [Smoothed Seismicity](Smoothed-Seismicity) ·
 [Rate-and-State & Coulomb](Rate-and-State-and-Coulomb) ·
 [Evaluation & Tests](Evaluation-and-Tests) · [Honest Limits](Honest-Limits) ·
 [Methodology & History](Methodology-History). All equations are transcribed from the

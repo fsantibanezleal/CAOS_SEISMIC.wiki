@@ -1,4 +1,4 @@
-# References — consolidated bibliography
+# References: consolidated bibliography
 
 > The complete, deduplicated bibliography for CAOS_SEISMIC. Every per-topic sub-page carries its own
 > References section; this page collects them in one place, removes duplicates, and groups them by
@@ -8,12 +8,12 @@
 
 **How to read this list.** Citations are grouped by theme. Many works are foundational across
 several pages (for example the ICEF report, Ogata 1988/1998, and Wiemer & Wyss 2000 recur
-throughout) — each appears **once** here, in its most natural group. The per-page References sections
+throughout), each appears **once** here, in its most natural group. The per-page References sections
 remain the authoritative local context for each equation.
 
 ---
 
-## Foundational framing — predictability and operational forecasting
+## Foundational framing: predictability and operational forecasting
 
 1. Jordan, T. H., Chen, Y.-T., Gasparini, P., Madariaga, R., Main, I., Marzocchi, W., Papadopoulos,
    G., Sobolev, G., Yamaoka, K. & Zschau, J. (2011). *Operational Earthquake Forecasting: State of
@@ -292,11 +292,11 @@ remain the authoritative local context for each equation.
     picking method.* **Geophys. J. Int.** 216(1), 261–273.
     doi:[10.1093/gji/ggy423](https://doi.org/10.1093/gji/ggy423)
 84. Mousavi, S. M., Ellsworth, W. L., Zhu, W., Chuang, L. Y. & Beroza, G. C. (2020). *Earthquake
-    Transformer — an attentive deep-learning model for simultaneous earthquake detection and phase
+    Transformer, an attentive deep-learning model for simultaneous earthquake detection and phase
     picking.* **Nat. Commun.** 11, 3952. doi:[10.1038/s41467-020-17591-w](https://doi.org/10.1038/s41467-020-17591-w)
 85. Woollam, J., Münchmeyer, J., Tilmann, F., Rietbrock, A., Lange, D., Bornstein, T., Diehl, T.,
     Giunchi, C., Haslinger, F., Jozinović, D., Michelini, A., Saul, J. & Soto, H. (2022). *SeisBench
-    — A Toolbox for Machine Learning in Seismology.* **Seismol. Res. Lett.** 93(3), 1695–1709.
+   , A Toolbox for Machine Learning in Seismology.* **Seismol. Res. Lett.** 93(3), 1695–1709.
     doi:[10.1785/0220210324](https://doi.org/10.1785/0220210324)
 86. Sun, H., Ross, Z. E., Zhu, W. & Azizzadenesheli, K. (2023). *Phase Neural Operator for
     Multi-Station Picking of Seismic Arrivals (PhaseNO).* **Geophys. Res. Lett.** 50, e2023GL106434.
@@ -399,19 +399,19 @@ remain the authoritative local context for each equation.
 
 ## Official documentation and data services
 
-- **CSEP / pyCSEP** — Collaboratory for the Study of Earthquake Predictability.
+- **CSEP / pyCSEP**: Collaboratory for the Study of Earthquake Predictability.
   [cseptesting.org](https://cseptesting.org) · theory:
   [docs.cseptesting.org/getting_started/theory.html](https://docs.cseptesting.org/getting_started/theory.html)
   · code: [github.com/SCECcode/pycsep](https://github.com/SCECcode/pycsep)
-- **USGS Operational Aftershock Forecasting (OAF)** —
+- **USGS Operational Aftershock Forecasting (OAF)**, 
   [earthquake.usgs.gov/data/oaf/](https://earthquake.usgs.gov/data/oaf/)
-- **USGS FDSN-event web service** — `earthquake.usgs.gov/fdsnws/event/1/`
-- **ISC web services** — `isc.ac.uk/iscbulletin/search/webservices/catalogue/`
-- **ObsPy FDSN client** — `docs.obspy.org/packages/obspy.clients.fdsn.html`
-- **GeoNet (New Zealand) FDSN** — `geonet.org.nz/data/access/FDSN`
-- **EMSC SeismicPortal web services** — `seismicportal.eu/webservices.html`
-- **USGS Slab2** — `earthquake.usgs.gov/slab2/`
-- **GEM Global Active Faults** — `github.com/GEMScienceTools/gem-global-active-faults`
+- **USGS FDSN-event web service**: `earthquake.usgs.gov/fdsnws/event/1/`
+- **ISC web services**: `isc.ac.uk/iscbulletin/search/webservices/catalogue/`
+- **ObsPy FDSN client**: `docs.obspy.org/packages/obspy.clients.fdsn.html`
+- **GeoNet (New Zealand) FDSN**: `geonet.org.nz/data/access/FDSN`
+- **EMSC SeismicPortal web services**: `seismicportal.eu/webservices.html`
+- **USGS Slab2**: `earthquake.usgs.gov/slab2/`
+- **GEM Global Active Faults**: `github.com/GEMScienceTools/gem-global-active-faults`
 
 ---
 

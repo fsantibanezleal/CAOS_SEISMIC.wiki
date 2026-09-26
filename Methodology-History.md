@@ -1,13 +1,13 @@
 # Methodology History
 
-> *Earthquakes cannot be predicted, but their probability can be forecast — reported honestly,
+> *Earthquakes cannot be predicted, but their probability can be forecast, reported honestly,
 > with uncertainty, evaluated against reality, never as an alarm and never as a promise of safety.*
 
 This page is the authoritative methodological record of **CAOS_SEISMIC**. It does two things:
 
-1. It traces **how the methodology of short-term earthquake forecasting actually evolved** — the
+1. It traces **how the methodology of short-term earthquake forecasting actually evolved**: the
    century-long arc from the first empirical scaling laws to self-exciting point processes, the
-   CSEP testing revolution, and the neural / machine-learning era with its honest verdict — naming
+   CSEP testing revolution, and the neural / machine-learning era with its honest verdict, naming
    the key papers, people, and *why each step mattered*.
 2. It documents **how this product's own methodology was reasoned out** on top of that history: why
    ETAS is the calibrated reference, why a stationary Poisson model is the mandatory null, why the
@@ -24,7 +24,7 @@ $\beta = b\ln 10$; information gains are reported in **nats** (the CSEP conventi
 
 ## Table of contents
 
-- [Part I — The historical arc of the field](#part-i--the-historical-arc-of-the-field)
+- [Part I: The historical arc of the field](#part-i--the-historical-arc-of-the-field)
   - [1. The empirical scaling laws (1894–1965): statistics, not timing](#1-the-empirical-scaling-laws-18941965-statistics-not-timing)
   - [2. Operational aftershock forecasting (1989–2016): from law to service](#2-operational-aftershock-forecasting-19892016-from-law-to-service)
   - [3. ETAS (1988–1998): the self-exciting point process](#3-etas-19881998-the-self-exciting-point-process)
@@ -32,7 +32,7 @@ $\beta = b\ln 10$; information gains are reported in **nats** (the CSEP conventi
   - [5. CSEP (2006–): the testing revolution that made forecasts honest](#5-csep-2006-the-testing-revolution-that-made-forecasts-honest)
   - [6. Operational Earthquake Forecasting and the ICEF doctrine (2009–2011)](#6-operational-earthquake-forecasting-and-the-icef-doctrine-20092011)
   - [7. The neural / machine-learning era (2016–2026) and its honest verdict](#7-the-neural--machine-learning-era-20162026-and-its-honest-verdict)
-- [Part II — How this product's methodology was reasoned out](#part-ii--how-this-products-methodology-was-reasoned-out)
+- [Part II: How this product's methodology was reasoned out](#part-ii--how-this-products-methodology-was-reasoned-out)
   - [8. The forecasting target: a conditional intensity](#8-the-forecasting-target-a-conditional-intensity)
   - [9. Why ETAS is the calibrated reference](#9-why-etas-is-the-calibrated-reference)
   - [10. Why a stationary Poisson model is the mandatory null](#10-why-a-stationary-poisson-model-is-the-mandatory-null)
@@ -44,11 +44,11 @@ $\beta = b\ln 10$; information gains are reported in **nats** (the CSEP conventi
 
 ---
 
-# Part I — The historical arc of the field
+# Part I: The historical arc of the field
 
 The methodology of earthquake forecasting did not arrive as a single theory. It accreted, over more
 than a century, out of three robust empirical regularities, a point-process formalism that fused
-them, a testing culture that made claims falsifiable, and — most recently — a machine-learning wave
+them, a testing culture that made claims falsifiable, and, most recently, a machine-learning wave
 whose honest contribution turned out to be narrower than its hype. The sequence below is roughly
 chronological, but the deeper logic is *epistemic*: each step is an answer to "how do we make an
 honest, testable statement about the future of a system we cannot deterministically predict?"
@@ -72,19 +72,19 @@ flowchart TD
 ## 1. The empirical scaling laws (1894–1965): statistics, not timing
 
 The foundation of every honest forecast is a small set of empirical scaling laws that describe the
-**statistics of populations of earthquakes** — not the timing of any single event. This distinction
+**statistics of populations of earthquakes**, not the timing of any single event. This distinction
 is the whole game: the laws let us say "the rate of $M \ge 5$ events in this region this week is
 $X$ times the background," which is genuine, testable skill, and they categorically do **not** let
 us say "an $M7$ will strike here on Thursday."
 
-### 1.1 Gutenberg–Richter — the magnitude–frequency law (1944)
+### 1.1 Gutenberg–Richter: the magnitude–frequency law (1944)
 
 The number of earthquakes is, to first order, a power law in magnitude:
 
 $$\log_{10} N(\ge M) = a - b\,M, \qquad M \ge M_c.$$
 
 Here $N(\ge M)$ is the number (or rate) of events with magnitude $\ge M$, $a$ sets the overall
-productivity, and $b$ — the *b-value* — is the slope, globally near 1. Equivalently, above
+productivity, and $b$, the *b-value*, is the slope, globally near 1. Equivalently, above
 completeness the magnitude density is exponential:
 
 $$f(M) = \beta\, e^{-\beta (M - M_c)}, \qquad \beta = b\ln 10.$$
@@ -102,15 +102,15 @@ Mulargia 1987):
 $$\hat b = \frac{\log_{10} e}{\bar M - \left(M_c - \tfrac{\Delta M}{2}\right)}.$$
 
 **Why it mattered:** it turned the raw fact "small quakes are common, big ones rare" into a
-quantitative, estimable distribution — the first ingredient of a forecast. Its central weakness, the
+quantitative, estimable distribution, the first ingredient of a forecast. Its central weakness, the
 strong bias of $\hat b$ when the magnitude of completeness $M_c$ is mis-estimated (Wiemer & Wyss
 2000), is also the origin of an entire sub-discipline on completeness estimation that any honest
 pipeline must carry.
 
-### 1.2 Omori–Utsu — the aftershock decay law (1894 / 1961)
+### 1.2 Omori–Utsu: the aftershock decay law (1894 / 1961)
 
 Fusakichi Omori observed in 1894 that aftershock rate decays as roughly $1/t$ after a mainshock.
-Utsu (1961) generalized it to an adjustable exponent — the **modified Omori (Omori–Utsu) law**:
+Utsu (1961) generalized it to an adjustable exponent, the **modified Omori (Omori–Utsu) law**:
 
 $$n(t) = \frac{K}{(t + c)^{p}}, \qquad p \approx 1,$$
 
@@ -123,12 +123,12 @@ biased by the catalog incompleteness immediately after a mainshock), and $p$ the
 (typically $0.9$–$1.5$). This is **the single most skillful, operationally usable short-term
 signal**: aftershock rates are elevated and predictable *in aggregate* right after a large event.
 
-**Why it mattered:** it is the temporal kernel that every modern short-term model — Reasenberg–Jones,
-STEP, ETAS — embeds. The honesty caveat it carries forward: right after a large mainshock, exactly
+**Why it mattered:** it is the temporal kernel that every modern short-term model, Reasenberg–Jones,
+STEP, ETAS, embeds. The honesty caveat it carries forward: right after a large mainshock, exactly
 the highest-stakes moment, $M_c$ spikes for hours to days and a naive fit *underestimates*
 productivity precisely when a large aftershock is most likely.
 
-### 1.3 Utsu productivity — aftershock abundance scales with magnitude
+### 1.3 Utsu productivity: aftershock abundance scales with magnitude
 
 The third regularity completes the trio: the number of aftershocks a mainshock produces grows
 exponentially with its magnitude, $k(m) \propto e^{\alpha(m - M_0)}$. Combined with Gutenberg–Richter
@@ -138,7 +138,7 @@ three together are treated as the field's "three empirical scaling relations" (S
 & Rundle 2004).
 
 > **The honest takeaway from Part 1.** These laws are *statistical and conditional*. They are the
-> reason short-term forecasting has real skill — and the reason that skill is always a statement
+> reason short-term forecasting has real skill, and the reason that skill is always a statement
 > about probability over a population, never about the timing of one rupture.
 
 ## 2. Operational aftershock forecasting (1989–2016): from law to service
@@ -154,8 +154,8 @@ aftershocks in a window $[t_1, t_2]$ is
 
 $$N(M; t_1, t_2) = \int_{t_1}^{t_2} \lambda(t, M)\, dt, \qquad P(\ge 1) = 1 - e^{-N}.$$
 
-**Why it mattered:** this is the first model that produced an *actual public probability* — "the
-chance of a damaging aftershock in the next week" — rather than a description of past statistics. It
+**Why it mattered:** this is the first model that produced an *actual public probability*, "the
+chance of a damaging aftershock in the next week", rather than a description of past statistics. It
 is the direct ancestor of the **USGS Operational Aftershock Forecast (OAF)** service, whose lineage
 runs Reasenberg & Jones (1989) → Page et al. (2016), who introduced global generic parameters by
 tectonic regime and, critically, modeled *intersequence variability* so that forecasts come with
@@ -164,17 +164,17 @@ tectonic regime and, critically, modeled *intersequence variability* so that for
 **STEP** (Short-Term Earthquake Probability; Gerstenberger, Wiemer, Jones & Reasenberg 2005,
 *Nature*) wrapped Reasenberg–Jones clustering plus a background term into **hourly, gridded
 shaking-probability maps** for California. STEP is the methodological template for *the output shape*
-of a daily gridded probabilistic product — "tomorrow's earthquakes" as a map — exactly the form this
+of a daily gridded probabilistic product, "tomorrow's earthquakes" as a map, exactly the form this
 product takes (at daily cadence).
 
 ## 3. ETAS (1988–1998): the self-exciting point process
 
 The decisive theoretical unification was **Yosihiko Ogata's** Epidemic-Type Aftershock Sequence
-(ETAS) model — temporal in Ogata (1988, *JASA*), spatio-temporal in Ogata (1998, *AISM*). ETAS is a
+(ETAS) model, temporal in Ogata (1988, *JASA*), spatio-temporal in Ogata (1998, *AISM*). ETAS is a
 **self-exciting (Hawkes) marked point process**: a stationary background rate plus a sum over all
 past events, each of which triggers its own offspring with Omori-time decay, Gutenberg–Richter
-magnitudes, and a spatial kernel. The conditional intensity — the instantaneous expected rate at
-$(x, y, t)$ given the history $\mathcal H_t$ — is
+magnitudes, and a spatial kernel. The conditional intensity, the instantaneous expected rate at
+$(x, y, t)$ given the history $\mathcal H_t$, is
 
 $$\lambda(t, x, y \mid \mathcal H_t) = \mu(x, y) + \sum_{i:\, t_i < t} K\, e^{\alpha (M_i - M_0)}\,
 \left(1 + \tfrac{t - t_i}{c}\right)^{-p}\, f\!\left(x - x_i, y - y_i \mid M_i\right),$$
@@ -208,12 +208,12 @@ separate* conditions:
 **Why it mattered:** ETAS is *fully generative* (you can simulate synthetic next-day catalogs and
 compute any test on them), has only ~5–8 interpretable parameters (little overfitting headroom), and
 has decades of prospective track record. It is the de-facto operational baseline for short-term
-forecasting — the model any challenger must beat. This is exactly the role it plays in this product
+forecasting, the model any challenger must beat. This is exactly the role it plays in this product
 (Part II, §9).
 
 ## 4. Smoothed seismicity and the spatial background
 
-ETAS needs a stationary background field $\mu(x,y)$ — *where* earthquakes occur independent of recent
+ETAS needs a stationary background field $\mu(x,y)$, *where* earthquakes occur independent of recent
 triggering. **Helmstetter, Kagan & Jackson (2007)** answered this with **smoothed seismicity**: large
 earthquakes nucleate where small ones cluster, so one smooths the locations of past small events with
 an *adaptive* kernel whose bandwidth follows local data density (distance to the $n$-th nearest
@@ -229,13 +229,13 @@ This was the best-performing **time-independent** spatial forecast in the RELM/C
 > neighbor count is a region-tuned hyperparameter. These are pinned to a reference implementation, not
 > hard-coded as universal constants.
 
-**Why it mattered for us:** smoothed seismicity plays two roles in this product — it is the spatial
+**Why it mattered for us:** smoothed seismicity plays two roles in this product, it is the spatial
 background $\mu(x,y)$ that feeds ETAS, **and** it is the stationary Poisson reference, the mandatory
 null any time-dependent model must beat (§10).
 
 ## 5. CSEP (2006–): the testing revolution that made forecasts honest
 
-Forecasting only became a science — rather than a sequence of post-hoc success stories — when it
+Forecasting only became a science, rather than a sequence of post-hoc success stories, when it
 became *prospectively falsifiable*. The **Regional Earthquake Likelihood Models (RELM)** experiment
 and its successor, the **Collaboratory for the Study of Earthquake Predictability (CSEP)**,
 established the culture: a testing center *controls the input data and runs the models* (not the
@@ -274,8 +274,8 @@ reliability diagram** is the single most credibility-building artifact the produ
 
 ## 6. Operational Earthquake Forecasting and the ICEF doctrine (2009–2011)
 
-The 2009 L'Aquila earthquake — and the criminal trials that followed a *miscommunication* of low
-probability — provoked the field's most important governance document. Italy appointed the
+The 2009 L'Aquila earthquake, and the criminal trials that followed a *miscommunication* of low
+probability, provoked the field's most important governance document. Italy appointed the
 **International Commission on Earthquake Forecasting for Civil Protection (ICEF)**, chaired by Thomas
 H. Jordan; its report (Jordan et al. 2011) is the canonical statement of **Operational Earthquake
 Forecasting (OEF)**: the authoritative dissemination of *time-dependent, regularly updated
@@ -293,7 +293,7 @@ Real OEF systems run today and are *honest, calibrated, and validated*:
   counts with uncertainty.
 - **OEF-Italy** (INGV) runs an **ensemble of three clustering models** (two ETAS flavors plus a STEP
   model), updated every midnight and after each $M_L \ge 3.5$ event. Its 10-year prospective
-  validation (Spassiani, Falcone, Murru & Marzocchi 2023) found it broadly reliable — with a
+  validation (Spassiani, Falcone, Murru & Marzocchi 2023) found it broadly reliable, with a
   documented *underestimation* during the 2016–2017 Central Italy sequence caused by post-mainshock
   catalog incompleteness, exactly the §1.2 limit.
 
@@ -304,7 +304,7 @@ product's framing (§14) and its governance posture.
 ## 7. The neural / machine-learning era (2016–2026) and its honest verdict
 
 The deep-learning wave reached seismology with high expectations. The honest verdict, established by
-the field's most rigorous benchmarks, is sobering — and *clarifying*.
+the field's most rigorous benchmarks, is sobering, and *clarifying*.
 
 **The cautionary tale.** DeVries, Viegas, Wattenberg & Meade (2018, *Nature*) trained a deep network
 (6 hidden layers, ~13,451 free parameters, 12 stress features) to forecast aftershock spatial
@@ -319,7 +319,7 @@ calibration and degenerates into a region classifier on rare per-cell tasks).
 modern neural point processes (NSTPP, DeepSTPP, AutoSTPP, DSTPP, SMASH) against ETAS on California
 1971–2021 with **strict chronological splits** and CSEP consistency tests. **None outperformed
 ETAS.** ETAS won spatial log-likelihood consistently; on ComCat, ETAS passed the spatial test at
-~92 % while the best NPP managed only ~69 % — and *the spatial test is exactly where forecasting value
+~92 % while the best NPP managed only ~69 %, and *the spatial test is exactly where forecasting value
 lives*. The crucial methodological fix: earlier neural-TPP-for-earthquakes work had used
 non-chronological splits (which inflate metrics because earthquakes trigger one another) and had
 excluded the giant 2011 Tohoku sequence; once temporal splits and the big sequences are restored, the
@@ -328,21 +328,21 @@ apparent neural advantage evaporates.
 **Where ML genuinely helps.** The honest, evidence-grounded reading is that neural value is
 concentrated in two real ETAS *gaps*, not in "deep-learning magic":
 
-1. **Multivariate covariate ingestion** — ETAS uses one catalog; a neural conditional intensity can
+1. **Multivariate covariate ingestion**: ETAS uses one catalog; a neural conditional intensity can
    fuse geodesy/InSAR, pore-pressure data, multiple catalogs, and sub-$M_c$ events. FERN (Zlydenko et
-   al. 2023) — an ETAS-*generalizing* encoder that replaces fixed kernels with MLPs — reported a
+   al. 2023), an ETAS-*generalizing* encoder that replaces fixed kernels with MLPs, reported a
    4–12 % information-gain improvement, but its own authors note the gain came mostly from ingesting
    sub-$M_c$ events, that it was *not* CSEP-tested, provided *no* uncertainty quantification, and its
    test period ended *before* Tohoku.
-2. **Learned spatial anisotropy** — fault-aligned triggering structure recovered without explicit
+2. **Learned spatial anisotropy**: fault-aligned triggering structure recovered without explicit
    fault inputs.
 
-RECAST (Dascher-Cousineau et al. 2023) — a GRU-based neural TPP — improves on temporal ETAS *only*
+RECAST (Dascher-Cousineau et al. 2023), a GRU-based neural TPP, improves on temporal ETAS *only*
 when the training catalog is large ($\gtrsim 10^4$ events) and merely matches it otherwise.
 
 **Detection is not forecasting.** ML waveform models (PhaseNet, EQTransformer, PhaseNO, the SeisLM
 foundation model) are mature and production-grade for *detection, phase-picking, and characterization*
-— they build better, more complete catalogs, which is the biggest near-term realizable lever for *both*
+, they build better, more complete catalogs, which is the biggest near-term realizable lever for *both*
 ETAS and any neural forecaster. But they tell you what *already happened*; they do **not** forecast.
 SeisLM's "foreshock–aftershock" task is retrospective classification of existing waveforms relative to
 a *known* mainshock. This product keeps the detection/forecasting line explicit so that detection
@@ -350,14 +350,14 @@ branding never implies prediction.
 
 > **The honest verdict (2026).** No pure machine-learning model has robustly beaten a well-fit ETAS
 > for short-term forecasting under fair, prospective CSEP-style testing. This justifies shipping
-> ETAS-class as the calibrated reference and gating any neural model behind a CSEP win — but it is
+> ETAS-class as the calibrated reference and gating any neural model behind a CSEP win, but it is
 > stated as "on the benchmarks to date," not as an unconditional law that ML can never add skill.
 
 ---
 
-# Part II — How this product's methodology was reasoned out
+# Part II: How this product's methodology was reasoned out
 
-Part I is the field's history. Part II is *this product's* history of decisions — what was chosen,
+Part I is the field's history. Part II is *this product's* history of decisions, what was chosen,
 and the reasoning behind each choice. The through-line: **build the strongest calibrated, testable
 conditional estimator, ship it honestly, and never let a more flexible model reach the public until
 it has earned its place against the established baseline.**
@@ -365,15 +365,15 @@ it has earned its place against the established baseline.**
 ## 8. The forecasting target: a conditional intensity
 
 The first decision was to formulate the problem as a **marked spatio-temporal point process** and to
-estimate its **conditional intensity** $\lambda^*(t, x, y, m \mid \mathcal H_t)$ — the instantaneous
+estimate its **conditional intensity** $\lambda^*(t, x, y, m \mid \mathcal H_t)$, the instantaneous
 expected rate of events of magnitude $m$ at location $(x, y)$ and time $t$ given the history
 $\mathcal H_t$. The reason is the survival term in the point-process log-likelihood:
 
 $$\log \mathcal L = \sum_{i=1}^{n} \log \lambda^*(t_i) - \int_0^T \lambda^*(\tau)\, d\tau.$$
 
 The integral ("compensator") term is what makes a model **probabilistic and calibratable** rather
-than a regressor. A system that drops it — by reframing forecasting as classification ("will there be
-an $M\ge5$ tomorrow? yes/no") or rate regression — throws away the very structure CSEP scores, and
+than a regressor. A system that drops it, by reframing forecasting as classification ("will there be
+an $M\ge5$ tomorrow? yes/no") or rate regression, throws away the very structure CSEP scores, and
 becomes un-calibratable. This is the structural root of most ML-forecasting failures, and the reason
 the product commits to a point-process formulation from the ground up.
 
@@ -388,8 +388,8 @@ and the published probability is
 $$P(\ge 1 \text{ event} \ge M^*) = 1 - e^{-N_{\ge M^*}}.$$
 
 The product **forecasts the full conditional magnitude distribution** and thresholds it for display
-(per-region $M^*$, explicit per-region $M_{\max}$), because a single fixed threshold is brittle — a
-Chilean $M \ge 6$ is routine, a UK $M \ge 6$ is unheard-of — and discards the Gutenberg–Richter
+(per-region $M^*$, explicit per-region $M_{\max}$), because a single fixed threshold is brittle, a
+Chilean $M \ge 6$ is routine, a UK $M \ge 6$ is unheard-of, and discards the Gutenberg–Richter
 information the model already computes. Forecasting the distribution also enables the M-test and CRPS
 scoring. The public formula $P = 1 - e^{-N}$ never changes; only the **quality of $\lambda$** improves
 as the model improves.
@@ -412,7 +412,7 @@ homogenization, the dual-catalog declustering rule (background fit on a decluste
 Zaliapin–Ben-Zion; triggering fit on the full catalog because clustering *is* the predictable
 signal), a fine $0.1° \times 0.1°$ fit grid with $0.1$-magnitude bins (so the S-test and M-test can
 resolve *where* and *what size*), both stability gates enforced per fit, and propagated parameter
-uncertainty. A transparent **Reasenberg–Jones** fallback runs alongside as a sanity check — the same
+uncertainty. A transparent **Reasenberg–Jones** fallback runs alongside as a sanity check, the same
 two-model transparency USGS OAF uses.
 
 ## 10. Why a stationary Poisson model is the mandatory null
@@ -421,13 +421,13 @@ Every time-dependent forecast is required to beat a **stationary, time-independe
 built from smoothed seismicity (§4). This is non-negotiable for an honest reason: most of any map's
 area-and-time is quiet, and on quiet days a time-dependent model *should* read near climatology. If a
 "sophisticated" model cannot beat the smoothed-seismicity null on the IGPE comparison test with a
-confidence interval excluding zero, it has added no skill — it has only added complexity. The null is
+confidence interval excluding zero, it has added no skill, it has only added complexity. The null is
 also the principled **cold-start floor**: where recent seismicity is sparse or zero, the conditional
 rate floors to $\mu(x,y)$, never to an arbitrary per-day constant.
 
 This discipline is the direct lesson of the DeVries/Mignan episode (§7): *always include a trivially
 simple baseline*. Here the trivial baselines are time-independent Poisson, smoothed seismicity, **and**
-ETAS — and any model that does not beat all three is not shipped.
+ETAS, and any model that does not beat all three is not shipped.
 
 ## 11. Why the stronger model is a gated, context-conditioned neural TPP
 
@@ -441,7 +441,7 @@ The chosen challenger class is a **conditional spatio-temporal neural temporal p
 Hawkes inductive bias**, in the spirit of FERN: keep the additive background + summed-triggering
 *skeleton* of ETAS, replace the fixed kernels with small MLPs / attention, and **model magnitude
 explicitly** (a real gap in most neural point processes, flagged by EarthquakeNPP). The design targets
-the two *proven* neural levers from §7 — covariate ingestion and learned anisotropy — rather than
+the two *proven* neural levers from §7, covariate ingestion and learned anisotropy, rather than
 chasing "deep-learning magic" that the benchmarks show does not exist for this problem. A spatial CNN
 appears in the architecture **only** as a context encoder for static geophysical fields, never as a
 standalone aftershock-pattern CNN (the refuted DeVries approach is documented as a lesson, not a
@@ -449,21 +449,21 @@ template).
 
 > **The gate is the methodology.** What makes the challenger honest is not the architecture but the
 > *gate*: strict temporal splits, proper scoring, a CSEP win over ETAS *and* the Poisson null, and a
-> calibration check — every one of them a guardrail distilled from the failures in §7.
+> calibration check, every one of them a guardrail distilled from the failures in §7.
 
 ## 12. Why global-context-conditioning is the thesis
 
 The product's central scientific thesis is **global-context-conditioning**: rather than fitting an
 isolated regional model, it treats *any country as a view into one global field*, trains on **global**
 seismicity plus every feasible global covariate, and runs inference across **many** countries at once
-— high-seismicity (Chile, Japan, Indonesia, Mexico, Turkey, California, New Zealand) **and**
+, high-seismicity (Chile, Japan, Indonesia, Mexico, Turkey, California, New Zealand) **and**
 low-seismicity (UK, Germany, Australia, Brazil).
 
 The reasoning is twofold:
 
 1. **A region-only model is the opposite of the purpose.** The interesting, testable question is
    whether a *conditional* forecaster, given enough global context (tectonic regime, slab geometry,
-   plate-boundary type, strain rate), generalizes across tectonic settings — not whether it can be
+   plate-boundary type, strain rate), generalizes across tectonic settings, not whether it can be
    over-fit to one well-instrumented region.
 2. **Comparing across high- and low-seismicity regions is an explicit evaluation goal:** it is the
    way to *detect and quantify bias* toward high-seismicity zones, which a single-region build cannot
@@ -472,8 +472,8 @@ The reasoning is twofold:
 Mechanically, this is implemented as a **tiled global field**: the globe is partitioned into interior
 tiles (which own cells for aggregation) plus halos (which carry edge events so triggering is
 edge-correct), each tile fit with a **tectonic-regime prior** anchored on the USGS OAF tectonic-regime
-study (Page et al. 2016). Five regimes — subduction interface, intraslab, crustal/strike-slip,
-intraplate, ridge — assigned per event from Slab2 and plate-boundary geometry, with a self-contained
+study (Page et al. 2016). Five regimes, subduction interface, intraslab, crustal/strike-slip,
+intraplate, ridge, assigned per event from Slab2 and plate-boundary geometry, with a self-contained
 heuristic fallback when the enricher grids are absent. The tiled ETAS stays the **calibrated reference
 the neural model must beat**; the neural challenger's job is to do *better than per-tile ETAS* by
 exploiting the global covariate context that per-tile ETAS cannot absorb. This is precisely the
@@ -481,8 +481,8 @@ neural lever §7 identified as real.
 
 ## 13. Why CSEP is the only acceptable scoring framework
 
-The product adopts **CSEP / pyCSEP as the only scoring framework** — standard tests, not bespoke
-metrics — because using the same yardstick the field uses is what makes the product *defensible*:
+The product adopts **CSEP / pyCSEP as the only scoring framework**, standard tests, not bespoke
+metrics, because using the same yardstick the field uses is what makes the product *defensible*:
 reviewers can dispute the *model*, not the test code. The methodology around scoring carries several
 non-obvious but load-bearing decisions:
 
@@ -492,21 +492,21 @@ non-obvious but load-bearing decisions:
   catalog-based forecast (Savran et al. 2020; over-dispersion-honest tests), and the pessimistic
   uncertainty bound is deliberately *wider* than a naive Poisson interval (negative-binomial behavior;
   Kagan 2017).
-- **Skill = winning a comparison test**, in nats, against smoothed seismicity *and* ETAS — never a
+- **Skill = winning a comparison test**, in nats, against smoothed seismicity *and* ETAS: never a
   consistency-test pass reported as if it were skill.
 - **A strict forecast clock** makes temporal leakage *structurally impossible*: at each daily issue
   time the model is handed only the catalog slice $(-\infty, t)$, the forecast is sealed with an
   immutable input snapshot (catalog version, $M_c$ grid, declustering choice, parameters), then the
   clock advances. The testing-mode hierarchy is explicit: true prospective > pseudo-prospective >
   retrospective out-of-sample > in-sample (Mizrahi et al. 2024).
-- **AUC / accuracy are banned as primary skill metrics** — the direct lesson of DeVries/Mignan (§7).
+- **AUC / accuracy are banned as primary skill metrics**: the direct lesson of DeVries/Mignan (§7).
   ROC appears only as a communication aid (the Molchan diagram / area skill score), never as a skill
   claim.
-- **The headline credibility artifact is the live reliability diagram** — "when we said 5 %, it
-  happened ~5 % of the time" — updated as the prospective record accrues.
+- **The headline credibility artifact is the live reliability diagram**: "when we said 5 %, it
+  happened ~5 % of the time", updated as the prospective record accrues.
 
 The information gain over a Poisson reference is reported as **state-dependent** (large during active
-aftershock sequences, near zero in quiet periods, with a modest all-period average), in nats — never a
+aftershock sequences, near zero in quiet periods, with a modest all-period average), in nats, never a
 fabricated round figure, never bits.
 
 ## 14. Why the framing stays honest
@@ -525,20 +525,20 @@ The product therefore commits, in code and copy, to:
   reserved for *model quality*, never danger. Every number is shown **next to its long-term baseline**,
   with horizon and magnitude threshold always attached.
 - **Honest, real uncertainty** (P10 / median / P90), over-dispersion-aware, with a staleness banner and
-  coverage mask — blank never reads as "safe."
+  coverage mask, blank never reads as "safe."
 - **Complement, never compete.** It is an independent research/education tool that *complements*
   official OEF (USGS, INGV, CSN, GeoNet, JMA), never an authoritative civil-protection alarm.
-- **A single outcome neither validates nor invalidates a probabilistic forecast** — carried into copy
+- **A single outcome neither validates nor invalidates a probabilistic forecast**: carried into copy
   with the 2019 Ridgecrest worked example (a ~3 % first-week forecast was *not wrong* when the ~3 %
   outcome occurred).
 
 The reason this is methodology and not marketing is the field's own cautionary tale: the L'Aquila
-harm was a **communication failure — false reassurance** — not a failure to predict. The honest
+harm was a **communication failure, false reassurance**, not a failure to predict. The honest
 framing is the engineered antidote to *both* over-reassurance and over-alarm. See the companion page
 [Honest Limits](Honest-Limits) for the full epistemics.
 
 > **The product's creed, carried verbatim into the app:** *Earthquakes cannot be predicted, but
-> their probability can be forecast — reported honestly, with uncertainty, evaluated against reality,
+> their probability can be forecast, reported honestly, with uncertainty, evaluated against reality,
 > never as an alarm and never as a promise of safety.*
 
 ---
@@ -584,5 +584,5 @@ Operational Aftershock Forecasting: <https://earthquake.usgs.gov/data/oaf/>.*
 
 ---
 
-*See also: [Honest Limits](Honest-Limits) — the epistemics of why deterministic prediction is
+*See also: [Honest Limits](Honest-Limits), the epistemics of why deterministic prediction is
 impossible, why absolute probabilities stay small, and the L'Aquila communication lesson.*

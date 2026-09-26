@@ -1,4 +1,4 @@
-# Glossary — Definitions
+# Glossary: Definitions
 
 A precise, sourced definitions reference for every domain term used across CAOS_SEISMIC. Terms are
 grouped by theme; within each group they read in a natural conceptual order. Equations are real
@@ -8,7 +8,7 @@ that use these terms in context see **[[Models-Classical]]**, **[[Models-ML]]** 
 
 Conventions used throughout: magnitudes are homogenized to moment magnitude $M_w$ where possible;
 $M_c$ is the magnitude of completeness; $b$ is the Gutenberg–Richter slope; $\beta = b\ln 10$;
-information gains are reported in **nats** (natural-log units), the CSEP convention — never bits.
+information gains are reported in **nats** (natural-log units), the CSEP convention, never bits.
 
 ---
 
@@ -99,7 +99,7 @@ The lowest magnitude above which (essentially) **all** events in a catalog are r
 model trained below $M_c$ learns the network's detection limits, not the Earth. $M_c$ varies in
 space and time and is estimated per region on the *training window only* (a single global $M_c$
 injects fake non-stationarity). Estimators: maximum-curvature (MAXC) + goodness-of-fit (GFT),
-cross-checked with EMR. The **+0.2 MAXC correction is California-tuned, not universal** — it must be
+cross-checked with EMR. The **+0.2 MAXC correction is California-tuned, not universal**, it must be
 re-validated per region. *Wiemer, S., & Wyss, M. (2000), BSSA 90(4), 859–869,
 doi:10.1785/0119990114; Woessner, J., & Wiemer, S. (2005), BSSA 95(2), 684–698,
 doi:10.1785/0120040007.*
@@ -111,12 +111,12 @@ magnitude above which a synthetic GR distribution fits the data to a chosen conf
 Wyss (2000), doi:10.1785/0119990114.*
 
 ### EMR (Entire-Magnitude-Range method)
-A maximum-likelihood $M_c$ estimator that models the *whole* magnitude range — GR above $M_c$ and a
-detection (incompleteness) function below it — yielding $M_c$ with an uncertainty estimate. Used as
+A maximum-likelihood $M_c$ estimator that models the *whole* magnitude range, GR above $M_c$ and a
+detection (incompleteness) function below it, yielding $M_c$ with an uncertainty estimate. Used as
 a cross-check on MAXC/GFT. *Woessner & Wiemer (2005), doi:10.1785/0120040007.*
 
 ### Short-term aftershock incompleteness
-Immediately after a large mainshock — exactly the highest-stakes, highest-traffic moment — the
+Immediately after a large mainshock, exactly the highest-stakes, highest-traffic moment, the
 catalog is grossly incomplete: $M_c$ spikes for hours to days as small events are buried in coda. A
 naive fit then **underestimates productivity** precisely when a large aftershock is most likely. The
 real-time update therefore uses a **time-dependent completeness** $M_c(t)$ (incompleteness-aware /
@@ -132,7 +132,7 @@ distribution and every rate forecast.
 ### Maximum magnitude ($M_{\max}$)
 The upper magnitude bound that truncates the exceedance integral and sets the **tail probability of
 the rare, high-impact events** that dominate risk. It is specified per region from regional hazard
-models and carried as an explicit, documented assumption with sensitivity reported — never left
+models and carried as an explicit, documented assumption with sensitivity reported, never left
 undefined.
 
 ### Exceedance probability
@@ -164,7 +164,7 @@ The set of all events (times, locations, magnitudes) observed strictly before $t
 clock guarantees the model only ever sees $\mathcal H_t = \{$events in $(-\infty, t)\}$.
 
 ### Hawkes process (self-exciting process)
-A point process in which each event *increases* the intensity of future events — a stationary
+A point process in which each event *increases* the intensity of future events, a stationary
 background plus the summed, decaying contribution of all past events. ETAS is the
 seismology-specific Hawkes process. *Hawkes (1971); for ETAS see Ogata (1988).*
 
@@ -182,17 +182,17 @@ magnitude.
 
 ### Branching ratio ($n$)
 The expected number of *direct* offspring (triggered events) per event in an ETAS / Hawkes process.
-It controls stability — see **subcriticality**.
+It controls stability, see **subcriticality**.
 
 ### Subcriticality / stationarity gate
-ETAS stability requires **two logically separate** conditions: (1) **finite branching** — the
+ETAS stability requires **two logically separate** conditions: (1) **finite branching**, the
 productivity × magnitude integral converges only if $\alpha < \beta$ (with $\beta = b\ln 10$); if
-$\alpha \ge \beta$ it diverges. (2) **Subcriticality** — *given* $\alpha < \beta$, the branching
+$\alpha \ge \beta$ it diverges. (2) **Subcriticality**, *given* $\alpha < \beta$, the branching
 ratio must satisfy $n < 1$. A fit with $n \ge 1$ is **supercritical** (explosive, non-stationary)
 and signals a mis-fit; it is rejected.
 
 ### Background rate $\mu(x,y)$
-The stationary, time-independent part of the intensity — where earthquakes occur independently of
+The stationary, time-independent part of the intensity, where earthquakes occur independently of
 recent triggering. Estimated by smoothing a **declustered** catalog (see **smoothed seismicity**),
 it both feeds ETAS and serves as the floor for cold-start cells.
 
@@ -230,7 +230,7 @@ doi:10.1785/0120160073.*
 
 ### STEP (Short-Term Earthquake Probability)
 The production reference for the *output shape*: it wraps Reasenberg–Jones clustering plus a
-background term into gridded shaking-probability maps — i.e. a "one-inference-per-short-interval"
+background term into gridded shaking-probability maps, i.e. a "one-inference-per-short-interval"
 probabilistic regional map, exactly the form of this product. *Gerstenberger, M. C., Wiemer, S.,
 Jones, L. M., & Reasenberg, P. A. (2005), Nature 435, 328–331, doi:10.1038/nature03622.*
 
@@ -240,8 +240,8 @@ The USGS scheduled cloud service that monitors ComCat and issues calibrated afte
 significant event. A real, honest operational analogue. *Page et al. (2016), doi:10.1785/0120160073.*
 
 ### OEF-Italy
-INGV's operational forecasting system, an **ensemble of three distinct models — ETAS + ETES +
-STEP** — running as a true prospective service for ~10 years. Its validation found it broadly
+INGV's operational forecasting system, an **ensemble of three distinct models, ETAS + ETES +
+STEP**, running as a true prospective service for ~10 years. Its validation found it broadly
 reliable, with a **documented underestimation during the 2016–2017 Central Italy (Amatrice–Norcia)
 sequence** caused by post-mainshock catalog incompleteness. *Spassiani, I., Falcone, G., Murru, M.,
 & Marzocchi, W. (2023), GJI 234(3), 2501–2518.*
@@ -249,7 +249,7 @@ sequence** caused by post-mainshock catalog incompleteness. *Spassiani, I., Falc
 ### EEPAS (Every Earthquake a Precursor According to Scale)
 A medium-term (months–years) precursory-scaling model: each event of precursor magnitude $M_p$
 contributes a rate density that is a product of magnitude, time, and location densities governed by
-scaling relations. It sits *outside* the short-term primary window — a feature/context source, not a
+scaling relations. It sits *outside* the short-term primary window, a feature/context source, not a
 core model. Its published density constants contain **known typos across papers**, so any use must
 pin to a reference implementation (pyCSEP / floatCSEP). *Rhoades, D. A., & Evison, F. F. (2004),
 Pure Appl. Geophys. 161, 47–72, doi:10.1007/s00024-003-2434-9.*
@@ -268,7 +268,7 @@ A long-term, time-dependent recurrence model used where paleoseismic data constr
 recurrence interval. The inter-event-time density is inverse-Gaussian,
 $$f(t;\mu,\alpha) = \sqrt{\frac{\mu}{2\pi\,\alpha^2 t^3}}\;\exp\!\left(-\frac{(t-\mu)^2}{2\,\mu\,\alpha^2 t}\right),$$
 with mean recurrence $\mu$ and aperiodicity $\alpha$ (coefficient of variation). With few observed
-cycles $\alpha$ is poorly constrained and the gain over plain Poisson is marginal — no renewal skill
+cycles $\alpha$ is poorly constrained and the gain over plain Poisson is marginal, no renewal skill
 is claimed where data do not support it. *Matthews, M. V., Ellsworth, W. L., & Reasenberg, P. A.
 (2002), BSSA 92, 2233–2250, doi:10.1785/0120010267.*
 
@@ -305,7 +305,7 @@ likelihood on held-out, time-causal data.
 ### Neural temporal point process (NTPP / neural TPP)
 A TPP whose intensity (or its components) is parameterized by a neural network (RNN, LSTM, attention/
 transformer), learning event dynamics from data. Foundational architectures (validated on
-*non-seismic* streams — their log-likelihood wins do **not** automatically transfer to seismicity)
+*non-seismic* streams, their log-likelihood wins do **not** automatically transfer to seismicity)
 include RMTPP (Du et al., 2016, doi:10.1145/2939672.2939875), the Neural Hawkes Process (Mei &
 Eisner, 2017, arXiv:1612.09328), Self-Attentive Hawkes (Zhang et al., 2020, arXiv:1907.07561), and
 the Transformer Hawkes Process (Zuo et al., 2020, PMLR v119).
@@ -334,7 +334,7 @@ doi:10.1038/s41598-023-38033-9.*
 ### EarthquakeNPP
 The decisive 2026 benchmark: five modern neural point processes (NSTPP, DeepSTPP, AutoSTPP, DSTPP,
 SMASH) on California 1971–2021 with **strict chronological splits** and CSEP consistency tests.
-**None outperformed ETAS** — the gap is largest on the **spatial test** (best NPP ≈ 68.6 % vs ETAS
+**None outperformed ETAS**, the gap is largest on the **spatial test** (best NPP ≈ 68.6 % vs ETAS
 ≈ 92.0 % pass rate), exactly where forecasting value lives. It also repaired a **data-leakage flaw**
 in earlier work (non-chronological splits + excluding the Tohoku sequence inflate metrics). The
 honest conclusion: *no pure ML / NPP has robustly beaten ETAS in prospective CSEP as of 2026.*
@@ -343,7 +343,7 @@ honest conclusion: *no pure ML / NPP has robustly beaten ETAS in prospective CSE
 ### The DeVries trap (over-parameterization + wrong metric)
 The canonical cautionary tale: a deep net (~13,451 parameters, AUC 0.85 for aftershock spatial
 pattern) was matched by a **2-parameter logistic regression** ("one neuron") on a single physical
-feature. Root causes — massive over-parameterization vs ~199 effective mainshocks, a per-cell
+feature. Root causes, massive over-parameterization vs ~199 effective mainshocks, a per-cell
 "computer-vision" framing inflating the apparent sample size, and **AUC being the wrong metric** for
 rate forecasting. *DeVries, P. M. R., et al. (2018), Nature 560, 632–634,
 doi:10.1038/s41586-018-0438-y; rebuttal Mignan, A., & Broccardo, M. (2019), Nature 575, E1–E3,
@@ -352,7 +352,7 @@ doi:10.1038/s41586-019-1582-8.*
 ### Detection is not forecasting
 The hard line between two distinct tasks. ML *waveform* models (PhaseNet, EQTransformer, PhaseNO,
 SeisBench, the SeisLM foundation model) are mature/production for phase-picking, detection,
-association and characterization — they build **better, more complete catalogs** (lower, more stable
+association and characterization, they build **better, more complete catalogs** (lower, more stable
 $M_c$), which helps both ETAS and neural forecasters. But they **do not forecast**. Product copy
 keeps the detection/forecasting line explicit so detection branding never implies prediction.
 *SeisLM: arXiv:2410.15765.*
@@ -397,7 +397,7 @@ doi:10.1103/PhysRevLett.101.018501.*
 
 ### CSEP (Collaboratory for the Study of Earthquake Predictability)
 The community-endorsed framework (grown out of RELM, California) for *prospective* earthquake
-forecast testing. Using its standard tests — not bespoke metrics — is what makes the product
+forecast testing. Using its standard tests, not bespoke metrics, is what makes the product
 defensible. *Schorlemmer, D., et al. (2007), SRL 78(1), 17–29, doi:10.1785/gssrl.78.1.17.*
 
 ### pyCSEP
@@ -417,7 +417,7 @@ forecast because the Poisson grid tests over-reject during sequences. *Savran, W
 BSSA 110(4), 1799–1817, doi:10.1785/0120200026.*
 
 ### Over-dispersion
-Regional seismicity has variance $\gg$ mean (because of clustering) — it is **over-dispersed**
+Regional seismicity has variance $\gg$ mean (because of clustering), it is **over-dispersed**
 relative to Poisson. Consequence: Poisson grid tests over-reject during aftershock sequences, and the
 pessimistic uncertainty bound must be **wider than a naive Poisson interval** (negative-binomial
 behaviour). *Kagan, Y. Y. (2017), GJI 211(1), 335–345, doi:10.1093/gji/ggx300.*
@@ -450,21 +450,21 @@ Poisson/negative-binomial number-test variants are preferred. *Werner, M. J., et
 101(4), 1630–1648, doi:10.1785/0120090340.*
 
 ### Comparison test
-A test of whether model A is **better** than model B — the only thing that establishes **skill**.
+A test of whether model A is **better** than model B, the only thing that establishes **skill**.
 Skill is claimed only by winning a comparison test against a real baseline (smoothed-seismicity *and*
 ETAS) with a confidence interval excluding zero.
 
 ### Information gain per earthquake (IGPE)
 The comparison metric, in **nats**:
 $$I_N(A,B) = \frac{1}{N}\sum_{i=1}^{N}\big(\ln\lambda_A(k_i) - \ln\lambda_B(k_i)\big) - \frac{\hat N_A - \hat N_B}{N}.$$
-It is **state-dependent** — positive and large during active sequences (gains up to orders of
+It is **state-dependent**, positive and large during active sequences (gains up to orders of
 magnitude on peak days), near zero in quiet periods, with a modest all-period average. For scale,
 time-independent California CSEP contrasts give only about **−0.7 to +0.5 nats**; there is no stable
 "2–3" steady-state value. *Rhoades, D. A., et al. (2011), Acta Geophysica 59(4), 728–747,
 doi:10.2478/s11600-011-0013-5.*
 
 ### Nats
-Natural-logarithm units of information — the **CSEP convention** for information gain (a gain in
+Natural-logarithm units of information, the **CSEP convention** for information gain (a gain in
 $\ln$ space). All gains in this project are reported in nats, never bits ($\log_2$).
 
 ### T-test and W-test
@@ -479,7 +479,7 @@ $\hat L_{obs} = \sum_{i=1}^{N_{obs}} \log\hat\lambda_s(k_i) - \bar N$, evaluated
 distribution from the synthetic-catalog ensemble (the over-dispersion-honest path).
 
 ### Proper scoring rule
-A scoring rule that is optimized (in expectation) only by the *true* probability — it cannot be gamed
+A scoring rule that is optimized (in expectation) only by the *true* probability, it cannot be gamed
 by miscalibration. The project reports the logarithmic score $\mathrm{LogS}(p,y) = -\ln p(y)$, the
 Brier score, and CRPS. *Gneiting, T., & Raftery, A. E. (2007), JASA 102(477), 359–378,
 doi:10.1198/016214506000001437.*
@@ -518,7 +518,7 @@ L., et al. (2024), Reviews of Geophysics 62, doi:10.1029/2023RG000823.*
 ### Pseudo-prospective testing
 Back-analysis that mimics a true prospective run via the forecast clock: at each daily issue time the
 model is handed only the catalog slice $(-\infty, t)$, the forecast is sealed, then the clock
-advances — making temporal leakage *structurally impossible*.
+advances, making temporal leakage *structurally impossible*.
 
 ### Forecast clock
 The strict driver enforcing pseudo-prospective discipline: features come only from $(-\infty, t)$,
@@ -532,7 +532,7 @@ inflates its apparent skill. The five engineered-against modes: **temporal leaka
 **multiple-testing inflation**. *Mizrahi et al. (2024), doi:10.1029/2023RG000823.*
 
 ### Input-state snapshot
-The immutable, versioned record — for *each* daily issue — of the exact catalog state, the $M_c$ grid,
+The immutable, versioned record, for *each* daily issue, of the exact catalog state, the $M_c$ grid,
 the declustering choice, the model version, and all parameters. It makes any past forecast
 byte-reproducible and scorable against the catalog *as it was at issue time*, never a retroactively
 improved one. Reproducibility here is existential, not a nicety.
@@ -543,7 +543,7 @@ improved one. Reproducibility here is existential, not a nicety.
 
 ### Calibration
 The property that forecast probabilities match observed frequencies ("when we said 5 %, it happened
-~5 % of the time"). Calibration is a **release blocker** — an uncalibrated probability does not ship.
+~5 % of the time"). Calibration is a **release blocker**, an uncalibrated probability does not ship.
 The public probability is recalibrated (isotonic / Platt) and validated per horizon.
 
 ### Reliability diagram
@@ -562,9 +562,9 @@ observation is uniformly distributed. Deviations from uniformity reveal miscalib
 ### Epistemic vs. aleatory uncertainty
 **Epistemic** uncertainty is reducible (parameter and model uncertainty); **aleatory** uncertainty is
 the irreducible randomness of the process. The published bounds must be a *real* decomposition of
-both — not a cosmetic Poisson interval.
+both, not a cosmetic Poisson interval.
 
-### Uncertainty bounds (optimistic / expected / pessimistic — P10 / median / P90)
+### Uncertainty bounds (optimistic / expected / pessimistic: P10 / median / P90)
 The published triad. The bounds are sourced from ETAS parameter uncertainty (MLE covariance /
 bootstrap / INLAbru posterior), propagated $M_c$ and $b$ uncertainty, structural / model-selection
 uncertainty, **and** the over-dispersion (negative-binomial) correction. A pessimistic bound that is
@@ -605,20 +605,20 @@ most expected.
 
 ### Ocean tidal loading (OTL)
 The crustal stress from the weight of ocean tides. **At coastal/subduction margins OTL dominates the
-body tide** — skipping it is the single biggest tidal-modeling error. Computed with SPOTL
+body tide**, skipping it is the single biggest tidal-modeling error. Computed with SPOTL
 (`nloadf`/`hartid`) and a global ocean-tide model (TPXO/GOT/FES); the body tide via pygtide (ETERNA
 PREDICT).
 
 ### Schuster test
 The standard test for tidal phase selectivity: each event is a unit vector at its tidal phase angle;
 the length of the vector sum gives a p-value against the null of random occurrence ("Schuster walk").
-**Caveat:** the p-value depends on $N$ — huge catalogs make tiny effects "significant," so report
+**Caveat:** the p-value depends on $N$, huge catalogs make tiny effects "significant," so report
 **effect size** (rate-modulation amplitude), not just $p$; declustering matters (aftershocks share
 the mainshock's tidal phase).
 
 ### Nonvolcanic tremor / slow-slip events (SSE) / LFE
 Slow-earthquake phenomena that respond to the *same* ~kPa tidal stresses **far more strongly** than
-ordinary earthquakes — the strongest, least-disputed tidal signal. Tremor rate is **exponential** in
+ordinary earthquakes, the strongest, least-disputed tidal signal. Tremor rate is **exponential** in
 tidal shear stress; fortnightly (Mf) modulation of tremor acts as an in-situ stressmeter. Kept as a
 **separate channel** from the fast-earthquake model where tremor/SSE catalogs exist. *van der Elst,
 N. J., et al. (2016), PNAS 113, 8601–8606, doi:10.1073/pnas.1524316113; Rubinstein, J. L., et al.
@@ -630,8 +630,8 @@ N. J., et al. (2016), PNAS 113, 8601–8606, doi:10.1073/pnas.1524316113; Rubins
 
 ### Tectonic regime
 A classification of the stress/faulting environment that conditions the global model. The project
-uses five regimes — **subduction interface**, **intraslab**, **crustal / strike-slip**,
-**intraplate**, and **ridge** — each with its own ETAS priors anchored on the USGS OAF tectonic-regime
+uses five regimes, **subduction interface**, **intraslab**, **crustal / strike-slip**,
+**intraplate**, and **ridge**, each with its own ETAS priors anchored on the USGS OAF tectonic-regime
 study. *Page, M. T., et al. (2016), BSSA 106(5), 2290–2301, doi:10.1785/0120160073.*
 
 ### Tile (interior + halo)
@@ -641,7 +641,7 @@ aggregation). Per-tile fitting avoids the global $O(N^2)$ cost and lets each til
 prior; a supercritical or data-thin tile falls back to its smoothed null.
 
 ### View (region as a view into the global field)
-In the global scope, any country/region is a **view** into one global forecast field — not a
+In the global scope, any country/region is a **view** into one global forecast field, not a
 separately trained model. This is what makes cross-country **bias comparison** (high- vs
 low-seismicity) a first-class evaluation goal.
 
@@ -661,7 +661,7 @@ must not reuse generic California parameters.
 
 ### Probability field
 The default Monitoring view: a *continuous* expected-count/rate surface on a perceptually-uniform
-sequential colormap (viridis/magma-class — **not** a red traffic-light ramp), with a calibrated
+sequential colormap (viridis/magma-class, **not** a red traffic-light ramp), with a calibrated
 numeric legend. The honest object is "where the conditional rate is elevated relative to its own
 long-term baseline," never "alerts."
 
@@ -678,12 +678,12 @@ sequences.
 ### Calibration badge (traffic-light, model quality only)
 A compact always-present badge driven by the CSEP tests. The green/amber/red triad is reserved
 **exclusively for model quality** (green = within CSEP consistency, amber = borderline, red =
-rejected/under-tested) — the **only** place red appears, describing model quality, never earthquake
+rejected/under-tested), the **only** place red appears, describing model quality, never earthquake
 danger.
 
 ### Coverage mask / staleness banner
 Honest degradation signals. The **coverage mask** hatches regions outside the validated footprint
-(blank never means safe). The **staleness banner** shows "generated {UTC} · next run {UTC}" — with
+(blank never means safe). The **staleness banner** shows "generated {UTC} · next run {UTC}", with
 one inference per day, the user must know the data's age; a failed run degrades visibly rather than
 silently serving a stale artifact.
 
@@ -694,7 +694,7 @@ test summary + reliability points, the coverage mask, and provenance. The raw ~6
 grid is **never** shipped to the browser.
 
 ### Git-as-data publishing
-The deploy pattern: the daily job commits the compact artifact (scoped `git add results/` — never
+The deploy pattern: the daily job commits the compact artifact (scoped `git add results/`, never
 `git add -A`) and pushes to the public repo; the static site auto-rebuilds. No processing backend on
 the request path.
 
@@ -709,19 +709,19 @@ ObsPy's `Client`. Has a **20,000-event-per-request cap** (tile larger queries) a
 incremental deltas.
 
 ### ComCat (ANSS Comprehensive Earthquake Catalog)
-The USGS real-time, no-auth, daily-current global catalog — the **daily inference spine**. The
+The USGS real-time, no-auth, daily-current global catalog, the **daily inference spine**. The
 `magType` field is first-class (mixing magnitude types distorts the GR tail). US Government work,
 public domain (non-US networks keep their own attribution).
 
 ### ISC-GEM
 The Global Instrumental Earthquake Catalogue (1904–2021, $M\ge5.5$, Mw-homogenized, relocated; v12.1,
-doi:10.31905/d808b825) — the **long-term homogeneous anchor** for b-value, large-event recurrence,
+doi:10.31905/d808b825), the **long-term homogeneous anchor** for b-value, large-event recurrence,
 and the magnitude-conversion overlap. Licensed **CC-BY-SA 3.0** (share-alike: a redistributed derived
 catalog must keep the license + attribution).
 
 ### GCMT (Global Centroid Moment Tensor)
 The catalog of centroid moment tensors for ~all $M\gtrsim5$ events since 1976 (Mw, nodal planes, P/T
-axes) — the **mechanism enricher** and a Mw anchor. NDK format.
+axes), the **mechanism enricher** and a Mw anchor. NDK format.
 
 ### Regional networks (CSN, SCEDC/NCEDC, GeoNet, INGV, JMA)
 The source of short-horizon skill (low, stable $M_c$): Chile → **CSN** (via EarthScope/IRIS, net

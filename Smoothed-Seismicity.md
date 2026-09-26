@@ -1,17 +1,17 @@
-# Smoothed Seismicity — the adaptive-kernel spatial background and the stationary Poisson null
+# Smoothed Seismicity: the adaptive-kernel spatial background and the stationary Poisson null
 
 > A single-topic deep page. Smoothed seismicity is the model that answers **"where do
 > earthquakes happen?"** by turning a catalog of past small events into a smooth, stationary map of
 > the long-term rate. It is the most consequential "boring" model in the whole system, because it
 > plays **two jobs at once**: it is the spatial background $\mu(x,y)$ that the time-dependent
 > [ETAS](Models-Classical#3-etas) model needs, and it is the **stationary, time-independent Poisson
-> reference** — the *mandatory null* that every time-dependent or machine-learning forecaster must
+> reference**, the *mandatory null* that every time-dependent or machine-learning forecaster must
 > demonstrably beat in prospective [CSEP](Evaluation-and-Tests) testing before it can claim any
 > forecasting skill at all.
 
 **Honest framing.** This page describes a *forecast*, not a *prediction*. Smoothed seismicity
-produces a **conditional rate density** — a number of expected events per unit area per unit time
-per magnitude bin — never a deterministic statement that an event will or will not occur. It is
+produces a **conditional rate density**, a number of expected events per unit area per unit time
+per magnitude bin, never a deterministic statement that an event will or will not occur. It is
 *time-independent by construction*: it says nothing about *when*, only about the long-run *where*
 and *how often*. The published quantity is always a bounded probability in $(0,1)$, shown next to
 its own long-term baseline.
@@ -21,7 +21,7 @@ its own long-term baseline.
 ## Table of contents
 
 1. [Intuition and history](#1-intuition-history)
-2. [The governing model — kernel density of a point process](#2-governing-model)
+2. [The governing model: kernel density of a point process](#2-governing-model)
 3. [The adaptive power-law kernel](#3-adaptive-kernel)
 4. [Why adaptive bandwidth, not fixed bandwidth](#4-why-adaptive)
 5. [From a spatial density to a space–rate–magnitude forecast](#5-density-to-forecast)
@@ -47,7 +47,7 @@ $M \ge 5$ than a region that has been seismically silent. The locations of small
 effect, a dense, cheap proxy for the spatial loading and fault geometry that we cannot observe
 directly.
 
-The naïve way to use this observation — counting events in fixed grid cells — is badly behaved:
+The naïve way to use this observation, counting events in fixed grid cells, is badly behaved:
 cells are arbitrary, the map is discontinuous at cell boundaries, an empty cell next to a busy cell
 reads as "impossible" when it is merely "undersampled", and the resolution is fixed regardless of
 how much data there is locally. **Kernel smoothing** fixes all of these. Instead of binning, each
@@ -55,12 +55,12 @@ past event is replaced by a smooth "bump" (a kernel) centred on its epicentre, a
 summed to give a continuous density field. Where events are dense the bumps overlap and the density
 is high; where events are sparse the density tapers smoothly to a low, non-zero floor.
 
-The decisive methodological step — and what makes this a genuinely competitive forecast rather than
-a textbook exercise — is the **adaptive bandwidth** introduced by Helmstetter, Kagan & Jackson
+The decisive methodological step, and what makes this a genuinely competitive forecast rather than
+a textbook exercise, is the **adaptive bandwidth** introduced by Helmstetter, Kagan & Jackson
 (2007). The width of each bump is *not fixed*; it is set by the local data density, so that
 well-sampled fault traces are imaged sharply and sparsely-sampled regions are smoothed broadly.
 This single idea let an unassuming, parameter-light, time-independent model become the
-**best-performing time-independent forecast** in the RELM/CSEP California experiments — beating
+**best-performing time-independent forecast** in the RELM/CSEP California experiments, beating
 several far more elaborate models. Werner et al. (2011) later extended the same machinery to
 **time-dependent** adaptive smoothing, and the testing/evaluation discipline around it grew into the
 modern CSEP framework. The model is now a standard ingredient of national hazard models and the
@@ -82,7 +82,7 @@ flowchart LR
 
 <a name="2-governing-model"></a>
 
-## 2. The governing model — kernel density of a point process
+## 2. The governing model: kernel density of a point process
 
 Treat the past epicentres $\{(x_i, y_i)\}_{i=1}^{N}$ as a realisation of an inhomogeneous spatial
 Poisson point process with unknown intensity $\mu(x,y)$ (events per unit area per unit time). The
@@ -96,7 +96,7 @@ proper probability density over the plane,
 
 $$\int_{\mathbb{R}^2} K_{d}(\lVert \mathbf{r} \rVert)\, d\mathbf{r} = 1,$$
 
-so that if we sum $N$ kernels the total integral is exactly $N$ — the estimated density conserves
+so that if we sum $N$ kernels the total integral is exactly $N$, the estimated density conserves
 the number of events. Multiplying by a temporal rate (events per unit time) turns this *spatial
 density* into a *spatial-rate* field. The estimator is **non-parametric**: it makes no assumption
 about the functional shape of $\mu(x,y)$, only that nearby past events indicate elevated future
@@ -106,7 +106,7 @@ The same object can be written as the background term of the general
 [conditional intensity](Models-Classical#0-how-these-models-fit-together) of a marked space–time
 point process. In a pure smoothed-seismicity (time-independent) forecast, the triggering sum is
 absent and the intensity is **just** $\mu(x,y)$ multiplied by a magnitude density and a horizon
-length — i.e. a stationary Poisson process in time. That is exactly what makes it the natural
+length, i.e. a stationary Poisson process in time. That is exactly what makes it the natural
 *null*: it is the conditional-intensity model with the time-dependence switched off.
 
 ---
@@ -116,15 +116,15 @@ length — i.e. a stationary Poisson process in time. That is exactly what makes
 ## 3. The adaptive power-law kernel
 
 Helmstetter, Kagan & Jackson (2007) use an isotropic **power-law** kernel rather than a Gaussian,
-because earthquake epicentres have heavy spatial tails — neighbouring faults are correlated over
+because earthquake epicentres have heavy spatial tails, neighbouring faults are correlated over
 long distances and a Gaussian decays far too fast. The kernel has the form
 
 $$K_{d}(r) = \frac{C(d)}{\big(r^2 + d^2\big)^{s}},$$
 
-- $r$ — horizontal distance from the kernel's centre (the event) to the evaluation point.
-- $d$ — the **bandwidth** (smoothing length) of this kernel.
-- $s$ — the power-law exponent controlling how fast the kernel decays at large $r$.
-- $C(d)$ — the **normalization constant**, chosen so the kernel integrates to 1 over the plane.
+- $r$: horizontal distance from the kernel's centre (the event) to the evaluation point.
+- $d$: the **bandwidth** (smoothing length) of this kernel.
+- $s$: the power-law exponent controlling how fast the kernel decays at large $r$.
+- $C(d)$: the **normalization constant**, chosen so the kernel integrates to 1 over the plane.
 
 For a power-law $1/(r^2 + d^2)^{s}$ on the plane, the normalization follows from the radial integral
 
@@ -138,7 +138,7 @@ infinite plane (in practice the domain is finite, but $s > 1$ is the well-posed 
 near-field behaviour is regularized by $d^2$: at the event itself ($r = 0$) the kernel takes the
 finite value $C(d)/d^{2s}$, avoiding the singularity a bare $1/r^{2s}$ would have.
 
-> **Implementation note — do not hard-code the exponent.** The exponent $s$ and the matching
+> **Implementation note, do not hard-code the exponent.** The exponent $s$ and the matching
 > normalization $C(d)$ are **not a single universal constant** across the Helmstetter–Kagan–Jackson
 > family of papers. Both a power-$1$ form ($s = 1$, $\propto 1/(r^2 + d^2)$) and a power-$3/2$ form
 > ($s = 3/2$, $\propto 1/(r^2 + d^2)^{3/2}$) appear, depending on the specific kernel, the
@@ -163,9 +163,9 @@ with $n \approx 6$ (a hyperparameter, optimized retrospectively, *not* a constan
 consequences:
 
 - **Where data are dense** (an active, well-imaged fault trace), the $n$-th neighbour is close, so
-  $d_i$ is small and the kernel is *narrow* — the fault is imaged sharply.
+  $d_i$ is small and the kernel is *narrow*, the fault is imaged sharply.
 - **Where data are sparse** (a quiet region, the edge of a network), the $n$-th neighbour is far, so
-  $d_i$ is large and the kernel is *broad* — the rate is spread out and no single isolated event
+  $d_i$ is large and the kernel is *broad*, the rate is spread out and no single isolated event
   produces a spurious hot-spot.
 
 This automatic, data-driven trade-off is exactly what a fixed-bandwidth estimator cannot do. A
@@ -189,7 +189,7 @@ by construction**, but the *adaptive* bandwidth introduces a mild dependence on 
 define the neighbours. For the canonical time-independent forecast, the bandwidths are computed once
 from a long *learning* catalog and then held fixed, preserving stationarity. Werner et al. (2011)
 deliberately *relax* this to build a **time-dependent** adaptive-smoothing variant that updates as
-new events arrive — a different, short-term product.
+new events arrive, a different, short-term product.
 
 ---
 
@@ -200,7 +200,7 @@ new events arrive — a different, short-term product.
 A CSEP-testable forecast is a **rate in every space–magnitude bin** over a fixed horizon. The
 smoothed density $\mu(x,y)$ supplies the *spatial* factor; it is multiplied by a *magnitude* factor
 (Gutenberg–Richter) and a *temporal* factor (the horizon length) under the assumption of
-**separability** — that the magnitude distribution is the same everywhere and does not depend on
+**separability**, that the magnitude distribution is the same everywhere and does not depend on
 location or time.
 
 The expected number of events in spatial cell $s_j$, magnitude bin $m_i$, over horizon $T$ is
@@ -211,7 +211,7 @@ $$\lambda(s_j, m_i) = \underbrace{\Big[\textstyle\int_{s_j} \mu(x,y)\, dx\, dy\B
 
 where $N_{\text{tot}}(T)$ is the total forecast number of events $\ge M_c$ over the horizon (the
 temporal scaling), and the bracketed magnitude factor is the Gutenberg–Richter probability that an
-event falls in bin $[m_i, m_i + \Delta M)$ — see [Gutenberg–Richter](Models-Classical#1-gutenbergrichter).
+event falls in bin $[m_i, m_i + \Delta M)$, see [Gutenberg–Richter](Models-Classical#1-gutenbergrichter).
 The spatial weights are normalized so that $\sum_j \int_{s_j}\mu = 1$, so $\mu$ acts as a spatial
 *probability* and $N_{\text{tot}}$ carries the absolute rate.
 
@@ -225,7 +225,7 @@ P(\ge 1 \text{ event} \ge M^*) = 1 - e^{-N_{\ge M^*}}.$$
 
 This is the same $P = 1 - e^{-N}$ formula used everywhere in the system; only the quality of the
 rate $\lambda$ differs between models. For the pure smoothed-seismicity null, $\lambda$ is
-*constant in time*, so on a quiet day it reads exactly at climatology — which is precisely the
+*constant in time*, so on a quiet day it reads exactly at climatology, which is precisely the
 behaviour we want from a null.
 
 ---
@@ -237,7 +237,7 @@ behaviour we want from a null.
 A smoothed-seismicity *background* must reflect the **long-term average** rate of *independent*
 events, not the transient inflation of an ongoing aftershock sequence. If the raw catalog is
 smoothed directly, a single recent large mainshock and its thousands of aftershocks would paint a
-huge, spurious hot-spot that has nothing to do with the long-run loading — the map would be a
+huge, spurious hot-spot that has nothing to do with the long-run loading, the map would be a
 photograph of last month's burst, not the decade's tectonics. Therefore the catalog is
 **declustered first**: aftershock and foreshock bursts are stripped so that only (approximately)
 independent mainshocks remain, and the smoothing then images the stationary spatial structure.
@@ -269,11 +269,11 @@ The smoothed-seismicity model is refreshingly parameter-light. The quantities to
    it is *optimized retrospectively*: the learning catalog is split into a fitting period and a
    target period, the forecast is generated for a grid of candidate $n$ values, and the $n$ that
    **maximizes the out-of-sample log-likelihood** of the target events is selected.
-2. **The kernel exponent $s$** (and the matching normalization $C(d)$) — pinned to the chosen
+2. **The kernel exponent $s$** (and the matching normalization $C(d)$): pinned to the chosen
    reference implementation (§3).
-3. **The completeness magnitude $M_c$** — the lowest magnitude included in the smoothing catalog
+3. **The completeness magnitude $M_c$**: the lowest magnitude included in the smoothing catalog
    (small events dominate the count, so a stable, low $M_c$ is what gives the map its resolution).
-4. **The Gutenberg–Richter $b$-value** — for the magnitude factor; estimated by the binning-corrected
+4. **The Gutenberg–Richter $b$-value**: for the magnitude factor; estimated by the binning-corrected
    Aki–Utsu MLE, never hard-coded to 1.
 
 The optimization objective is the **point-process log-likelihood** of the held-out target events
@@ -284,12 +284,12 @@ $$\ln L = \sum_{k} \big[\, -\lambda_k + \omega_k \ln \lambda_k - \ln(\omega_k!) 
 
 summed over space–magnitude bins $k$. Maximizing this over $n$ (and any other free hyperparameters)
 selects the smoothing that best predicts events it has never seen. This *retrospective optimization
-under an out-of-sample likelihood* is what protects the model from over-fitting — a fixed bandwidth
+under an out-of-sample likelihood* is what protects the model from over-fitting, a fixed bandwidth
 tuned in-sample would look great in-sample and fail prospectively, which is exactly the kind of
 self-deception the [evaluation framework](Evaluation-and-Tests) is designed to expose.
 
-Crucially, all hyperparameters must be frozen on data *strictly before* the forecast period — the
-forecast-clock causal cutoff — so that the reported skill is genuinely prospective and not a
+Crucially, all hyperparameters must be frozen on data *strictly before* the forecast period, the
+forecast-clock causal cutoff, so that the reported skill is genuinely prospective and not a
 hindsight artifact.
 
 ---
@@ -300,18 +300,18 @@ hindsight artifact.
 
 Smoothed seismicity earns its central place because it serves two structurally different purposes.
 
-**Role 1 — the spatial background $\mu(x,y)$ of ETAS.** The ETAS conditional intensity is
+**Role 1, the spatial background $\mu(x,y)$ of ETAS.** The ETAS conditional intensity is
 $\lambda(t,x,y\mid\mathcal{H}_t) = \mu(x,y) + (\text{triggering sum})$. The background term $\mu$ is
 *where independent events nucleate*, and smoothed seismicity (on a declustered catalog) is the
 standard, best-available estimate of exactly that. A poorly-chosen background degrades ETAS
-everywhere the triggering sum is small — i.e. on the quiet majority of the map and the quiet
+everywhere the triggering sum is small, i.e. on the quiet majority of the map and the quiet
 majority of days. So the quality of the background is not a side detail; it dominates the
 all-period score.
 
-**Role 2 — the stationary Poisson null.** A *time-independent* forecast is, by definition, the
+**Role 2, the stationary Poisson null.** A *time-independent* forecast is, by definition, the
 hypothesis "the future rate equals the smoothed past rate, with no time-dependence." This is the
-honest **null hypothesis** for the whole product. Any model that adds time-dependence — ETAS, a
-neural point process, a tidal covariate — must show, in *prospective* CSEP comparison tests, a
+honest **null hypothesis** for the whole product. Any model that adds time-dependence, ETAS, a
+neural point process, a tidal covariate, must show, in *prospective* CSEP comparison tests, a
 **positive and statistically significant information gain per earthquake** over this null. If it
 cannot, the added machinery is adding noise, not skill, and must not touch a public number.
 
@@ -326,7 +326,7 @@ flowchart LR
 ```
 
 This is a sharp, honest bar. In prospective California CSEP, even the *spread* of time-independent
-models against a smoothed-seismicity reference is only of order a fraction of a nat per earthquake —
+models against a smoothed-seismicity reference is only of order a fraction of a nat per earthquake, 
 the null is genuinely hard to beat, and saying so openly is part of the product's credibility.
 
 ---
@@ -342,13 +342,13 @@ the null is genuinely hard to beat, and saying so openly is part of the product'
 - **Stationarity.** The spatial rate does not change over the forecast horizon (true to good
   approximation over years, by construction in the time-independent variant).
 - **Separability of magnitude.** The Gutenberg–Richter distribution is the same everywhere (a
-  simplification — $b$ genuinely varies in space, which a refined version maps locally).
+  simplification, $b$ genuinely varies in space, which a refined version maps locally).
 - **Isotropy of the kernel.** Each event smears out in a circularly symmetric bump, whereas real
   seismicity is elongated along fault strike (an anisotropic kernel does better but adds parameters).
 
 **Strengths.**
 
-- **Best-performing time-independent forecast** in the RELM/CSEP California experiments — a strong,
+- **Best-performing time-independent forecast** in the RELM/CSEP California experiments: a strong,
   hard-to-beat baseline despite its simplicity.
 - **Parameter-light and transparent.** One main hyperparameter ($n$), no hidden tuning, fully
   auditable. This is exactly the property you want in a *null*.
@@ -360,10 +360,10 @@ the null is genuinely hard to beat, and saying so openly is part of the product'
 **Limitations (stated honestly).**
 
 - **Blind to silent faults.** A fault that is fully locked and has produced *no* recent
-  microseismicity gets a low rate — yet it may be precisely where the next great earthquake strikes.
+  microseismicity gets a low rate, yet it may be precisely where the next great earthquake strikes.
   This is the model's deepest weakness, and it is why geodetic strain (which images loading on
   *silent* faults) is a valuable complementary input to the **background** term.
-- **No time information.** By design it cannot raise the rate during an active sequence — that is
+- **No time information.** By design it cannot raise the rate during an active sequence: that is
   ETAS's job. On its own it under-warns during aftershock storms and over-warns on the day after
   they end.
 - **Catalog-quality sensitive.** A change in network detection capability changes $M_c$ and the
@@ -388,7 +388,7 @@ at least one $M \ge 6$** in a $0.1° \times 0.1°$ cell located on a busy fault 
 
 2. **Spatial weight.** Summing the kernels and integrating over our target cell gives a spatial
    probability weight, say $\int_{\text{cell}}\mu \approx 3\times 10^{-3}$ (the cell holds 0.3 % of
-   the region's long-term rate). On a quiet cell far from any trace this might be $10^{-6}$ — small,
+   the region's long-term rate). On a quiet cell far from any trace this might be $10^{-6}$, small,
    but *never exactly zero*, which is the point of smoothing.
 
 3. **Temporal rate.** The total rate $\ge M_c$ is $N/T = 10{,}000/20 = 500$ independent events per
@@ -405,10 +405,10 @@ at least one $M \ge 6$** in a $0.1° \times 0.1°$ cell located on a busy fault 
    $$P(\ge 1\ M\!\ge\!6 \text{ in the cell, 1 yr}) = 1 - e^{-1.5\times 10^{-4}} \approx 1.5\times 10^{-4}
    \;\;(\approx 0.015\%).$$
 
-The number is deliberately tiny — a single small cell over a single year is a rare-event problem,
+The number is deliberately tiny, a single small cell over a single year is a rare-event problem,
 and an *honest* time-independent forecast says so. The value of the model is not any single cell's
 number but the **relative** field: this busy-trace cell carries a rate **three orders of magnitude
-higher** than a quiet off-fault cell, and that spatial contrast — calibrated and testable — is the
+higher** than a quiet off-fault cell, and that spatial contrast, calibrated and testable, is the
 information content. A genuine time-dependent model is then judged by whether it can sharpen this
 field *and* track *when*, beating the flat-in-time null it started from.
 
@@ -422,7 +422,7 @@ In an operational system that issues one forecast per day, smoothed seismicity i
 floor**:
 
 - It is the **cold-start / quiescent-cell rate.** Where recent seismicity is sparse or absent, the
-  conditional rate does not collapse to zero and does not jump to an arbitrary hard-coded floor — it
+  conditional rate does not collapse to zero and does not jump to an arbitrary hard-coded floor, it
   **floors to the long-term smoothed background $\mu(x,y)$**. This is what makes a "quiet" cell read
   as *low-but-real climatology* rather than *impossible* (and, critically, a blank cell must never
   be allowed to read as "safe").
@@ -475,7 +475,7 @@ background right is, quietly, most of the job.
 
 ---
 
-*See also: [Models — Classical](Models-Classical) ·
+*See also: [Models, Classical](Models-Classical) ·
 [Brownian Passage Time](Brownian-Passage-Time) ·
 [Rate-and-State & Coulomb](Rate-and-State-and-Coulomb) ·
 [Evaluation & Tests](Evaluation-and-Tests) · [Data Sources](Data-Sources) ·

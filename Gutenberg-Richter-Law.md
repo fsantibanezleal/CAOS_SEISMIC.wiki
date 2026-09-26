@@ -1,10 +1,10 @@
-# Gutenberg–Richter Law — the frequency–magnitude relation
+# Gutenberg–Richter Law: the frequency–magnitude relation
 
 > **The magnitude term of every earthquake forecast.** The Gutenberg–Richter (GR) law states that,
 > in any sufficiently large space–time–magnitude window, the number of earthquakes falls off
 > exponentially with magnitude. It is the single most robust empirical regularity in
 > seismology, and it is the device that converts a forecast *rate of events above one reference
-> magnitude* into a *rate above any target magnitude* — without it, a conditional intensity
+> magnitude* into a *rate above any target magnitude*, without it, a conditional intensity
 > $\lambda$ has no way to say *how big* the events it forecasts will be.
 
 **Honest framing.** Nothing on this page is a prediction. The GR law is a *statistical* statement
@@ -25,11 +25,11 @@ magnitude of completeness; $b$ is the GR slope; $\beta = b\ln 10$.
 2. [Governing equation](#2-governing-equation)
 3. [The exponential magnitude density (derivation)](#3-exponential-density)
 4. [The b-value and what it means physically](#4-b-value-meaning)
-5. [Estimating b — the Aki maximum-likelihood estimator](#5-aki-mle)
+5. [Estimating b: the Aki maximum-likelihood estimator](#5-aki-mle)
 6. [The Utsu / Tinti–Mulargia binning correction](#6-binning-correction)
 7. [Uncertainty of the b-value estimate](#7-b-uncertainty)
 8. [Magnitude of completeness $M_c$](#8-mc)
-9. [Departures at large magnitude — tapering and $M_{\max}$](#9-tapering)
+9. [Departures at large magnitude: tapering and $M_{\max}$](#9-tapering)
 10. [Assumptions and failure modes](#10-assumptions)
 11. [Role in operational earthquake forecasting](#11-role)
 12. [Worked illustration](#12-worked)
@@ -47,7 +47,7 @@ if you count earthquakes by size and plot the logarithm of the cumulative count 
 the points fall on a straight line over many orders of magnitude. Small earthquakes are
 overwhelmingly more common than large ones, and the ratio between the count at one magnitude and the
 count one unit higher is approximately constant. A region that produces one $M\,6$ per decade
-produces of order ten $M\,5$, a hundred $M\,4$, a thousand $M\,3$ — a clean power law in event size.
+produces of order ten $M\,5$, a hundred $M\,4$, a thousand $M\,3$, a clean power law in event size.
 
 This is not a curiosity of California. The same straight line, with a slope near 1, appears in
 essentially every tectonic region, in induced seismicity, in laboratory rock-fracture acoustic
@@ -72,18 +72,18 @@ The cumulative form, as Gutenberg and Richter wrote it:
 
 $$\log_{10} N(\ge M) = a - b\,M$$
 
-- $N(\ge M)$ — the number (or, divided by the window duration, the **rate**) of earthquakes with
+- $N(\ge M)$: the number (or, divided by the window duration, the **rate**) of earthquakes with
   magnitude $\ge M$ in the space–time window.
-- $a$ — the **productivity** or total seismicity of the window. It absorbs the catalog length, the
+- $a$: the **productivity** or total seismicity of the window. It absorbs the catalog length, the
   area, and the overall activity level; $10^{a}$ is the rate of events with $M \ge 0$ implied by the
   fit (an extrapolation, not an observation).
-- $b$ — the **b-value**, the slope of the log-frequency-versus-magnitude line. Globally
+- $b$: the **b-value**, the slope of the log-frequency-versus-magnitude line. Globally
   $b \approx 1.0$, meaning each unit increase in magnitude reduces the event count by a factor of
   $10^{b} \approx 10$.
 
 Because magnitude is itself logarithmic in seismic energy/moment, the GR law is a power law in the
 *physical* size of events: $N(\ge M) \propto 10^{-bM}$, and seismic moment $M_0 \propto 10^{1.5 M_w}$,
-so $N(\ge M_0) \propto M_0^{-2b/3}$ — a power law with exponent $\tfrac{2}{3}b \approx 0.67$ for
+so $N(\ge M_0) \propto M_0^{-2b/3}$, a power law with exponent $\tfrac{2}{3}b \approx 0.67$ for
 $b=1$. This connects the seismological b-value to the more general physics-of-fracture exponent.
 
 > **Reference.** Gutenberg, B. & Richter, C. F. (1944), *Frequency of earthquakes in California*,
@@ -96,7 +96,7 @@ $b=1$. This connects the seismological b-value to the more general physics-of-fr
 ## 3. The exponential magnitude density (derivation)
 
 The cumulative law is equivalent to an **exponential probability density** for magnitude above
-completeness — the form a forecaster actually uses, because a point process needs a *normalized
+completeness, the form a forecaster actually uses, because a point process needs a *normalized
 density*, not a cumulative count.
 
 Start from the cumulative count and convert it to a survival function. Above $M_c$, the probability
@@ -134,15 +134,15 @@ many small events and few large ones; a **low** $b$ ($\lesssim 0.8$) means a hea
 events. Several physical drivers are documented:
 
 - **Differential stress.** Laboratory and field studies find $b$ *decreases* as differential stress
-  *increases* — the b-value behaves like an inverse stress-meter. Locked, highly stressed
+  *increases*, the b-value behaves like an inverse stress-meter. Locked, highly stressed
   asperities tend to show locally low $b$.
 - **Depth and faulting style.** $b$ tends to vary systematically with depth and with the tectonic
   regime (normal-faulting regions often show higher $b$ than thrust regions).
 - **Heterogeneity / fault maturity.** More heterogeneous, immature fault zones tend toward higher
   $b$.
 
-These are **real geophysical signals**. The danger — and the single most cited pitfall of b-value
-work — is that an *apparent* change in $b$ can equally well be an artifact of a mis-estimated $M_c$
+These are **real geophysical signals**. The danger, and the single most cited pitfall of b-value
+work, is that an *apparent* change in $b$ can equally well be an artifact of a mis-estimated $M_c$
 (see §8). Any claim that $b$ has changed in time or space must first rule out a change in catalog
 completeness. The product treats $b(t)$ and $M_c(t)$ as **jointly monitored quantities**: drift in
 $b$ that coincides with drift in $M_c$ is flagged as a likely catalog/network artifact, not a
@@ -152,7 +152,7 @@ tectonic signal.
 
 <a name="5-aki-mle"></a>
 
-## 5. Estimating b — the Aki maximum-likelihood estimator
+## 5. Estimating b: the Aki maximum-likelihood estimator
 
 The slope $b$ should **not** be read off a least-squares fit to the cumulative plot: the cumulative
 points are correlated (each is a running sum), and least squares is biased and over-weights the rare
@@ -174,7 +174,7 @@ Converting back with $b = \beta/\ln 10$ gives the **Aki estimator**:
 $$\boxed{\,\hat b = \frac{\log_{10} e}{\bar M - M_c} \approx \frac{0.4343}{\bar M - M_c}\,}$$
 
 where $\bar M$ is the mean magnitude of events with $M \ge M_c$. The estimator depends only on the
-mean magnitude above completeness — an elegant, sufficient-statistic result. It assumes a
+mean magnitude above completeness, an elegant, sufficient-statistic result. It assumes a
 homogeneous Poisson process with a continuous exponential magnitude distribution.
 
 > **Reference.** Aki, K. (1965), *Maximum likelihood estimate of $b$ in the formula
@@ -208,7 +208,7 @@ historical catalogs, and it is free to apply.
 
 ## 7. Uncertainty of the b-value estimate
 
-A b-value with no error bar is not usable in a forecast — its uncertainty propagates straight into
+A b-value with no error bar is not usable in a forecast, its uncertainty propagates straight into
 the magnitude tail and therefore into the published probability of a large event. Two standard
 results:
 
@@ -236,8 +236,8 @@ bounds of the forecast. **$b$ is never hard-coded to 1.**
 ## 8. Magnitude of completeness $M_c$
 
 $M_c$ is the lowest magnitude at which (almost) all events in a space–time volume are detected and
-reported. Below $M_c$ the catalog rolls off — small events are missed in the noise or in the coda of
-larger ones — and the GR straight line bends. **This is the load-bearing nuisance parameter of the
+reported. Below $M_c$ the catalog rolls off, small events are missed in the noise or in the coda of
+larger ones, and the GR straight line bends. **This is the load-bearing nuisance parameter of the
 whole law:** the Aki–Utsu $\hat b$ is *strongly biased* if $M_c$ is set too low (you fit the rolled-off
 part and get a too-shallow $b$) or wastefully high (you throw away data and inflate the variance).
 
@@ -246,14 +246,14 @@ Common estimators of $M_c$:
 | Estimator | Idea |
 |---|---|
 | **Maximum curvature (MAXC)** | $M_c$ = the magnitude bin of the peak of the *non-cumulative* frequency–magnitude distribution; fast, but biased low in gradually-rolling-off catalogs, so a **+0.2** correction is often added. |
-| **Goodness-of-fit (GFT)** | The smallest $M_c$ for which a GR model fits the data to a chosen residual level (e.g. 90–95 %) — Wiemer & Wyss (2000). |
-| **b-value stability (MBS)** | The $M_c$ above which $\hat b$ stabilizes within its uncertainty — Cao & Gao (2002); Woessner & Wiemer (2005). |
+| **Goodness-of-fit (GFT)** | The smallest $M_c$ for which a GR model fits the data to a chosen residual level (e.g. 90–95 %), Wiemer & Wyss (2000). |
+| **b-value stability (MBS)** | The $M_c$ above which $\hat b$ stabilizes within its uncertainty, Cao & Gao (2002); Woessner & Wiemer (2005). |
 | **EMR, Lilliefors** | Likelihood / distributional variants that model the detected and undetected parts jointly. |
 
 > **The +0.2 MAXC correction is not universal.** It was calibrated for California catalogs and must
 > be **re-validated per region** (cross-checked with GFT/EMR and a direct look at the
 > frequency–magnitude distribution), taking the conservative value. Treating it as a fixed constant
-> is a known way to bias $M_c$ — and therefore $b$ — across regions.
+> is a known way to bias $M_c$, and therefore $b$, across regions.
 
 A critical operational subtlety is **short-term, post-mainshock incompleteness**: immediately after
 a large earthquake, small events are buried in the coda and $M_c$ *spikes* for hours to days. A flat
@@ -272,7 +272,7 @@ highest-stakes moment. The product therefore uses a **time-dependent $M_c(t)$** 
 
 <a name="9-tapering"></a>
 
-## 9. Departures at large magnitude — tapering and $M_{\max}$
+## 9. Departures at large magnitude: tapering and $M_{\max}$
 
 The pure exponential cannot hold to infinity: a fault of finite length cannot host an arbitrarily
 large earthquake, so the magnitude distribution must be **bounded or tapered** near a maximum
@@ -310,7 +310,7 @@ large $M$, and is contested against the pure power law.
   mis-estimation (an artifact). Distinguishing the two is the central discipline of b-value work.
 - **Independence.** The Aki MLE assumes events are independent draws from the magnitude
   distribution. Strong clustering does not bias the *magnitude* estimate much (magnitudes of
-  aftershocks still follow GR), but it does mean the *count* term $a$ is non-stationary — which is
+  aftershocks still follow GR), but it does mean the *count* term $a$ is non-stationary, which is
   exactly why the temporal models exist.
 - **Sample size.** Below ~50 events the estimate is noisy; the uncertainty (§7) must be carried,
   never suppressed.
@@ -364,7 +364,7 @@ probability of **at least one** $M\ge 5$ event is
 $$P(\ge 1,\ M\ge 5) = 1 - e^{-0.011} \approx 1.1\% .$$
 
 Crucially, the $\pm 0.09$ uncertainty on $b$ moves $\Phi(5.0)$ by roughly a factor of
-$10^{\pm 0.09 \times 2.5} = 10^{\pm 0.22} \approx \times/\div\,1.7$ — i.e. the *probability of the
+$10^{\pm 0.09 \times 2.5} = 10^{\pm 0.22} \approx \times/\div\,1.7$, i.e. the *probability of the
 large event* swings by almost a factor of two from the b-value uncertainty alone. That is exactly
 why this page insists on estimating, bounding, and propagating $b$ rather than assuming it.
 

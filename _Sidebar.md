@@ -1,6 +1,6 @@
 ### CAOS_SEISMIC
 
-*Conditional probabilistic seismic forecasting — forecasts, never predictions.*
+*Conditional probabilistic seismic forecasting, forecasts, never predictions.*
 
 [Live site](https://seismic.fasl-work.com) · [Repo](https://github.com/fsantibanezleal/CAOS_SEISMIC)
 

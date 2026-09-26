@@ -2,12 +2,12 @@
 
 This page is the **credibility backbone** of CAOS_SEISMIC. A conditional probabilistic
 seismic forecast is only as trustworthy as the framework used to score it. We therefore
-adopt the **community-endorsed standard of the field — CSEP** — and report **all** of its
+adopt the **community-endorsed standard of the field, CSEP**, and report **all** of its
 tests, including the ones we fail. We do **not** invent bespoke metrics: if a forecast is
 scored with a non-standard score, a senior seismologist will (correctly) dismiss the result.
 
 > **Framing that never leaves the product.** Deterministic earthquake prediction is
-> impossible. CAOS_SEISMIC is a *conditional probability estimator* — never an alarm, never
+> impossible. CAOS_SEISMIC is a *conditional probability estimator*, never an alarm, never
 > a single-event call. The tests below verify **calibration** (are our stated probabilities
 > honest?) and **relative information gain** (do we add skill over standard baselines?).
 > They do **not**, and cannot, verify that "we called the quake." There is no such thing.
@@ -17,17 +17,17 @@ scored with a non-standard score, a senior seismologist will (correctly) dismiss
 1. [What CSEP is and why it is the only standard we use](#1-what-csep-is-and-why-it-is-the-only-standard-we-use)
 2. [Two forecast representations: gridded-rate and catalog-based](#2-two-forecast-representations-gridded-rate-and-catalog-based)
 3. [Shared notation](#3-shared-notation)
-4. [Consistency (calibration) tests — N / M / S / L / CL](#4-consistency-calibration-tests--n--m--s--l--cl)
-5. [Comparison tests — information gain vs Poisson AND ETAS (T / W)](#5-comparison-tests--information-gain-vs-poisson-and-etas-t--w)
-6. [Catalog-based tests — relaxing the Poisson assumption](#6-catalog-based-tests--relaxing-the-poisson-assumption)
+4. [Consistency (calibration) tests: N / M / S / L / CL](#4-consistency-calibration-tests--n--m--s--l--cl)
+5. [Comparison tests: information gain vs Poisson AND ETAS (T / W)](#5-comparison-tests--information-gain-vs-poisson-and-etas-t--w)
+6. [Catalog-based tests: relaxing the Poisson assumption](#6-catalog-based-tests--relaxing-the-poisson-assumption)
 7. [Reliability diagrams and proper scoring rules](#7-reliability-diagrams-and-proper-scoring-rules)
-8. [Molchan / ROC — and why AUC is banned as a skill metric](#8-molchan--roc--and-why-auc-is-banned-as-a-skill-metric)
+8. [Molchan / ROC: and why AUC is banned as a skill metric](#8-molchan--roc--and-why-auc-is-banned-as-a-skill-metric)
 9. [The forecast-clock protocol (pseudo-prospective, leakage-free)](#9-the-forecast-clock-protocol-pseudo-prospective-leakage-free)
 10. [Completeness magnitude consistency](#10-completeness-magnitude-consistency)
 11. [Multi-country back-analysis design (high- vs low-seismicity bias)](#11-multi-country-back-analysis-design-high--vs-low-seismicity-bias)
 12. [The headline thesis measurement: context-over-ETAS information gain](#12-the-headline-thesis-measurement-context-over-etas-information-gain)
-13. [pyCSEP — the tooling](#13-pycsep--the-tooling)
-14. [The full report table — report every cell, including failures](#14-the-full-report-table--report-every-cell-including-failures)
+13. [pyCSEP: the tooling](#13-pycsep--the-tooling)
+14. [The full report table: report every cell, including failures](#14-the-full-report-table--report-every-cell-including-failures)
 15. [Software tests (the repository's automated suite)](#15-software-tests-the-repositorys-automated-suite)
 16. [Honest limitations of evaluation](#16-honest-limitations-of-evaluation)
 17. [References](#17-references)
@@ -38,7 +38,7 @@ scored with a non-standard score, a senior seismologist will (correctly) dismiss
 
 The **Collaboratory for the Study of Earthquake Predictability (CSEP)** is the
 international infrastructure and rule-set for testing probabilistic earthquake forecasts in
-a transparent, reproducible, and — crucially — *prospective* manner. It grew out of the
+a transparent, reproducible, and, crucially, *prospective* manner. It grew out of the
 **Regional Earthquake Likelihood Models (RELM)** working group for California.
 
 The credibility of a forecast comes from **the protocol being fixed before the data are
@@ -52,15 +52,15 @@ Foundational papers:
 
 - **Field, E. H. (2007).** Overview of the Working Group for the Development of Regional
   Earthquake Likelihood Models (RELM). *Seismological Research Letters*, 78(1), 7–16.
-  DOI: [10.1785/gssrl.78.1.7](https://doi.org/10.1785/gssrl.78.1.7). — sets up RELM:
+  DOI: [10.1785/gssrl.78.1.7](https://doi.org/10.1785/gssrl.78.1.7)., sets up RELM:
   alternate models of earthquake potential evaluated head-to-head for California.
 - **Schorlemmer, D., Gerstenberger, M. C., Wiemer, S., Jackson, D. D., & Rhoades, D. A.
   (2007).** Earthquake Likelihood Model Testing. *Seismological Research Letters*, 78(1),
-  17–29. DOI: [10.1785/gssrl.78.1.17](https://doi.org/10.1785/gssrl.78.1.17). — defines the
+  17–29. DOI: [10.1785/gssrl.78.1.17](https://doi.org/10.1785/gssrl.78.1.17)., defines the
   original **N-test**, **L-test**, and **R-test**.
 - **Schorlemmer, D., & Gerstenberger, M. C. (2007).** RELM Testing Center. *Seismological
   Research Letters*, 78(1), 30–36. DOI: [10.1785/gssrl.78.1.30](https://doi.org/10.1785/gssrl.78.1.30).
-  — the *rules*: testing area and grid, forecast periods, magnitude ranges, authoritative
+ , the *rules*: testing area and grid, forecast periods, magnitude ranges, authoritative
   catalog, declustering, and the distinction between **five-year, one-year, and one-day
   models**. CAOS_SEISMIC is conceptually a **one-day model**, re-issued daily.
 
@@ -68,13 +68,13 @@ Authoritative anchors for current best practice and the operational template:
 
 - **Mizrahi, L., Dallo, I., van der Elst, N. J., et al. (2024).** Developing, Testing, and
   Communicating Earthquake Forecasts: Current Practices and Future Directions. *Reviews of
-  Geophysics*, 62. DOI: [10.1029/2023RG000823](https://doi.org/10.1029/2023RG000823). — lays
+  Geophysics*, 62. DOI: [10.1029/2023RG000823](https://doi.org/10.1029/2023RG000823)., lays
   out the prospective / pseudo-prospective / retrospective / in-sample / out-of-sample
   taxonomy we use in §9.
 - **Serafini, F., Bayona, J. A., Silva, F., et al. (2025).** A benchmark database of ten
   years of prospective next-day earthquake forecasts in California from CSEP. *Scientific
   Data*, 12, 1501. DOI: [10.1038/s41597-025-05766-3](https://doi.org/10.1038/s41597-025-05766-3).
-  — 25 fully automated M≥3.95 daily models, >50,000 daily forecasts (Aug 2007–Aug 2018),
+ , 25 fully automated M≥3.95 daily models, >50,000 daily forecasts (Aug 2007–Aug 2018),
   evaluated with `pyCSEP`. This is the single most useful **operational template** for a
   daily-forecast product like ours, and a real public benchmark our California region scores
   against.
@@ -90,14 +90,14 @@ swarms, foreshocks) and the two representations make different assumptions.
 | | **Gridded-rate (grid-based)** | **Catalog-based (simulation)** |
 |---|---|---|
 | What it is | Expected number of events $\lambda(m_i, s_j)$ in each space–magnitude bin | Many synthetic catalogs (stochastic event sets) simulated from the model |
-| Core assumption | Events in each bin are independent and **Poisson** distributed | No Poisson assumption — empirical distribution from simulations |
+| Core assumption | Events in each bin are independent and **Poisson** distributed | No Poisson assumption, empirical distribution from simulations |
 | Pros | Simple, fast to test, analytic test distributions; directly comparable to the published CSEP California daily benchmark | Captures **clustering / over-dispersion**, correct uncertainty, magnitude–space correlations |
 | Cons | Poisson **under-disperses** variance → over-rejects during sequences | Computationally heavier; must store/serve many catalogs |
 | Tests | N, M, S, L, CL (Poisson) + T, W comparison | Number, Magnitude, Spatial, Pseudo-likelihood (empirical) + comparison + calibration |
 
 **Why both.** Because earthquakes cluster, the variance of real event counts is far larger
 than the mean (over-dispersion). The Poisson assumption baked into the classic gridded
-L/CL-tests therefore **systematically over-rejects** us during active sequences — the model
+L/CL-tests therefore **systematically over-rejects** us during active sequences, the model
 can be perfectly reasonable and still "fail" a Poisson test purely because Poisson
 under-estimates the spread. The fix is the **catalog-based** representation, whose test
 distributions are empirical (built from the simulations) and therefore over-dispersion-honest.
@@ -110,7 +110,7 @@ Operationally, every issue, every horizon, CAOS_SEISMIC emits:
    *honest, non-Poisson* uncertainty and run the Savran et al. (2020) catalog tests.
 
 This dual emission is exactly what `pyCSEP` is built to consume. **Every Poisson-grid-test
-failure during a sequence is reported paired with its catalog-based result** — never in
+failure during a sequence is reported paired with its catalog-based result**, never in
 isolation.
 
 ---
@@ -135,10 +135,10 @@ $0.025 / 0.975$ quantiles.
 
 ---
 
-## 4. Consistency (calibration) tests — N / M / S / L / CL
+## 4. Consistency (calibration) tests: N / M / S / L / CL
 
 Consistency tests answer **"is this one model plausibly correct?"** They calibrate a single
-model. **They never establish skill** — a smoothed climatology can pass them all. Skill comes
+model. **They never establish skill**, a smoothed climatology can pass them all. Skill comes
 only from the comparison tests in §5.
 
 ### 4.1 The joint log-likelihood (kernel of L, CL, M, S)
@@ -164,7 +164,7 @@ which is why it was split into N/S/M and is now diagnosed via the conditional li
 (CL) test. The L-test is **not** deprecated in current `pyCSEP`, but we **prefer the CL-test**
 for shape diagnosis.
 
-### 4.3 CL-test (Conditional Likelihood) — preferred over raw L
+### 4.3 CL-test (Conditional Likelihood): preferred over raw L
 
 Identical to the L-test **except** the simulated catalogs are conditioned to contain exactly
 $N_{\text{obs}}$ events. This *removes the number component*, isolating spatial + magnitude
@@ -191,13 +191,13 @@ Interpretation (matches the `pyCSEP` source): a small $\delta_1$ ⇒ the forecas
 **too few** events; a small $\delta_2$ ⇒ **too many**.
 
 **Over-dispersion caveat.** The Poisson assumption for *number* is demonstrably wrong for
-real catalogs — earthquakes cluster, producing variance ≫ mean (Kagan 2017). The
+real catalogs, earthquakes cluster, producing variance ≫ mean (Kagan 2017). The
 negative-binomial distribution adds a clustering parameter and yields wider, more realistic
 intervals. The explicit negative-binomial N-test is **not** in the core `pyCSEP` grid test
 list, so our production route to over-dispersed number uncertainty is the **catalog-based
 number test** (§6.1), which is non-parametric and is the maintainers' intended path.
 
-### 4.5 M-test (Magnitude — Gutenberg–Richter shape)
+### 4.5 M-test (Magnitude: Gutenberg–Richter shape)
 
 Collapse over space and standardize so totals agree:
 
@@ -225,13 +225,13 @@ DOI: [10.1785/0120090192](https://doi.org/10.1785/0120090192).
 
 ---
 
-## 5. Comparison tests — information gain vs Poisson AND ETAS (T / W)
+## 5. Comparison tests: information gain vs Poisson AND ETAS (T / W)
 
 Consistency tests ask "is model X plausibly correct?" **Comparison tests ask "is A *better*
-than B?"** — and skill lives **only** here. This is how we show the model beats the standard
+than B?"**, and skill lives **only** here. This is how we show the model beats the standard
 baselines.
 
-### 5.1 Information Gain Per Earthquake (IGPE) — the central quantity, in **nats**
+### 5.1 Information Gain Per Earthquake (IGPE): the central quantity, in **nats**
 
 For each observed earthquake $i$ (in bin $k_i$), the mean per-event information gain of model
 A over model B is
@@ -269,27 +269,27 @@ forecasting models. *Acta Geophysica*, 59(4), 728–747.
 DOI: [10.2478/s11600-011-0013-5](https://doi.org/10.2478/s11600-011-0013-5). This paper
 introduces the paired t-test as a more direct, more efficient alternative to the older R-test.
 
-### 5.4 The mandatory baselines — Poisson smoothed-seismicity AND ETAS
+### 5.4 The mandatory baselines: Poisson smoothed-seismicity AND ETAS
 
 A comparison test needs a model **B**. CAOS_SEISMIC must beat **both** of these, and both are
 standard, reproducible, and themselves defensible:
 
 1. a **time-independent smoothed-seismicity** model (a Poisson / Helmstetter–Werner-style
    background null), and
-2. an **ETAS** model — the standard self-exciting clustering baseline.
+2. an **ETAS** model: the standard self-exciting clustering baseline.
 
 **We claim skill only when IGPE is positive with a T-test confidence interval excluding zero,
-corroborated by the W-test** — against at least the smoothed-seismicity baseline, and, for
+corroborated by the W-test**, against at least the smoothed-seismicity baseline, and, for
 the headline thesis (§12), against ETAS.
 
 > **Honest expectation.** IGPE over a Poisson / smoothed-seismicity null is
-> **state-dependent** — large during active sequences, near zero in quiet periods. For scale,
+> **state-dependent**, large during active sequences, near zero in quiet periods. For scale,
 > time-independent model contrasts in prospective California CSEP give IGPE of only about
 > **−0.7 to +0.5 nats**. There is **no** stable "2–3" steady-state value; we never quote one.
 
 ---
 
-## 6. Catalog-based tests — relaxing the Poisson assumption
+## 6. Catalog-based tests: relaxing the Poisson assumption
 
 Savran et al. (2020) introduced non-parametric analogs of the CSEP tests that operate on $J$
 synthetic catalogs simulated by the model, building **empirical** test distributions instead
@@ -304,7 +304,7 @@ DOI: [10.1785/0120200026](https://doi.org/10.1785/0120200026).
 Let $\hat{\lambda}_s$ be the model's spatial rate density and
 $\Lambda_U = \lambda_1 \cup \dots \cup \lambda_J$ the union of all simulated catalogs.
 
-### 6.1 Number test (catalog-based) — the over-dispersion-honest path
+### 6.1 Number test (catalog-based): the over-dispersion-honest path
 
 Empirical, not Poisson:
 
@@ -350,7 +350,7 @@ log-likelihood) magnitude test**.
 ### 6.5 Calibration test (over time)
 
 A **Kolmogorov–Smirnov** test on the collection of quantile scores across many forecast
-intervals — it checks that the quantile scores are themselves uniformly distributed, i.e. the
+intervals, it checks that the quantile scores are themselves uniformly distributed, i.e. the
 model is calibrated **over time**, not just on one window. This is the test most directly
 relevant to a **daily** product evaluated over years, and we report it alongside the
 reliability diagram.
@@ -359,18 +359,18 @@ reliability diagram.
 
 ## 7. Reliability diagrams and proper scoring rules
 
-On top of the CSEP suite — never as a substitute — we report proper scoring rules and a
+On top of the CSEP suite, never as a substitute, we report proper scoring rules and a
 reliability diagram, because they are widely understood outside seismology and are honest
 about probability quality.
 
-### 7.1 The reliability diagram — the headline credibility artifact
+### 7.1 The reliability diagram: the headline credibility artifact
 
 A **reliability diagram** plots **forecast probability** (x-axis) against **observed
 frequency** (y-axis), per horizon, per region. It is the public **"when we said X%, it
 happened ~X% of the time"** picture, and it is the single most honest summary of whether a
 probabilistic product is calibrated. A perfectly calibrated forecast lies on the diagonal.
 We validate calibration **specifically in the quiet / cold-start regime**, which dominates
-the diagram (most space–time cells are quiet) — not only during active sequences. The
+the diagram (most space–time cells are quiet), not only during active sequences. The
 diagram is refreshed as the live prospective record grows.
 
 ### 7.2 Proper scoring rules (Gneiting & Raftery 2007)
@@ -380,14 +380,14 @@ given outcome $y$. It is **proper** if the forecaster minimizes expected score b
 their true belief, and **strictly proper** if that optimum is unique
 (Gneiting & Raftery 2007).
 
-- **Logarithmic score** — the rule CSEP's L-test is built on:
+- **Logarithmic score**: the rule CSEP's L-test is built on:
 
 $$\text{LogS}(p, y) = -\log p(y).$$
 
 Lower is better; strictly proper. The CSEP joint log-likelihood (§4.1) *is* the accumulated
 log score over bins.
 
-- **Brier score** — for a probability $p$ of a binary event with outcome $y \in \{0,1\}$:
+- **Brier score**: for a probability $p$ of a binary event with outcome $y \in \{0,1\}$:
 
 $$\text{BS} = \frac{1}{T}\sum_{t=1}^{T} (p_t - y_t)^2.$$
 
@@ -397,7 +397,7 @@ uncertainty (Murphy 1973), which lets us separately report **calibration (reliab
 **discrimination (resolution)**. The score originates with Brier (1950); Gneiting & Raftery
 (2007) is the proper-scoring-rule theory that treats it as a proper rule.
 
-- **Continuous Ranked Probability Score (CRPS)** — generalizes the Brier score to a full
+- **Continuous Ranked Probability Score (CRPS)**: generalizes the Brier score to a full
   predictive CDF $F$ with outcome $y$:
 
 $$\text{CRPS}(F, y) = \int_{-\infty}^{\infty} \big(F(x) - \mathbf{1}\{x \ge y\}\big)^2\, dx.$$
@@ -406,16 +406,16 @@ Useful if we report a predictive distribution over *number of events* rather tha
 probability.
 
 > **Honesty note.** Brier / Log / CRPS in isolation are **not** sufficient for seismology
-> peer review — they don't account for the multiplicity of bins or for clustering. They are a
+> peer review, they don't account for the multiplicity of bins or for clustering. They are a
 > communication-friendly supplement to the CSEP suite, never a replacement. We **lead with
 > CSEP**; we report Brier / Log / CRPS as accessible secondary numbers.
 
 ---
 
-## 8. Molchan / ROC — and why AUC is banned as a skill metric
+## 8. Molchan / ROC: and why AUC is banned as a skill metric
 
 Even though CAOS_SEISMIC is explicitly **not** an alarm, regulators and the public think in
-alarm terms, so we report the **Molchan diagram** — the standard "probability gain vs cost of
+alarm terms, so we report the **Molchan diagram**, the standard "probability gain vs cost of
 false alarms" view (Zechar & Jordan 2008).
 
 The **Molchan diagram** plots **miss rate** $\nu$ against **fraction of space–time occupied
@@ -447,8 +447,8 @@ explicitly:
   inflates toward 1 for almost any non-degenerate forecast. A high AUC is therefore **not**
   evidence of useful forecasting skill.
 - **AUC is not a proper scoring rule and ignores calibration entirely.** It measures only
-  *ranking* (discrimination), so a badly mis-calibrated forecast — one that states wildly
-  wrong probabilities — can still post a high AUC. For a product whose entire value
+  *ranking* (discrimination), so a badly mis-calibrated forecast, one that states wildly
+  wrong probabilities, can still post a high AUC. For a product whose entire value
   proposition is *calibrated probabilities*, ranking-only metrics measure the wrong thing.
 - **The field's own metric is the Area Skill Score, not AUC.** The Molchan / ASS framing
   reports skill *relative to a random alarm baseline* (0.5) on the axis that matters
@@ -466,21 +466,21 @@ convention.
 
 | Mode | Time causality preserved? | Test data known to model at training? | Credibility |
 |---|---|---|---|
-| **Prospective (true)** | Yes — forecasts deposited *before* events occur | No | Gold standard. Slow (must wait years). |
-| **Pseudo-prospective** | **Yes** — split preserves time order; model fit only on data *before* each forecast | No | Strong, accepted for back-analysis. **Our primary mode.** |
-| **Retrospective, out-of-sample (non-causal split)** | No — split (e.g. random k-fold) ignores time | No (future may leak via global params) | Weak for forecasting; sanity checks only. |
-| **Retrospective, in-sample** | No | Yes — evaluated on training data | Not evidence of skill; a fit diagnostic only. |
+| **Prospective (true)** | Yes, forecasts deposited *before* events occur | No | Gold standard. Slow (must wait years). |
+| **Pseudo-prospective** | **Yes**, split preserves time order; model fit only on data *before* each forecast | No | Strong, accepted for back-analysis. **Our primary mode.** |
+| **Retrospective, out-of-sample (non-causal split)** | No, split (e.g. random k-fold) ignores time | No (future may leak via global params) | Weak for forecasting; sanity checks only. |
+| **Retrospective, in-sample** | No | Yes, evaluated on training data | Not evidence of skill; a fit diagnostic only. |
 
 **Pseudo-prospective is the primary back-analysis mode.** True prospective is the gold
 standard and the live tail; retrospective out-of-sample is weak; in-sample is a fit
 diagnostic only.
 
-### The forecast clock — leakage made *structurally* impossible
+### The forecast clock: leakage made *structurally* impossible
 
 The control is structural, not disciplinary. A back-test driver iterates issue times $t$; at
 each $t$ it hands the model a catalog sliced to $(-\infty, t)$, the model emits the forecast
 for $[t, t+h)$, the driver **seals** it, then advances. The model code has **no** access to
-the future slice — leakage becomes an impossibility, not a matter of care.
+the future slice, leakage becomes an impossibility, not a matter of care.
 
 ```mermaid
 flowchart LR
@@ -518,7 +518,7 @@ flowchart LR
 Each daily forecast persists, immutably and versioned: the **forecast** (gridded +
 catalog-based) with its **issue timestamp**; the **exact input catalog snapshot**; the
 **$M_c$ grid**, declustering choice, model version, and all parameter values. This makes any
-past forecast **byte-reproducible and auditable** months later — the property the entire
+past forecast **byte-reproducible and auditable** months later, the property the entire
 value proposition depends on.
 
 ---
@@ -530,17 +530,17 @@ between training and testing.
 
 - **$M_c$ definition:** the magnitude above which (essentially) all events are detected;
   below it the Gutenberg–Richter frequency–magnitude distribution rolls off.
-- **Standard estimator — Maximum Curvature (MAXC):** $M_c$ = magnitude of the peak of the
+- **Standard estimator: Maximum Curvature (MAXC):** $M_c$ = magnitude of the peak of the
   non-cumulative frequency–magnitude distribution (Wiemer & Wyss 2000). MAXC tends to
   *under*estimate $M_c$; a widely used correction is
 
 $$M_c = M_c^{\text{MAXC}} + 0.2.$$
 
-  **This +0.2 correction is California-tuned, not universal** — we **re-validate it per
+  **This +0.2 correction is California-tuned, not universal**, we **re-validate it per
   region** (with EMR / GFT and a frequency–magnitude inspection) and take the conservative
   (higher) value before exporting it to Chile / Japan / NZ / Italy.
 - **Cross-check estimators:** Goodness-of-Fit Test (GFT), b-value stability (MBS),
-  Entire-Magnitude-Range (EMR) — Woessner & Wiemer (2005).
+  Entire-Magnitude-Range (EMR), Woessner & Wiemer (2005).
 
 **Rules for the back-analysis:**
 
@@ -548,15 +548,15 @@ $$M_c = M_c^{\text{MAXC}} + 0.2.$$
    against EMR; take the more conservative value.
 2. Set a **single uniform target $M_{\min}$** at or above the worst (highest) regional $M_c$
    across the entire study period, applied **identically** to the model and **every** baseline
-   — so completeness never silently changes the target population. CSEP California next-day
+  , so completeness never silently changes the target population. CSEP California next-day
    work used **M≥3.95** for exactly this robustness (Serafini et al. 2025).
 3. Use the **same $M_{\min}$, same grid, same declustering policy** for every model compared.
    Comparison tests (T/W) are only fair if both forecasts cover an identical
    space–magnitude–time domain.
 4. **Score on the non-declustered catalog.** CAOS_SEISMIC deliberately forecasts clustering
-   (aftershocks), so the target population *must* include aftershocks — declustering the
+   (aftershocks), so the target population *must* include aftershocks, declustering the
    target would throw away the very signal we forecast. We state this explicitly. (The
-   dual-catalog rule — declustered background, full catalog for triggering — applies to model
+   dual-catalog rule, declustered background, full catalog for triggering, applies to model
    *inputs*, **not** to the scored target.)
 
 ---
@@ -564,7 +564,7 @@ $$M_c = M_c^{\text{MAXC}} + 0.2.$$
 ## 11. Multi-country back-analysis design (high- vs low-seismicity bias)
 
 We run the back-analysis across **tectonically diverse regions** to (a) prevent cherry-picking
-a friendly area, and (b) — as an explicit evaluation goal — **measure and detect bias** toward
+a friendly area, and (b), as an explicit evaluation goal, **measure and detect bias** toward
 high-seismicity zones. A global model that only "works" where earthquakes are abundant is the
 opposite of the product's purpose, so the evaluation is deliberately designed to surface that
 failure if it exists.
@@ -583,13 +583,13 @@ failure if it exists.
 calibration and information gain *across the seismicity spectrum*: if the model is well
 calibrated only where data are abundant and silently mis-calibrated in quiet regions, the
 reliability diagrams and per-region CSEP scores will show it. Reporting both ends of the
-spectrum — including the regions where the model under-performs — is itself the antidote to
+spectrum, including the regions where the model under-performs, is itself the antidote to
 the selection-bias trap CSEP exists to prevent.
 
 **Time split.** A learning split of roughly **60–70%** and a pseudo-prospective testing split
 of **30–40%**, with **frozen hyperparameters** across the test split. Region polygons,
 horizons, thresholds, grid, $M_{\min}$, and declustering are **pre-registered before scoring**.
-California specifically anchors against Serafini et al. (2025) — the gold-standard operational
+California specifically anchors against Serafini et al. (2025), the gold-standard operational
 template for a daily product. An optional fully-prospective live tail (the last 6–12 months,
 running "for real") demonstrates true prospective behavior once the product is live.
 
@@ -604,14 +604,14 @@ qualifying event.
 
 ## 12. The headline thesis measurement: context-over-ETAS information gain
 
-The product's scientific thesis is **not** "we can forecast aftershocks" — ETAS already does
+The product's scientific thesis is **not** "we can forecast aftershocks", ETAS already does
 that, and so does anything that captures Omori–Utsu decay. The thesis is that a
 **context-conditioned model adds skill *on top of* a well-fit ETAS**. The measurement that
 proves or refutes it is therefore precise:
 
 > **Headline thesis metric:** the **IGPE of the context-conditioned model over a well-fit
 > ETAS**, in nats, with a **T-test confidence interval that excludes zero** and a corroborating
-> **W-test**, measured pseudo-prospectively across the multi-country panel — and reported for
+> **W-test**, measured pseudo-prospectively across the multi-country panel, and reported for
 > every region × horizon cell, including the cells where it is *not* positive.
 
 Why this framing is the honest one:
@@ -622,19 +622,19 @@ Why this framing is the honest one:
   capture.
 - **The gain over ETAS is the genuine signal.** Because **both** the context model and ETAS
   already reproduce Omori clustering, a positive, significant IGPE-over-ETAS is **not** "I
-  predicted aftershocks" — it is "I predicted them **better than the standard self-exciting
+  predicted aftershocks", it is "I predicted them **better than the standard self-exciting
   model**." That difference is the only thing that justifies a context-conditioned model
   existing.
 - **The publish bar is gated on this.** A heavier / context-conditioned model reaches the
   public forecast field **only** if it beats ETAS in our own pseudo-prospective CSEP harness
-  (positive IGPE, T-test CI excluding zero) **and** passes calibration. Otherwise ETAS — the
-  mandatory calibrated reference and safe default — is what ships. As of writing, no pure
+  (positive IGPE, T-test CI excluding zero) **and** passes calibration. Otherwise ETAS, the
+  mandatory calibrated reference and safe default, is what ships. As of writing, no pure
   neural point process has robustly beaten a well-fit ETAS in prospective CSEP, so this bar is
   real, not ceremonial.
 
 ---
 
-## 13. pyCSEP — the tooling
+## 13. pyCSEP: the tooling
 
 We use **`pyCSEP`**, the community Python toolkit, so that a reviewer can dispute our model
 but **never** our test code.
@@ -648,16 +648,16 @@ DOI: [10.1785/0220220033](https://doi.org/10.1785/0220220033); JOSS companion DO
 
 `pyCSEP` provides four module groups:
 
-1. **Catalog access & processing** — readers for ComCat (USGS), ISC-GEM, CSEP catalog
+1. **Catalog access & processing**: readers for ComCat (USGS), ISC-GEM, CSEP catalog
    formats; filtering by region/magnitude/time; declustering helpers.
-2. **Forecast representations** — `GriddedForecast` (space–magnitude rate grid) and
+2. **Forecast representations**: `GriddedForecast` (space–magnitude rate grid) and
    `CatalogForecast` (ensemble of synthetic catalogs).
-3. **Statistical tests** — community-endorsed implementations:
+3. **Statistical tests**: community-endorsed implementations:
    - Grid-based: `number_test`, `magnitude_test`, `spatial_test`, `likelihood_test`,
      `conditional_likelihood_test`, `paired_t_test`, `w_test`.
    - Catalog-based: `number_test`, `spatial_test`, `magnitude_test`, `pseudolikelihood_test`,
      `calibration_test`, `resampled_magnitude_test`, `MLL_magnitude_test`.
-4. **Visualization & utilities** — consistency-test plots (with simulated confidence bars),
+4. **Visualization & utilities**: consistency-test plots (with simulated confidence bars),
    comparison plots (IGPE with confidence intervals), spatial forecast maps, Molchan / ROC
    helpers.
 
@@ -669,9 +669,9 @@ DOI: [10.1785/0220220033](https://doi.org/10.1785/0220220033); JOSS companion DO
 
 ---
 
-## 14. The full report table — report every cell, including failures
+## 14. The full report table: report every cell, including failures
 
-For **each region × horizon (1d / 2d / 7d)** cell, we report the following — and we report
+For **each region × horizon (1d / 2d / 7d)** cell, we report the following, and we report
 **every cell, including failures**. A region × horizon where the model fails to beat ETAS is
 published as such. Selective reporting is itself the selection-bias trap CSEP exists to prevent.
 
@@ -681,31 +681,31 @@ published as such. Selective reporting is itself the selection-bias trap CSEP ex
 | Magnitude (GR shape) | M-test | catalog Magnitude / resampled / MLL | $\kappa$ | $\kappa > 0.025$ |
 | Spatial location | S-test | catalog Spatial test | $\zeta, \gamma_s$ | $> 0.025$ |
 | Joint likelihood | L-test, **CL-test** | catalog Pseudo-likelihood | $\gamma, \gamma_{CL}, \gamma_L$ | $> 0.025$ |
-| Calibration over time | — | Calibration (KS) test | KS $p$ | not rejected |
+| Calibration over time | – | Calibration (KS) test | KS $p$ | not rejected |
 | Skill vs smoothed-seismicity | **T-test** (IGPE) | (comparison via IGPE) | $I_N(A,B), T$ | CI excludes 0, $I_N>0$ |
 | Skill vs **ETAS** (the thesis) | **T-test** (IGPE) | (comparison via IGPE) | $I_N(A,B), T$ | CI excludes 0, $I_N>0$ |
-| Skill robustness | **W-test** | — | $W$ | consistent with T-test |
+| Skill robustness | **W-test** | – | $W$ | consistent with T-test |
 | Alarm-style communication | Molchan diagram + ASS, ROC | same | $\tau,\nu$, ASS | ASS $> 0.5$ (never AUC) |
 | Probability quality (public) | Brier (+reliability diagram), Log, CRPS | same | BS, LogS, CRPS | reliability ≈ diagonal |
 
 Reporting rules: (1) report every cell for every region × horizon, including failures;
 (2) show consistency-test plots with simulated confidence bars and comparison plots with IGPE
-confidence intervals (`pyCSEP` defaults); (3) include a **reliability diagram** per horizon —
+confidence intervals (`pyCSEP` defaults); (3) include a **reliability diagram** per horizon, 
 the most honest single picture of calibration. (4) Accompany any Poisson grid-test failure
 during an active sequence with the catalog-based (over-dispersed) result, and **say so
-explicitly** — it is an honest, defensible nuance, not an excuse.
+explicitly**, it is an honest, defensible nuance, not an excuse.
 
 ### How the results feed the web app's Back-analysis section
 
-- A **CSEP calibration badge** (green / amber / red) for **model quality only** — N-test /
+- A **CSEP calibration badge** (green / amber / red) for **model quality only**: N-test /
   S-test / L/CL + reliability diagram. The traffic-light triad is reserved **exclusively** for
   model quality and **never** for the forecast field itself.
-- A **reliability diagram per horizon** — the public "when we said X%, it happened ~X%"
+- A **reliability diagram per horizon**: the public "when we said X%, it happened ~X%"
   artifact, refreshed as the live record grows.
 - **Expected-count-vs-baseline bars** and an **expected-vs-observed time series** in the
   no-map summary (accessible, no WebGL required).
 - **Per-region × per-horizon results**, including the cells where the model does **not** beat
-  ETAS — published honestly.
+  ETAS, published honestly.
 - A **worked teaching example**: the 2019 Ridgecrest case (a ~3% first-week forecast was *not
   wrong* when the ~3% outcome occurred) to teach that single outcomes neither validate nor
   invalidate a probabilistic forecast.
@@ -724,7 +724,7 @@ credibility story.
 
 The pipeline is covered by a unit-test suite executed with `pytest`. It verifies the
 individual building blocks of the forecasting and evaluation stack independently of any
-network data — for example:
+network data, for example:
 
 - catalog hygiene (the load-bearing order: $M_c(x,y,t)$ → moment-magnitude homogenization →
   dual-catalog declustering);
@@ -747,8 +747,8 @@ prevents accidental coupling of the lightweight code paths to heavyweight option
 
 A first-class **end-to-end smoke test** is exposed through the CLI (e.g.
 `caos-seismic check`). It runs the *whole* short pipeline on a small slice of **real catalog
-data** — fetch → clean → estimate $M_c$ → condition ETAS → write the compact artifact → QA
-gate — and asserts the artifact is produced and passes its QA gate. It is the fastest honest
+data**, fetch → clean → estimate $M_c$ → condition ETAS → write the compact artifact → QA
+gate, and asserts the artifact is produced and passes its QA gate. It is the fastest honest
 answer to "does the real pipeline still run end-to-end?" and is the recommended first command
 after setting up the environment.
 
@@ -759,13 +759,13 @@ not commit an anomalous or stale artifact**. The QA gate checks catalog freshnes
 event-count sanity bound, the absence of a duplicate/retracted spike near $M^*$, and N-test
 drift. On failure it commits **nothing** and leaves the last-good artifact in place; the
 staleness banner does the rest. This means a published forecast is always either fresh and
-sane, or visibly stale — never silently wrong.
+sane, or visibly stale, never silently wrong.
 
 ---
 
 ## 16. Honest limitations of evaluation
 
-These stay in the product framing — they are part of being trustworthy:
+These stay in the product framing, they are part of being trustworthy:
 
 - **No deterministic prediction.** None of these tests yields a time-place-magnitude
   prediction. We estimate conditional probabilities; the tests verify *calibration* and
@@ -776,7 +776,7 @@ These stay in the product framing — they are part of being trustworthy:
   window.
 - **Poisson tests over-reject during clustering.** Mitigated by the catalog-based tests, but
   it means the classic CSEP L/N grid tests must be read with care for a daily clustered model
-  — always paired with the catalog-based result.
+ , always paired with the catalog-based result.
 - **Catalog dependence.** Results depend on the authoritative catalog and on the $M_c$
   choices; different agencies' catalogs can flip marginal results. We fix and document them.
 - **Passing consistency tests is not skill.** A model can pass N/M/S/L and still be useless
@@ -788,7 +788,7 @@ These stay in the product framing — they are part of being trustworthy:
 
 ---
 
-## 16b. Real results (live, first published 2026-06) — every model, honest failures included
+## 16b. Real results (live, first published 2026-06): every model, honest failures included
 
 These are the **real, leakage-free** numbers produced by the harness above and rendered live on the
 [Back-analysis page](https://seismic.fasl-work.com) (not a sample). Full provenance and the justification
@@ -797,15 +797,15 @@ for every modelling change are in the repository
 
 **Model + catalog.** Regime-tiled ETAS, **195 ETAS tiles**, b = 1.337, M_c = 5.35, fit on **97,230 real
 events** (USGS ComCat, 1990–2026, M ≥ 4.5; Scordilis-2006 Mw homogenization). The N-test is **not yet
-passed** (the forecast count needs calibrating) — surfaced, not hidden.
+passed** (the forecast count needs calibrating), surfaced, not hidden.
 
 **Pseudo-prospective back-analysis** (60-day window, 8 views, IGPE vs the Poisson null, in nats):
 
 | Result | Value | Reading |
 |---|---|---|
-| Global whole-Earth field vs null (1 d) | **+0.0835** | the global context contribution — higher than any single country (aggregated worldwide triggering) |
-| High − low seismicity gap (1 d) | **+0.0184** | skill concentrates in active zones — the measured bias (Japan leads at +0.072; low-seismicity interiors ≈ 0) |
-| Context channel (neural) | **≈ 0** | by construction until geodetic/stress covariates are wired — consistent with the field (no NPP beats ETAS prospectively as of 2026) |
+| Global whole-Earth field vs null (1 d) | **+0.0835** | the global context contribution, higher than any single country (aggregated worldwide triggering) |
+| High − low seismicity gap (1 d) | **+0.0184** | skill concentrates in active zones, the measured bias (Japan leads at +0.072; low-seismicity interiors ≈ 0) |
+| Context channel (neural) | **≈ 0** | by construction until geodetic/stress covariates are wired, consistent with the field (no NPP beats ETAS prospectively as of 2026) |
 
 **Multi-model benchmark** (single-window leakage-free IGPE vs the null; *every* model, including ones we
 do **not** ship):
@@ -819,7 +819,7 @@ do **not** ship):
 **Honest finding.** ETAS is the best single model; the **naive equal-weight ensemble underperforms ETAS**
 because averaging in the null and the weak Reasenberg–Jones dilutes the triggering signal that *is* the
 skill. This matches the literature (ensembles help only when **score-weighted with strong members**;
-Marzocchi-Zechar-Jordan 2012, Herrmann & Marzocchi 2023), so we do **not** ship the naive ensemble — the
+Marzocchi-Zechar-Jordan 2012, Herrmann & Marzocchi 2023), so we do **not** ship the naive ensemble, the
 next lever is score-weighted stacking of ETAS variants. The full cited evidence base is in
 [improvement-evidence](https://github.com/fsantibanezleal/CAOS_SEISMIC/blob/main/docs/improvement-evidence.md).
 
@@ -881,7 +881,7 @@ next lever is score-weighted stacking of ETAS variants. The full cited evidence 
 18. Murphy, A. H. (1973). A new vector partition of the probability score. *Journal of Applied
     Meteorology*, 12(4), 595–600.
     [10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2](https://doi.org/10.1175/1520-0450(1973)012%3C0595:ANVPOT%3E2.0.CO;2)
-19. pyCSEP documentation — Theory of CSEP Tests:
+19. pyCSEP documentation: Theory of CSEP Tests:
     [docs.cseptesting.org/getting_started/theory.html](https://docs.cseptesting.org/getting_started/theory.html)
 
 ---

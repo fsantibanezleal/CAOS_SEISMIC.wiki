@@ -1,4 +1,4 @@
-# Reasenberg–Jones Model — Operational Aftershock Probabilities
+# Reasenberg–Jones Model: Operational Aftershock Probabilities
 
 > The transparent, closed-form workhorse of operational aftershock forecasting. Given a felt
 > mainshock, the Reasenberg–Jones (R–J) model answers the single most-asked question in the days
@@ -11,7 +11,7 @@
 
 **Honest framing.** R–J produces a **conditional probability**, never a deterministic prediction.
 A *prediction* is a yes/no statement that an event will occur; a *forecast* gives a probability
-strictly in $(0,1)$ (Jordan et al., 2011). R–J answers *"how many, and how likely is one or more"* —
+strictly in $(0,1)$ (Jordan et al., 2011). R–J answers *"how many, and how likely is one or more"*, 
 it does **not** say *where* on a fault, *exactly when*, or *how large*. A single outcome neither
 confirms nor refutes a probabilistic forecast. See **[[Honest-Limits]]**.
 
@@ -41,15 +41,15 @@ confirms nor refutes a probabilistic forecast. See **[[Honest-Limits]]**.
 Two robust empirical laws of seismology, discovered independently in the 19th and 20th centuries,
 together pin down almost everything we can say about an aftershock sequence:
 
-- **Omori–Utsu decay** — the rate of aftershocks falls off roughly as a power of elapsed time. A
+- **Omori–Utsu decay**: the rate of aftershocks falls off roughly as a power of elapsed time. A
   sequence is most dangerous in the first hours and decays predictably thereafter.
-- **Gutenberg–Richter (GR) magnitude–frequency** — for every magnitude-6 aftershock there are
+- **Gutenberg–Richter (GR) magnitude–frequency**: for every magnitude-6 aftershock there are
   about ten magnitude-5s and a hundred magnitude-4s, with a log-linear slope $b \approx 1$.
 
 Reasenberg and Jones (1989) made the decisive observation that these two laws can simply be
 **multiplied**: a separable rate that is exponential in magnitude (GR) and power-law in time
 (Omori–Utsu). Crucially, they showed that the productivity of an aftershock sequence scales with
-the mainshock magnitude in a way that is **roughly constant across California sequences** — so a
+the mainshock magnitude in a way that is **roughly constant across California sequences**, so a
 single set of "generic" parameters gives a useful forecast *the instant a mainshock is located*,
 before any of its own aftershocks have even been recorded. This is what made operational, real-time
 aftershock advisories possible.
@@ -72,7 +72,7 @@ runs R–J alongside a full [ETAS](Methodology-History) model.
 ## 2. Where it sits among the models
 
 R–J is a **temporal–magnitude** model: it forecasts *how many* aftershocks of a given size will
-follow, but has **no spatial term** — it does not say *where* within the aftershock zone. It is the
+follow, but has **no spatial term**, it does not say *where* within the aftershock zone. It is the
 direct ancestor of two richer models:
 
 ```mermaid
@@ -90,7 +90,7 @@ flowchart TD
   self-exciting [ETAS](Methodology-History) process. R–J is the special case of ETAS in which only
   the mainshock is treated as a trigger and the rate is integrated over space.
 
-In this product R–J is the **transparent fallback and sanity-check** that runs alongside ETAS — see
+In this product R–J is the **transparent fallback and sanity-check** that runs alongside ETAS, see
 [[Models-Employed]].
 
 ---
@@ -114,8 +114,8 @@ The numerator is the **Gutenberg–Richter magnitude term** and the denominator 
 | $c$ | Omori offset | Small time offset (days) regularizing the singularity at $t = 0$; sensitive to early incompleteness. | $0.01$–$0.3$ d |
 | $p$ | Omori exponent | Decay rate of the sequence. | $0.9$–$1.5$ |
 
-**Reading the structure.** Hold $t$ fixed and the rate is log-linear in $M$ with slope $-b$ — pure
-Gutenberg–Richter. Hold $M$ fixed and the rate decays as $(t+c)^{-p}$ — pure Omori–Utsu. The
+**Reading the structure.** Hold $t$ fixed and the rate is log-linear in $M$ with slope $-b$, pure
+Gutenberg–Richter. Hold $M$ fixed and the rate decays as $(t+c)^{-p}$, pure Omori–Utsu. The
 **separability** (the magnitude and time factors multiply, never interact) is the model's defining
 simplification and the source of both its transparency and its limits.
 
@@ -150,7 +150,7 @@ and for the special case $p = 1$,
 $$\int_{t_1}^{t_2} (t+c)^{-1}\, dt = \ln(t_2 + c) - \ln(t_1 + c).$$
 
 Note that for $p > 1$ the integral **converges as $t_2 \to \infty$**, so a sequence has a finite
-expected total number of aftershocks — a physically necessary property.
+expected total number of aftershocks, a physically necessary property.
 
 ### 4.2 Probability of one or more (Poisson assumption)
 
@@ -166,7 +166,7 @@ advisories report. Two limiting checks: when $N \ll 1$, $P \approx N$ (rare-even
 probability is just the expected count); when $N \gg 1$, $P \to 1$ (a large aftershock is
 essentially certain).
 
-> **Derivation note — why Poisson.** Conditioning on the *deterministic* rate function $\lambda(t)$,
+> **Derivation note, why Poisson.** Conditioning on the *deterministic* rate function $\lambda(t)$,
 > aftershock times are an inhomogeneous Poisson process, for which the count in any window is Poisson
 > with mean $N = \int \lambda\,dt$. Treating the *parameters* as fixed (rather than random) is the
 > approximation; the Bayesian regime (§5) relaxes it by integrating over parameter uncertainty,
@@ -189,10 +189,10 @@ flowchart LR
 ```
 
 1. **Generic.** Fixed $(a, b, c, p)$ taken from a catalog of past sequences in the **same tectonic
-   setting**. Available the instant the mainshock is located — this is what makes a forecast
+   setting**. Available the instant the mainshock is located, this is what makes a forecast
    possible *before any aftershocks occur*. The classic 1989/1994 California generic values exist,
    but they **do not transfer** to other tectonic regimes (subduction megathrust productivity and
-   decay differ markedly from California strike-slip — do not reuse California numbers elsewhere).
+   decay differ markedly from California strike-slip, do not reuse California numbers elsewhere).
 
 2. **Sequence-specific.** Once enough aftershocks have accumulated, refit $(a, c, p)$ (and possibly
    $b$) to the **ongoing sequence** by maximum likelihood. More accurate, but only after a delay and
@@ -202,7 +202,7 @@ flowchart LR
    the modern operational default: it behaves like the generic model when data are sparse and
    converges to the sequence-specific fit as data accumulate, with calibrated uncertainty
    throughout. Page et al. (2016) built the global, tectonic-regime-aware version that the USGS OAF
-   uses. Integrating over the posterior — rather than plugging in point estimates — is what keeps
+   uses. Integrating over the posterior, rather than plugging in point estimates, is what keeps
    the published probability honest.
 
 ---
@@ -231,7 +231,7 @@ sequence-specific MLE (the Omori–Utsu estimation of Ogata, 1983).
   (the seismograms are saturated and overlapping), which **biases $c$ upward and $p$ downward** if
   ignored. The standard remedy is to start the fit after a delay $t_{\text{start}}$, past the
   time-of-completeness, or to model the time-varying $M_c(t)$ explicitly.
-- **Generic-prior fallback:** with few aftershocks, the sequence-specific MLE is unstable —
+- **Generic-prior fallback:** with few aftershocks, the sequence-specific MLE is unstable, 
   fall back to the Bayesian regime so the regional prior dominates.
 - **Tooling:** the USGS OAF (`aftershock`/`AftershockStatistics`) reference codes, and the
   Omori–Utsu MLE in R `ETAS` / Python `pyetas`.
@@ -245,7 +245,7 @@ sequence-specific MLE (the Omori–Utsu estimation of Ogata, 1983).
 | Assumption | What breaks it |
 |---|---|
 | **Separable** magnitude × time (GR slope constant over the sequence). | Real $b$ can drift through a sequence; foreshock/swarm episodes violate separability. |
-| **Single trigger** — only the mainshock seeds aftershocks. | Large aftershocks have their own aftershocks (secondary triggering); ETAS captures this, R–J does not. |
+| **Single trigger**, only the mainshock seeds aftershocks. | Large aftershocks have their own aftershocks (secondary triggering); ETAS captures this, R–J does not. |
 | **Non-homogeneous Poisson** counts. | Spatial-temporal clustering makes counts over-dispersed relative to Poisson; the Bayesian regime partly compensates. |
 | **Stationary parameters** over the forecast window. | A large secondary event resets the clock; the model must be re-run. |
 | **Catalog complete** above $M_c$ for the whole window. | Early incompleteness (the most common operational failure) biases $c$, $p$. |
@@ -263,23 +263,23 @@ aftershock. This is precisely the gap ETAS fills, and why operational systems ru
 
 **Strengths**
 
-- **Transparent and closed-form** — every number traces to four interpretable parameters; auditable
+- **Transparent and closed-form**: every number traces to four interpretable parameters; auditable
   for public communication.
-- **Immediate** — the generic regime produces a forecast the instant the mainshock is located.
-- **Cheap and robust** — no spatial grid, trivial to compute, hard to break; an ideal sanity-check
+- **Immediate**: the generic regime produces a forecast the instant the mainshock is located.
+- **Cheap and robust**: no spatial grid, trivial to compute, hard to break; an ideal sanity-check
   baseline and fallback.
-- **Battle-tested** — three decades of operational use; the reference any short-term model is
+- **Battle-tested**: three decades of operational use; the reference any short-term model is
   compared against.
 
 **Limitations**
 
-- **No spatial resolution** — answers "how many", not "where". [STEP](STEP-Model) and ETAS add
+- **No spatial resolution**: answers "how many", not "where". [STEP](STEP-Model) and ETAS add
   space.
-- **No secondary triggering** — systematically under-forecasts the aftershocks of large
+- **No secondary triggering**: systematically under-forecasts the aftershocks of large
   aftershocks.
-- **Aftershock-only** — it is a *post-mainshock* model; it says nothing about background or
+- **Aftershock-only**: it is a *post-mainshock* model; it says nothing about background or
   mainshock/foreshock anticipation.
-- **Parameter portability** — generic values are regime-specific; misuse across regimes is a real
+- **Parameter portability**: generic values are regime-specific; misuse across regimes is a real
   pitfall.
 
 ---
@@ -288,7 +288,7 @@ aftershock. This is precisely the gap ETAS fills, and why operational systems ru
 
 ## 9. Role in operational earthquake forecasting
 
-R–J is not a research curiosity — it is **live operational infrastructure**:
+R–J is not a research curiosity, it is **live operational infrastructure**:
 
 - **USGS Operational Aftershock Forecasting (OAF).** The OAF service issues public aftershock
   forecasts after significant earthquakes worldwide. Its analytical core is the
@@ -296,7 +296,7 @@ R–J is not a research curiosity — it is **live operational infrastructure**:
   Forecasts are published as probabilities of one-or-more $\ge M$ aftershocks over 1-day, 1-week,
   1-month and 1-year windows, with uncertainty bounds.
 - **STEP** (Gerstenberger et al., 2005) wraps the R–J clustering term, plus a background, into
-  gridded hourly shaking-probability maps — see [STEP-Model](STEP-Model).
+  gridded hourly shaking-probability maps, see [STEP-Model](STEP-Model).
 - **OEF-Italy** runs an ensemble in which a STEP-type component (built on R–J clustering) is one of
   three models blended with ETAS and ETES.
 
@@ -304,8 +304,8 @@ The reason R–J persists despite ETAS being more complete is **communication an
 four-parameter, closed-form model whose every term has a physical meaning is far easier to explain,
 audit, and defend to the public and to civil-protection authorities than a black-box. In CSEP-style
 retrospective tests across a full decade of California next-day forecasting, **no single model
-dominates** — aftershock-sequence-tuned models excel during sequences, ETAS is the consistent
-generalist — which is exactly why operational systems run several models, R–J among them, side by
+dominates**, aftershock-sequence-tuned models excel during sequences, ETAS is the consistent
+generalist, which is exactly why operational systems run several models, R–J among them, side by
 side. See [[Evaluation-and-Tests]].
 
 ---
@@ -314,33 +314,33 @@ side. See [[Evaluation-and-Tests]].
 
 ## 10. Worked illustration
 
-*Illustrative numbers only — for intuition, not a forecast.*
+*Illustrative numbers only, for intuition, not a forecast.*
 
 Suppose an $M_m = 6.0$ mainshock occurs and we adopt generic parameters $a = -1.7$, $b = 0.9$,
 $c = 0.05$ d, $p = 1.1$. What is the probability of **one or more $\ge 5.0$** aftershocks in the
 **first 7 days** ($t_1 = 0$, $t_2 = 7$ d)?
 
-**Step 1 — magnitude term.** $10^{a + b(M_m - M)} = 10^{-1.7 + 0.9(6.0 - 5.0)} = 10^{-0.8}
+**Step 1, magnitude term.** $10^{a + b(M_m - M)} = 10^{-1.7 + 0.9(6.0 - 5.0)} = 10^{-0.8}
 \approx 0.158$.
 
-**Step 2 — time integral** ($p = 1.1 \neq 1$):
+**Step 2, time integral** ($p = 1.1 \neq 1$):
 $$\int_0^7 (t + 0.05)^{-1.1}\, dt
 = \frac{(7.05)^{-0.1} - (0.05)^{-0.1}}{-0.1}
 = \frac{0.819 - 1.349}{-0.1} \approx 5.30.$$
 
-**Step 3 — expected number.** $N = 0.158 \times 5.30 \approx 0.84$.
+**Step 3, expected number.** $N = 0.158 \times 5.30 \approx 0.84$.
 
-**Step 4 — probability.** $P = 1 - e^{-0.84} \approx 0.57$ — about a **57 %** chance of at least
+**Step 4, probability.** $P = 1 - e^{-0.84} \approx 0.57$, about a **57 %** chance of at least
 one $\ge 5.0$ aftershock in the first week.
 
 The same machinery, with $M = 6.0$ (a $\ge$-mainshock event), gives $10^{-1.7} \approx 0.020$,
-$N \approx 0.020 \times 5.30 \approx 0.106$, and $P = 1 - e^{-0.106} \approx 0.10$ — roughly a
+$N \approx 0.020 \times 5.30 \approx 0.106$, and $P = 1 - e^{-0.106} \approx 0.10$, roughly a
 **10 %** chance the sequence produces an event as large as, or larger than, the mainshock in the
 first week. That order of magnitude is consistent with the well-known empirical rule that a
 mainshock is followed by an equal-or-larger event a small but non-negligible fraction of the time.
 
 > **Read it honestly.** A 57 % forecast that does *not* produce a $\ge 5$ aftershock is **not
-> wrong**, and a 10 % forecast that *does* is **not a failure** — these are probabilities, scored
+> wrong**, and a 10 % forecast that *does* is **not a failure**, these are probabilities, scored
 > over many sequences (see [[Evaluation-and-Tests]]), not promises about one sequence.
 
 ---
@@ -356,14 +356,14 @@ beside the ETAS conditional intensity (see [[Models-Employed]] and [[Methodology
   forecast; large divergences flag a data or fitting problem.
 - It supplies an **interpretable explanation** of the short-horizon aftershock signal that
   accompanies the published number.
-- Generic parameters are taken from, and re-estimated for, the **operating tectonic regime** — the
+- Generic parameters are taken from, and re-estimated for, the **operating tectonic regime**: the
   California 1989/1994 values are never reused outside California.
 - The R–J probability feeds the same exceedance-probability machinery, Gutenberg–Richter magnitude
   tail, and CSEP scoring as every other model in the stack ([[Pipeline]],
   [[Evaluation-and-Tests]]).
 
 It is **never** an alarm. Its output is a bounded, calibrated probability conditioned on the present
-sequence — see **[[Honest-Limits]]**.
+sequence, see **[[Honest-Limits]]**.
 
 ---
 

@@ -1,27 +1,27 @@
-# Graph and Recurrent Networks for Seismicity — GNNs, RNNs, and LSTMs
+# Graph and Recurrent Networks for Seismicity: GNNs, RNNs, and LSTMs
 
 > Two large families of neural networks are routinely applied to seismicity: **graph neural networks
 > (GNNs)**, which exploit the natural graph of a seismic-station network, and **recurrent networks
 > (RNNs / LSTMs / GRUs)**, which process event or rate sequences in time. This page treats both in
 > depth: the intuition and governing equations, what they are genuinely good at, the recurring traps
 > when they are pointed at *forecasting* rather than *characterization*, and the honest verdict on why
-> — for a calibrated, testable forecasting product — they sit upstream or behind a gate, not at the
+>, for a calibrated, testable forecasting product, they sit upstream or behind a gate, not at the
 > core.
 
 **The framing.** GNNs and RNNs are real, useful tools. But their established wins are overwhelmingly
 on the **detection / characterization** side (where the answer is about events that already happened),
 not the **forecasting** side (where the answer is a calibrated probability of events that have not).
-Keeping that line explicit is the whole point — see [Detection vs. Forecasting](Detection-vs-Forecasting).
+Keeping that line explicit is the whole point, see [Detection vs. Forecasting](Detection-vs-Forecasting).
 
 ---
 
 ## Table of contents
 
-1. [Two graphs, two sequence problems — orienting the families](#1-orienting)
-2. [Graph neural networks — intuition and equations](#2-gnn-theory)
-3. [GNNs on seismicity — where they win, where they don't](#3-gnn-seismicity)
-4. [Recurrent networks — RNN, LSTM, GRU](#4-rnn-theory)
-5. [RNN/LSTM seismicity-rate regression — the failure modes](#5-rnn-failures)
+1. [Two graphs, two sequence problems: orienting the families](#1-orienting)
+2. [Graph neural networks: intuition and equations](#2-gnn-theory)
+3. [GNNs on seismicity: where they win, where they don't](#3-gnn-seismicity)
+4. [Recurrent networks: RNN, LSTM, GRU](#4-rnn-theory)
+5. [RNN/LSTM seismicity-rate regression: the failure modes](#5-rnn-failures)
 6. [The right recurrent design: a recurrent *point process*](#6-recurrent-tpp)
 7. [Honest verdict and role in this product](#7-verdict)
 8. [References](#references)
@@ -30,14 +30,14 @@ Keeping that line explicit is the whole point — see [Detection vs. Forecasting
 
 <a name="1-orienting"></a>
 
-## 1. Two graphs, two sequence problems — orienting the families
+## 1. Two graphs, two sequence problems: orienting the families
 
 It helps to fix *what the network is a function of* before judging it:
 
 - A **GNN** operates on a **graph** $G = (V, E)$. In seismology the most productive choice is
-  **$V$ = seismic stations, $E$ = station adjacency** — the network *is* the station array. Here the
+  **$V$ = seismic stations, $E$ = station adjacency**, the network *is* the station array. Here the
   GNN fuses multi-station waveforms to detect, associate, and locate events. A different, harder choice
-  is **$V$ = spatial cells or faults**, used to *forecast* — and this is where results weaken.
+  is **$V$ = spatial cells or faults**, used to *forecast*, and this is where results weaken.
 - An **RNN / LSTM / GRU** operates on a **sequence**. In seismology that sequence is either a
   **waveform** (samples in time, for detection) or an **event/rate series** (a catalog or binned
   counts, for forecasting). Again: the waveform/detection use is strong; the rate-regression
@@ -49,11 +49,11 @@ forecasting-relevant weakness.**
 
 ```mermaid
 flowchart TD
-    subgraph Strong["Strong, mature — DETECTION / CHARACTERIZATION"]
+    subgraph Strong["Strong, mature, DETECTION / CHARACTERIZATION"]
         G1["GNN over station network<br/>(V = stations)"] --> S1["association · location · source params"]
         R1["RNN/LSTM over waveform<br/>(samples in time)"] --> S2["phase picking · detection"]
     end
-    subgraph Weak["Weak / unproven — FORECASTING"]
+    subgraph Weak["Weak / unproven, FORECASTING"]
         G2["GNN over spatial cells / faults<br/>(V = cells)"] --> W1["magnitude / occurrence forecast<br/>'remains weak for all models'"]
         R2["LSTM over binned rate series"] --> W2["next-bin rate regression<br/>un-calibratable"]
     end
@@ -63,7 +63,7 @@ flowchart TD
 
 <a name="2-gnn-theory"></a>
 
-## 2. Graph neural networks — intuition and equations
+## 2. Graph neural networks: intuition and equations
 
 A GNN learns representations of nodes by **passing messages along edges**. Each node aggregates
 features from its neighbours, transforms the result, and repeats over several layers, so that after
@@ -86,7 +86,7 @@ average.
 
 **Why this fits a station array.** A seismic network is *literally* a graph: stations are nodes,
 geographic/operational proximity defines edges, and an event is observed at many stations at once. A
-GNN respects that the same wavefront hits the array — it can fuse the multi-station picture in a way a
+GNN respects that the same wavefront hits the array, it can fuse the multi-station picture in a way a
 single-station model cannot. **Spatio-temporal GNNs** add a temporal module (a recurrence or temporal
 convolution) on top, giving message passing in space and propagation in time.
 
@@ -94,20 +94,20 @@ convolution) on top, giving message passing in space and propagation in time.
 
 <a name="3-gnn-seismicity"></a>
 
-## 3. GNNs on seismicity — where they win, where they don't
+## 3. GNNs on seismicity: where they win, where they don't
 
 **Where GNNs are genuinely strong.** When the graph is the **station network**, GNNs are a natural and
 effective fit for:
 
-- **Phase association** — deciding which picks across many stations belong to the same event.
-- **Earthquake location** — jointly using multi-station arrivals on the array graph.
-- **Source characterization** — fusing station observations to estimate source parameters.
+- **Phase association**: deciding which picks across many stations belong to the same event.
+- **Earthquake location**: jointly using multi-station arrivals on the array graph.
+- **Source characterization**: fusing station observations to estimate source parameters.
 
 This is active and credible 2024–2025 research (e.g. spatio-temporal graph convolutional networks for
 source characterization; graph-based association). It is **detection-side** work: it concerns events
 that have already occurred.
 
-**Where GNNs underwhelm — forecasting.** When the graph is re-purposed as **spatial cells or faults**
+**Where GNNs underwhelm, forecasting.** When the graph is re-purposed as **spatial cells or faults**
 to forecast *future* magnitude or occurrence, the literature converges on a blunt finding:
 
 > Depth and magnitude prediction **"remain weak for all tested models."**
@@ -117,7 +117,7 @@ The reasons are structural, not incidental:
 - Forecasting future magnitude is fighting **Gutenberg–Richter**: given that an event occurs, its
   magnitude is approximately **memoryless**, so there is little learnable signal in "what size is
   next" (see [Honest Limits](Honest-Limits)).
-- A cell-graph GNN that outputs a per-cell occurrence label inherits the **DeVries trap** — correlated
+- A cell-graph GNN that outputs a per-cell occurrence label inherits the **DeVries trap**: correlated
   cells, classification metrics, no survival term (see [CNN Spatial Models](CNN-Spatial-Models)).
 - No GNN forecaster has passed **prospective CSEP** testing against ETAS.
 
@@ -129,7 +129,7 @@ where you need a **calibrated future rate**. A 2025 hybrid spatio-temporal GNN l
 
 <a name="4-rnn-theory"></a>
 
-## 4. Recurrent networks — RNN, LSTM, GRU
+## 4. Recurrent networks: RNN, LSTM, GRU
 
 A recurrent network maintains a **hidden state** $h_t$ that it updates as it consumes a sequence,
 giving it memory of the past. The vanilla RNN update is
@@ -153,28 +153,28 @@ $$
 
 The **forget gate** $f_t$ lets the cell retain information across long gaps, mitigating vanishing
 gradients. The **GRU** (Cho et al. 2014) is a lighter two-gate variant (update + reset) that
-[RECAST](RECAST-and-FERN) uses as its encoder. All three are excellent **sequence encoders** — the
+[RECAST](RECAST-and-FERN) uses as its encoder. All three are excellent **sequence encoders**, the
 question is always *what sequence, predicting what target*.
 
 ---
 
 <a name="5-rnn-failures"></a>
 
-## 5. RNN/LSTM seismicity-rate regression — the failure modes
+## 5. RNN/LSTM seismicity-rate regression: the failure modes
 
-A very common — and very flawed — design feeds **binned seismicity-rate or magnitude time series** into
+A very common, and very flawed, design feeds **binned seismicity-rate or magnitude time series** into
 an LSTM to "predict the next bin." It looks reasonable and fails for structural reasons:
 
 1. **It drops the point-process survival term.** Regressing a binned *rate* abandons the compensator
    integral $\int_0^T \lambda^*(\tau)\,d\tau$ that makes a forecast a *proper probability*. The output
-   is **un-calibratable** — there is no honest probability to publish (see
+   is **un-calibratable**, there is no honest probability to publish (see
    [RECAST and FERN §2](RECAST-and-FERN)).
 2. **Class imbalance defeats it.** Large events are rare, so a model trained to minimize average error
    learns to predict **"no large event"** essentially always. It scores beautifully on accuracy and
-   **fails on exactly the events that matter** — the same imbalance pathology that makes accuracy
+   **fails on exactly the events that matter**, the same imbalance pathology that makes accuracy
    useless here.
 3. **Shuffled splits leak the future.** Random train/test shuffling of a clustered catalog lets the
-   model see aftershocks of a sequence whose mainshock is in the test set — the **data-leakage** flaw
+   model see aftershocks of a sequence whose mainshock is in the test set, the **data-leakage** flaw
    EarthquakeNPP identified, which *"artificially inflates performance measures due to the nature of
    earthquake triggering."* Metrics that look strong under shuffling **evaporate under chronological
    splits.**
@@ -191,7 +191,7 @@ not survive a fair, prospective, calibration-aware evaluation.
 
 ## 6. The right recurrent design: a recurrent *point process*
 
-Recurrence is not the problem — *recurrence used to regress a rate* is. The principled use of an RNN in
+Recurrence is not the problem, *recurrence used to regress a rate* is. The principled use of an RNN in
 forecasting is to encode history inside a **temporal point process**, so the survival term is retained.
 The foundational example is **RMTPP** (Du et al. 2016): an RNN encodes the history after the $j$-th
 event into a hidden state $h_j$, and the conditional intensity between events is
@@ -204,7 +204,7 @@ state decays between events,
 
 $$\lambda^*(t) = \mathrm{softplus}\!\big(\mathbf{v}^{\top} h(t)\big),$$
 
-which can even let past events *lower* future intensity (inhibition) — something a classical Hawkes
+which can even let past events *lower* future intensity (inhibition), something a classical Hawkes
 process cannot represent. **RECAST** (Dascher-Cousineau et al. 2023) is the earthquake-specific member
 of this lineage: a **GRU encoder + neural-density decoder**, which beats temporal ETAS **only on large
 catalogs** ($\gtrsim 10^4$ events) and otherwise matches it (see [RECAST and FERN](RECAST-and-FERN)).
@@ -220,18 +220,18 @@ catalogs** ($\gtrsim 10^4$ events) and otherwise matches it (see [RECAST and FER
 
 ## 7. Honest verdict and role in this product
 
-- **GNNs:** kept **upstream, on the detection side**, where the graph is the **station network** —
+- **GNNs:** kept **upstream, on the detection side**, where the graph is the **station network**, 
   association, location, source characterization. They build **better, more complete catalogs** (a
   lower, more stable $M_c$), which is the single biggest realizable near-term lever for *both* ETAS and
   any neural forecaster. They are **not** used as a cell-graph occurrence classifier.
 - **RNN/LSTM/GRU:** **never** as a binned-rate regressor. The only admissible recurrent forecaster is a
   **recurrent neural point process** (RECAST-style), and only as the **gated challenger** of
-  [Models — Employed §5](Models-Employed) — it reaches the public map solely if it beats ETAS in our
+  [Models, Employed §5](Models-Employed), it reaches the public map solely if it beats ETAS in our
   own prospective CSEP harness *and* is calibrated.
 
 This places both families exactly where the evidence supports them: GNNs upstream building the catalog,
 recurrent point processes as a gated challenger, and the calibrated [classical ETAS reference](Models-Classical)
-as the shipping core. The line between detection and forecasting is kept explicit throughout — see
+as the shipping core. The line between detection and forecasting is kept explicit throughout, see
 [Detection vs. Forecasting](Detection-vs-Forecasting).
 
 ---
@@ -253,7 +253,7 @@ as the shipping core. The line between detection and forecasting is kept explici
 
 ---
 
-*See also: [Models — Classical](Models-Classical) · [Models — ML](Models-ML) ·
-[Models — Employed](Models-Employed) · [RECAST and FERN](RECAST-and-FERN) ·
+*See also: [Models, Classical](Models-Classical) · [Models, ML](Models-ML) ·
+[Models, Employed](Models-Employed) · [RECAST and FERN](RECAST-and-FERN) ·
 [CNN Spatial Models](CNN-Spatial-Models) · [Detection vs. Forecasting](Detection-vs-Forecasting) ·
 [Evaluation](Evaluation-and-Tests) · [Honest Limits](Honest-Limits).*

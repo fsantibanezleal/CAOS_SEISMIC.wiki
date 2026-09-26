@@ -1,9 +1,9 @@
-# STEP Model — Short-Term Earthquake Probability
+# STEP Model: Short-Term Earthquake Probability
 
 > STEP (Short-Term Earthquake Probability) is the model that turned aftershock statistics into a
 > **map**. Where [Reasenberg–Jones](Reasenberg-Jones-Model) answers *"how many aftershocks, and how
 > likely is a large one"* with no sense of place, STEP answers *"how likely is strong shaking
-> **here**, in the next interval"* — a near-real-time, gridded probability surface updated as the
+> **here**, in the next interval"*, a near-real-time, gridded probability surface updated as the
 > seismicity evolves. It is the canonical production template for **"tomorrow's earthquakes"
 > probabilistic maps**, and therefore the closest published analogue of this product's daily gridded
 > output. This page is a deep, self-contained treatment of that one model: intuition and history,
@@ -13,7 +13,7 @@
 
 **Honest framing.** STEP produces a **bounded, calibrated probability surface**, never a
 deterministic prediction and never an alarm. Each cell carries a probability strictly in $(0,1)$ of
-exceeding a shaking threshold over a fixed short horizon — not a statement that an earthquake *will*
+exceeding a shaking threshold over a fixed short horizon, not a statement that an earthquake *will*
 strike there. A single outcome neither confirms nor refutes a probabilistic map. See
 **[[Honest-Limits]]**.
 
@@ -58,15 +58,15 @@ Two design choices made STEP both useful and honest:
 
 1. It separates a slowly-varying **background** rate from a fast, event-driven **clustering** rate,
    so the map is dominated by the background in quiet times and lights up around fresh sequences.
-2. It converts the seismicity rate into a **shaking** probability via a ground-motion model — the
-   quantity people actually care about — rather than reporting an abstract event rate.
+2. It converts the seismicity rate into a **shaking** probability via a ground-motion model: the
+   quantity people actually care about, rather than reporting an abstract event rate.
 
 STEP's architecture was later adopted, in spirit, by **OEF-Italy**, where a STEP-type component sits
 in an ensemble with [ETAS](Methodology-History) and ETES.
 
 > **Why "tomorrow's earthquakes" is the right framing.** STEP never claims to know *which* fault
 > will move or *when* the next event strikes. It quantifies, cell by cell, the **elevated
-> probability** that the current state of seismicity confers on the next interval — which is exactly
+> probability** that the current state of seismicity confers on the next interval, which is exactly
 > the honest thing a short-term forecast can say.
 
 ---
@@ -78,10 +78,10 @@ in an ensemble with [ETAS](Methodology-History) and ETES.
 STEP's output is a grid of cells; for each cell $s_j$ and each forecast interval $[t, t + \Delta t]$
 it produces:
 
-1. A **conditional earthquake rate** $\lambda(s_j, t)$ — the expected rate of events (above a
+1. A **conditional earthquake rate** $\lambda(s_j, t)$: the expected rate of events (above a
    reference magnitude, with a Gutenberg–Richter magnitude distribution) in that cell, given the
    current catalog.
-2. A **probability of strong shaking** — the probability that ground motion in that cell exceeds a
+2. A **probability of strong shaking**: the probability that ground motion in that cell exceeds a
    chosen intensity threshold (originally MMI $\ge$ VI) during the interval, obtained by pushing the
    rate through a ground-motion prediction equation (GMPE).
 
@@ -90,7 +90,7 @@ distribution → ground-motion conversion → exceedance probability map.**
 
 ```mermaid
 flowchart TD
-    CAT["Real-time catalog<br/>(located events)"] --> BG["Background rate<br/>μ(s) — smoothed, time-independent"]
+    CAT["Real-time catalog<br/>(located events)"] --> BG["Background rate<br/>μ(s), smoothed, time-independent"]
     CAT --> CL["Clustering rate<br/>Σ Reasenberg–Jones contributions<br/>of recent events"]
     BG --> SUM["Per-cell conditional rate<br/>λ(s,t) = μ(s) + Σ R–J"]
     CL --> SUM
@@ -114,12 +114,12 @@ but STEP estimates the parameters **three ways simultaneously** and keeps all th
 
 | Component | How parameters are obtained | When it is most informative |
 |---|---|---|
-| **Generic** | Fixed regional $(a, b, c, p)$ from past sequences in the tectonic setting. | The instant a new mainshock is located — before its aftershocks accumulate. |
+| **Generic** | Fixed regional $(a, b, c, p)$ from past sequences in the tectonic setting. | The instant a new mainshock is located, before its aftershocks accumulate. |
 | **Sequence-specific** | $(a, c, p)$ refit by maximum likelihood to the **ongoing** sequence. | Once a productive sequence has enough aftershocks to constrain the fit. |
 | **Spatially-varying** | Parameters estimated **per grid cell**, capturing along-rupture variation in productivity and decay. | Where the aftershock distribution is spatially non-uniform (most large ruptures). |
 
 Each component yields its own estimate of the clustering rate at a cell. The **background** rate
-$\mu(s_j)$ is a separate, slowly-varying, time-independent term — a smoothed-seismicity surface that
+$\mu(s_j)$ is a separate, slowly-varying, time-independent term, a smoothed-seismicity surface that
 represents the long-term spatial distribution of events (see [[Models-Classical]] §7 for the
 smoothed-seismicity construction).
 
@@ -138,7 +138,7 @@ $$\lambda(s_j, t) = \mu(s_j) \;+\; \lambda_{\text{cluster}}(s_j, t),$$
 where $\lambda_{\text{cluster}}$ is taken from the spatially-varying estimate where data permit,
 backing off to sequence-specific, then to generic where the local data are too sparse to constrain a
 fit. The result is a rate surface that is **maximally specific where data are rich and gracefully
-generic where they are not** — a per-cell version of the regime hierarchy described for
+generic where they are not**, a per-cell version of the regime hierarchy described for
 [Reasenberg–Jones](Reasenberg-Jones-Model) §5.
 
 In quiet periods $\lambda_{\text{cluster}} \to 0$ and the map is just the background $\mu(s_j)$;
@@ -187,7 +187,7 @@ was MMI $\ge$ VI ("strong" shaking, the onset of potential damage). The map is t
 per-cell probabilities.
 
 > **Why this matters.** The GMPE step is what makes STEP a *hazard* product rather than a
-> *seismicity* product. It also means STEP inherits the GMPE's uncertainty — an honest map carries
+> *seismicity* product. It also means STEP inherits the GMPE's uncertainty, an honest map carries
 > that scatter through to the published probability.
 
 ---
@@ -199,7 +199,7 @@ per-cell probabilities.
 - **Clustering parameters $(a, c, p)$:** Omori–Utsu maximum likelihood (Ogata, 1983) on the
   ongoing sequence for the sequence-specific and spatially-varying components; regional priors for
   the generic component. See [[Reasenberg-Jones-Model]] §6.
-- **$b$-value:** Aki–Utsu MLE above the completeness magnitude $M_c$, never hard-coded — see
+- **$b$-value:** Aki–Utsu MLE above the completeness magnitude $M_c$, never hard-coded: see
   [[Models-Classical]] §1.
 - **Background $\mu(s)$:** adaptive-kernel smoothed seismicity on a declustered catalog
   ([[Models-Classical]] §7).
@@ -236,25 +236,25 @@ signal exists. It is excellent at mapping the elevated hazard *after* a sequence
 
 **Strengths**
 
-- **Gridded and spatial** — the first operational map of short-term shaking probability; the output
+- **Gridded and spatial**: the first operational map of short-term shaking probability; the output
   shape this product targets.
-- **Hazard-relevant** — reports shaking, not abstract rate, via the GMPE step.
-- **Graceful data dependence** — per-cell selection of generic / sequence-specific / spatial
+- **Hazard-relevant**: reports shaking, not abstract rate, via the GMPE step.
+- **Graceful data dependence**: per-cell selection of generic / sequence-specific / spatial
   parameters means it degrades sensibly where data are sparse.
-- **Real-time and automatic** — designed to update each interval with no human in the loop.
+- **Real-time and automatic**: designed to update each interval with no human in the loop.
 
 **Limitations**
 
-- **Aftershock-dominated** — weak for anticipating independent mainshocks/foreshocks by design.
-- **No secondary triggering** in the R–J core — large aftershocks' own sequences are under-modelled
+- **Aftershock-dominated**: weak for anticipating independent mainshocks/foreshocks by design.
+- **No secondary triggering** in the R–J core: large aftershocks' own sequences are under-modelled
   relative to [ETAS](Methodology-History).
-- **California-tuned origins** — generic parameters and GMPE must be re-derived for any other
+- **California-tuned origins**: generic parameters and GMPE must be re-derived for any other
   region.
-- **GMPE-limited** — map accuracy is capped by the ground-motion model's fidelity and scatter.
+- **GMPE-limited**: map accuracy is capped by the ground-motion model's fidelity and scatter.
 
 In direct CSEP-style comparison ETAS is the more complete generator, but STEP-type models often
 **excel specifically during vigorous aftershock sequences**, which is why operational ensembles keep
-both — see [[Evaluation-and-Tests]].
+both, see [[Evaluation-and-Tests]].
 
 ---
 
@@ -265,7 +265,7 @@ both — see [[Evaluation-and-Tests]].
 STEP is a foundational operational system, not a paper model:
 
 - It ran as a **near-real-time California service** producing hourly gridded shaking-probability
-  maps — the first instance of operational earthquake forecasting in the modern sense.
+  maps, the first instance of operational earthquake forecasting in the modern sense.
 - Its **architecture** (background + Reasenberg–Jones clustering → GMPE → gridded exceedance) is the
   template that this product's daily gridded map follows.
 - **OEF-Italy** embeds a STEP-type component in a validated three-model ensemble (with ETAS and
@@ -273,12 +273,12 @@ STEP is a foundational operational system, not a paper model:
   with uncertainty; its long-term validation found the ensemble broadly reliable.
 - Across a decade-long California experiment in which dozens of next-day models were scored with
   pyCSEP, the honest finding is that **no single model dominates**: STEP-type models shine during
-  aftershock sequences while ETAS is the consistent generalist — the empirical justification for
+  aftershock sequences while ETAS is the consistent generalist, the empirical justification for
   running an ensemble.
 
 STEP's enduring contribution is conceptual as much as computational: it established that the
 right operational deliverable is a **calibrated, gridded probability surface conditioned on present
-seismicity** — never an alarm, never a countdown.
+seismicity**, never an alarm, never a countdown.
 
 ---
 
@@ -286,7 +286,7 @@ seismicity** — never an alarm, never a countdown.
 
 ## 10. Worked sketch of a single cell
 
-*Illustrative only — not a forecast.*
+*Illustrative only, not a forecast.*
 
 Consider a cell ~10 km from an $M_m = 6.0$ rupture, two days into the sequence, with the daily
 forecast interval $[2\,\text{d}, 3\,\text{d}]$.
@@ -297,7 +297,7 @@ forecast interval $[2\,\text{d}, 3\,\text{d}]$.
    $10^{0.1} \approx 1.26$; the day's time integral is small ($\approx 0.30$), giving a sequence
    rate $\approx 0.38$ events $\ge 4.0$ that day.
 2. **Spatial share.** The spatially-varying component assigns a fraction of that rate to *this* cell
-   based on the local aftershock density — say 5 %, i.e. $\approx 0.019$ events $\ge 4.0$ in the
+   based on the local aftershock density, say 5 %, i.e. $\approx 0.019$ events $\ge 4.0$ in the
    cell that day.
 3. **Add background.** Add the (small) stationary background $\mu(s)$ for the cell.
 4. **GMPE → shaking.** Push the cell's magnitude-distributed rate through the GMPE to get the rate
@@ -307,7 +307,7 @@ The map is this calculation repeated over every cell, dominated by the cells hug
 fading to background away from it.
 
 > **Read it honestly.** A cell showing "2 % chance of MMI ≥ VI today" is a *probability*, scored
-> over many cells and many days (see [[Evaluation-and-Tests]]) — not a promise about that one cell
+> over many cells and many days (see [[Evaluation-and-Tests]]), not a promise about that one cell
 > on that one day.
 
 ---
@@ -319,7 +319,7 @@ fading to background away from it.
 CAOS_SEISMIC adopts STEP's **output shape and architecture**, not its California parameters:
 
 - The product emits a **gridded, calibrated probability surface per cycle**, exactly STEP's
-  deliverable form — see [[Models-Employed]], [[Pipeline]] and [[Technical-Architecture]].
+  deliverable form, see [[Models-Employed]], [[Pipeline]] and [[Technical-Architecture]].
 - The internal rate is assembled as **background + time-dependent clustering**, with the clustering
   term supplied by [ETAS](Methodology-History) (more complete than R–J's single-trigger core) and
   cross-checked by [Reasenberg–Jones](Reasenberg-Jones-Model).
@@ -328,7 +328,7 @@ CAOS_SEISMIC adopts STEP's **output shape and architecture**, not its California
 - All parameters and any ground-motion conversion are derived for the **operating tectonic regime**;
   California generics and California GMPEs are never reused unchanged.
 - Every map cell is **CSEP-scored** ([[Evaluation-and-Tests]]) and the surface is published as a
-  bounded probability, never an alarm — see **[[Honest-Limits]]**.
+  bounded probability, never an alarm, see **[[Honest-Limits]]**.
 
 ---
 

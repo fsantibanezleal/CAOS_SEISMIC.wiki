@@ -1,11 +1,11 @@
-# Models — Classical Theories (index)
+# Models: Classical Theories (index)
 
 > The analytical, physics-informed and statistical models that define the field-standard
 > **baseline** for short-term probabilistic seismic forecasting. This page is an **index**: each
 > model now lives on its own deep sub-page with its governing equation(s), parameter estimation,
 > assumptions and failure modes, role in operational earthquake forecasting, a worked illustration,
 > a diagram, and a References section with DOIs. A well-tuned **ETAS** remains the de-facto
-> operational baseline that *any* candidate model — including every neural model — must beat in
+> operational baseline that *any* candidate model, including every neural model, must beat in
 > prospective [[Evaluation-and-Tests|CSEP testing]] before it can claim forecasting skill.
 
 **Honest framing.** Every model below produces, at best, a **conditional rate or probability**,
@@ -23,7 +23,7 @@ $\mathcal{H}_t = \{(t_i, x_i, y_i, m_i): t_i < t\}$.
 
 The product is a **conditional estimator**: given recent observations $\mathcal{H}_t$, it outputs
 a bounded probability of one-or-more target events in a region over horizons of ~1 day, ~2 days,
-~1 week. The classical models play three distinct roles — the **forecasting baselines** an enhanced
+~1 week. The classical models play three distinct roles, the **forecasting baselines** an enhanced
 model must beat, the **building blocks** of the conditional intensity, and the **calibration
 scaffold** that keeps the output honest.
 
@@ -53,33 +53,33 @@ flowchart LR
 
 ---
 
-## The classical models — one line each
+## The classical models: one line each
 
-- **[[Gutenberg-Richter-Law]]** — the frequency–magnitude relation
+- **[[Gutenberg-Richter-Law]]**: the frequency–magnitude relation
   $\log_{10} N(\ge M) = a - b\,M$; supplies the exponential magnitude density that distributes any
   forecast rate over magnitude, and sets the large-event tail via $b$ and $M_{\max}$.
-- **[[Omori-Utsu-Law]]** — the modified Omori law $n(t) = K/(t+c)^p$ for aftershock-rate decay; the
+- **[[Omori-Utsu-Law]]**: the modified Omori law $n(t) = K/(t+c)^p$ for aftershock-rate decay; the
   dominant short-horizon signal, with productivity, $c$, $p$ and post-mainshock incompleteness.
-- **[[ETAS-Model]]** — the Epidemic-Type Aftershock Sequence: a self-exciting (Hawkes) point process
+- **[[ETAS-Model]]**: the Epidemic-Type Aftershock Sequence: a self-exciting (Hawkes) point process
   where every event triggers its own Omori aftershocks; the de-facto **operational baseline to beat**.
-- **[[Reasenberg-Jones-Model]]** — the original operational aftershock model (Omori × Gutenberg–Richter)
+- **[[Reasenberg-Jones-Model]]**: the original operational aftershock model (Omori × Gutenberg–Richter)
   that produces calibrated next-day/next-week aftershock probabilities; basis of USGS OAF.
-- **[[STEP-Model]]** — Short-Term Earthquake Probability: a daily hybrid that adds the time-varying
+- **[[STEP-Model]]**: Short-Term Earthquake Probability: a daily hybrid that adds the time-varying
   clustering rate to a smoothed background, producing the canonical next-day **probability map** shape.
-- **[[EEPAS-Model]]** — Every Earthquake a Precursor According to Scale: a medium-term model in which
+- **[[EEPAS-Model]]**: Every Earthquake a Precursor According to Scale: a medium-term model in which
   each event raises the rate of larger future events via predictive scaling relations.
-- **[[Smoothed-Seismicity]]** — the time-independent spatial background $\mu(x,y)$ built by kernel
+- **[[Smoothed-Seismicity]]**: the time-independent spatial background $\mu(x,y)$ built by kernel
   smoothing of past epicentres; ETAS's background term **and** the project's mandatory Poisson null.
-- **[[Brownian-Passage-Time]]** — the BPT (inverse-Gaussian) renewal model for quasi-periodic
+- **[[Brownian-Passage-Time]]**: the BPT (inverse-Gaussian) renewal model for quasi-periodic
   recurrence of characteristic earthquakes on a single fault; long-term, time-dependent hazard.
-- **[[Rate-and-State-and-Coulomb]]** — Dieterich rate-and-state friction and Coulomb stress change
+- **[[Rate-and-State-and-Coulomb]]**: Dieterich rate-and-state friction and Coulomb stress change
   $\Delta\mathrm{CFS}$; the mechanistic layer giving physical priors on *where* triggering is favored.
 
 ---
 
 ## From a conditional intensity to the published probability
 
-Every model above feeds one object — a conditional intensity (rate) $\lambda$. The product converts
+Every model above feeds one object, a conditional intensity (rate) $\lambda$. The product converts
 the expected count $N$ over a horizon and the magnitude exceedance factor
 $\Phi(M^\ast) = 10^{-b(M^\ast - M_c)}$ into the single public exceedance probability
 

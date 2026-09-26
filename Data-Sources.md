@@ -1,17 +1,17 @@
 # Data Sources
 
-This page documents **the data sources themselves** — the open, global feeds and datasets that
+This page documents **the data sources themselves**, the open, global feeds and datasets that
 CAOS_SEISMIC ingests. It is one of two data pages, and it answers a single question for each source:
 *what is this dataset, how do you get it, what does its license oblige, how often does it update, and
 how big is it?* The companion page, **[[Data-Types-and-Features]]**, answers the different question of
-*what kind of record comes out of these sources and which features the model actually ingests* — read
+*what kind of record comes out of these sources and which features the model actually ingests*, read
 it next.
 
 Every source below is **open, scriptable, no-auth (or open-attribution), and ingestible in an
 automated daily job**. Each one is given **its own clearly-separated subsection** so it can be read,
 cited, or updated in isolation.
 
-> **Honest framing — read before the catalog.** The dominant signal in every published short-term
+> **Honest framing, read before the catalog.** The dominant signal in every published short-term
 > forecasting result is the **earthquake catalog itself** (its clustering structure). Geodesy, fault
 > geometry, slab geometry, crustal stress, and tides are **upside, not foundation**: each ships into
 > the live product only if it shows a positive, significant pseudo-prospective information gain over a
@@ -20,9 +20,9 @@ cited, or updated in isolation.
 > stress** (§13) as a regularized covariate with an honestly small, regime-dependent effect.
 
 CAOS_SEISMIC is a **global** forecaster: it trains on global seismicity plus every complementary
-global covariate, and runs inference across many countries — high-seismicity (Chile, Japan,
+global covariate, and runs inference across many countries, high-seismicity (Chile, Japan,
 Indonesia, Mexico, Türkiye, California, New Zealand) **and** low-seismicity (United Kingdom, Germany,
-Australia, Brazil) — so that any bias toward high-seismicity zones can be **measured rather than
+Australia, Brazil), so that any bias toward high-seismicity zones can be **measured rather than
 assumed**. The data layer is correspondingly global.
 
 ---
@@ -53,14 +53,14 @@ flowchart TD
 ```
 
 The **spine** is pulled every day; the **enrichers** are mostly static or slowly varying and are
-joined onto the forecast grid at build time. A single access layer — ObsPy's FDSN client (§6) — hits
+joined onto the forecast grid at build time. A single access layer, ObsPy's FDSN client (§6), hits
 every catalog provider with one API. The split between this page and **[[Data-Types-and-Features]]**
 mirrors the diagram: this page is the left/top boxes (the sources), that page is the `Catalog
 hygiene → Feature build` boxes (what the model ingests).
 
 ---
 
-## 2. USGS ComCat — the real-time global spine
+## 2. USGS ComCat: the real-time global spine
 
 The **ANSS Comprehensive Earthquake Catalog** is the single most important real-time, no-auth,
 daily-current global source. It is the spine of the daily inference loop: it is what gets pulled,
@@ -72,21 +72,21 @@ deduped, and turned into features every day.
 | **Access** | FDSN `event` web service; `libcomcat` (Python) or `ObsPy Client("USGS")`. |
 | **Base URL** | `https://earthquake.usgs.gov/fdsnws/event/1/` |
 | **Methods** | `query`, `count`, `version`, `contributors`, `catalogs`, `application.wadl`. |
-| **Formats** | `geojson` (preferred for scripting — clean nested JSON), `quakeml`, `csv`, `text`, `kml`. |
+| **Formats** | `geojson` (preferred for scripting, clean nested JSON), `quakeml`, `csv`, `text`, `kml`. |
 | **License** | US Government work, **public domain** (USGS-authored content). Non-US networks surfaced through ComCat keep their own attribution. |
 | **Cadence** | Real-time / continuously updated. **Stability:** very high (national archive on a long-lived federation standard). |
 | **Size** | Streaming; a multi-decade Chile-box pull at M ≥ 2.5 is tens of MB of JSON. |
-| **Daily feasibility** | **Excellent.** `updatedafter` returns only events updated since the last successful run — the natural incremental daily delta. |
+| **Daily feasibility** | **Excellent.** `updatedafter` returns only events updated since the last successful run, the natural incremental daily delta. |
 
 **Operational notes.**
 
 - **Hard cap: 20,000 events per request** (exceeding it returns HTTP 400). Call `count` first
   (cheap) to decide whether to **tile** by time slice or magnitude band, then stitch and dedupe.
-- **`magType` is a first-class field — read and KEEP it.** Silently mixing `mb` / `Ms` / `Mw`
+- **`magType` is a first-class field: read and KEEP it.** Silently mixing `mb` / `Ms` / `Mw`
   distorts the magnitude–frequency tail; the homogenization step (see [[Data-Types-and-Features]] and
   [[Pipeline]]) depends on it.
 - **Be polite:** serialize requests, prefer `updatedafter` deltas, and back off on HTTP 429/503. The
-  public web app **never** hits upstream services directly — only the daily job pulls and persists.
+  public web app **never** hits upstream services directly, only the daily job pulls and persists.
 
 ```bash
 # Count first (cheap) to decide whether to tile
@@ -106,7 +106,7 @@ df = get_summary_data_frame(events)   # id, time, lat, lon, depth, magnitude, ma
 
 ---
 
-## 3. ISC Bulletin (REVIEWED) + ISC-EHB — the clean retrospective bulletin
+## 3. ISC Bulletin (REVIEWED) + ISC-EHB: the clean retrospective bulletin
 
 The **International Seismological Centre** is the definitive **retrospective** global bulletin:
 relocated and re-reviewed, the gold standard for completeness and homogenization. It lags real time
@@ -116,7 +116,7 @@ by roughly 24 months, so it is a **training-quality** source, not a daily one.
 |---|---|
 | **What** | Definitive relocated/reviewed global bulletin (prime preferred hypocentre + magnitudes). The **ISC-EHB** subset gives the cleanest hypocenters. |
 | **Access** | Catalogue web service `http://www.isc.ac.uk/cgi-bin/web-db-run` (`out_format=CATCSV` or `CATQuakeML`, `request=REVIEWED`); or `ObsPy Client("ISC")`. |
-| **Selectors** | `request=COMPREHENSIVE` (full bulletin) vs `REVIEWED` (analyst-reviewed — use for training quality); `searchshape=GLOBAL\|RECT\|CIRC\|FE\|POLY`; magnitude/type filters. |
+| **Selectors** | `request=COMPREHENSIVE` (full bulletin) vs `REVIEWED` (analyst-reviewed, use for training quality); `searchshape=GLOBAL\|RECT\|CIRC\|FE\|POLY`; magnitude/type filters. |
 | **License** | Open for research with attribution (check per-product terms). |
 | **Cadence** | ~24-month lag. **Stability:** very high. |
 | **Size** | Large; ISC throttles big pulls (very large requests may be queued/emailed). |
@@ -124,7 +124,7 @@ by roughly 24 months, so it is a **training-quality** source, not a daily one.
 
 ---
 
-## 4. ISC-GEM v12.1 — the long-term homogeneous anchor
+## 4. ISC-GEM v12.1: the long-term homogeneous anchor
 
 The **Global Instrumental Earthquake Catalogue** is the catalog to use for long-term **b-value**,
 large-event recurrence, and as the **Mw-homogenization anchor** in the catalog-hygiene step (see
@@ -135,7 +135,7 @@ large-event recurrence, and as the **Mw-homogenization anchor** in the catalog-h
 | **What** | 1904–2021, M ≥ 5.5 globally (continental events down to M 5.0), **Mw-homogenized**, relocated. |
 | **Version / DOI** | **v12.1 (2025-11-27).** DOI [`10.31905/d808b825`](https://doi.org/10.31905/d808b825). |
 | **Access** | CSV (main + supplementary) + KMZ from `https://www.isc.ac.uk/iscgem/` → `download.php` (also distributed via GEM). |
-| **License** | **CC-BY-SA 3.0 (Unported)** — © International Seismological Centre & GEM Foundation. |
+| **License** | **CC-BY-SA 3.0 (Unported)**, © International Seismological Centre & GEM Foundation. |
 | **Cadence** | Versioned (annual-ish), DOI'd. **Stability:** very high. |
 | **Size** | Tens of MB CSV. |
 | **Daily feasibility** | Periodic refresh, not daily. |
@@ -147,7 +147,7 @@ large-event recurrence, and as the **Mw-homogenization anchor** in the catalog-h
 
 ---
 
-## 5. Global CMT — moment tensors and mechanism source
+## 5. Global CMT: moment tensors and mechanism source
 
 **Centroid moment tensors** for essentially all M ≳ 5 global events since 1976: focal mechanism, Mw,
 nodal planes, P/T axes. The source of mechanism and stress features (see [[Data-Types-and-Features]]
@@ -157,7 +157,7 @@ nodal planes, P/T axes. The source of mechanism and stress features (see [[Data-
 |---|---|
 | **What** | Moment tensors (Mw, nodal planes, P/T axes) for ~all M ≳ 5 events since 1976. |
 | **Access** | Download `.ndk` from `https://www.globalcmt.org/CMTfiles.html` (full historical file + monthly files since 2005 + Quick CMT). Parse natively with `obspy.read_events(...)` (module `obspy.io.ndk`). |
-| **Format** | NDK — ASCII, 5 lines × 80 chars per event. |
+| **Format** | NDK, ASCII, 5 lines × 80 chars per event. |
 | **License** | Free for research with citation (Dziewonski et al. 1981; Ekström et al. 2012). |
 | **Cadence** | Monthly batch + near-real-time Quick CMT. **Stability:** high. |
 | **Size** | Tens of MB. |
@@ -171,7 +171,7 @@ mt = cat[0].focal_mechanisms[0].moment_tensor.tensor   # mrr, mtt, mpp, mrt, mrp
 
 ---
 
-## 6. EMSC SeismicPortal — independent real-time cross-check
+## 6. EMSC SeismicPortal: independent real-time cross-check
 
 The **European-Mediterranean Seismological Centre**: best for low-latency real-time and an
 **independent dedup cross-check** against ComCat (a different operator seeing the same events is the
@@ -217,16 +217,16 @@ sharpen `Mc`.
 |---|---|---|---|
 | Chile | CSN (net `C`/`C1`) | EarthScope/IRIS FDSN or ISC; GNSS at `gps.csn.uchile.cl` | Public use with **mandatory CSN attribution** (since 2019-06) |
 | California | SCEDC (`CI`), NCEDC (`BK`/`NC`) | `Client("SCEDC")`/`Client("NCEDC")`; AWS open-data `s3://scedc-pds` (`--no-sign-request`) | Open + attribution; AWS Open Data terms |
-| New Zealand | GeoNet | `https://service.geonet.org.nz/fdsnws/...`; `Client("GEONET")` | **CC-BY 3.0 NZ** — attribute "Earth Sciences New Zealand" |
+| New Zealand | GeoNet | `https://service.geonet.org.nz/fdsnws/...`; `Client("GEONET")` | **CC-BY 3.0 NZ**, attribute "Earth Sciences New Zealand" |
 | Italy | INGV ISIDe (`IV`) | `http://webservices.ingv.it/fdsnws/event/1/query`; `Client("INGV")` | CC-BY (verify version on the dataset page) |
 
 > Networks that are registration- and agreement-gated and **not freely redistributable** are used
-> for internal training quality only — never shipped in the public product or web app. The public
+> for internal training quality only, never shipped in the public product or web app. The public
 > product cites and serves only open, redistributable data.
 
 ---
 
-## 7. Slab2 — subduction geometry (highest-value static covariate)
+## 7. Slab2: subduction geometry (highest-value static covariate)
 
 The first of the **complementary global enrichers**: geophysical-context covariates joined as static
 or slowly varying spatial fields onto the forecast grid. They are ranked by expected lift, and **each
@@ -234,8 +234,8 @@ enricher's marginal information gain over a catalog-only baseline is quantified 
 before it is committed**. None substitutes for the catalog.
 
 Slab2 gives depth-to-slab, dip, strike, thickness, and interface distance for every subduction zone.
-This is what separates **interface**, **intraslab**, and **crustal** seismicity — very different
-physics and rates — and is essential for the global product's tectonic-regime conditioning.
+This is what separates **interface**, **intraslab**, and **crustal** seismicity, very different
+physics and rates, and is essential for the global product's tectonic-regime conditioning.
 
 | Field | Value |
 |---|---|
@@ -248,7 +248,7 @@ physics and rates — and is essential for the global product's tectonic-regime 
 
 ---
 
-## 8. GEM Global Active Faults — distance-to-fault and fault style
+## 8. GEM Global Active Faults: distance-to-fault and fault style
 
 A homogenized global active-fault database. Yields **distance-to-nearest-active-fault** and **fault
 style** (the model needs to know a cell is near a mapped fault, and what kind).
@@ -256,7 +256,7 @@ style** (the model needs to know a cell is near a mapped fault, and what kind).
 | Field | Value |
 |---|---|
 | **What** | Homogenized global active-fault geometry and attributes. |
-| **Access** | `github.com/GEMScienceTools/gem-global-active-faults` — GeoJSON / GeoPackage / KML / ESRI Shapefile. |
+| **Access** | `github.com/GEMScienceTools/gem-global-active-faults`, GeoJSON / GeoPackage / KML / ESRI Shapefile. |
 | **License** | CC-BY-SA 4.0 (verify repo LICENSE). |
 | **Cadence** | Versioned. **Stability:** high. |
 | **Size** | ~100s MB; loaded once. |
@@ -264,7 +264,7 @@ style** (the model needs to know a cell is near a mapped fault, and what kind).
 
 ---
 
-## 9. Bird PB2002 — plate-boundary model
+## 9. Bird PB2002: plate-boundary model
 
 The plate-tectonic frame: which plate a cell sits on, distance to the nearest plate boundary, the
 **boundary type** (subduction / transform / ridge), and the plate-pair relative velocity.
@@ -280,11 +280,11 @@ The plate-tectonic frame: which plate a cell sits on, distance to the nearest pl
 
 ---
 
-## 10. NGL GNSS / MIDAS — the strain-rate field
+## 10. NGL GNSS / MIDAS: the strain-rate field
 
 The **Nevada Geodetic Laboratory** processes more than 13,000 global GNSS stations with GipsyX.
 Interpolating station velocities yields a **strain-rate field** (dilatation, max shear, second
-invariant) that correlates with long-term seismicity rate — primarily a **background** covariate.
+invariant) that correlates with long-term seismicity rate, primarily a **background** covariate.
 
 | Field | Value |
 |---|---|
@@ -300,7 +300,7 @@ wget http://geodesy.unr.edu/velocities/midas.IGS14.txt
 wget http://geodesy.unr.edu/gps_timeseries/tenv3/IGS14/<STATION>.tenv3
 ```
 
-> A ready-made alternative is the GEM/Kreemer **GSRM** global strain-rate model — a finished strain
+> A ready-made alternative is the GEM/Kreemer **GSRM** global strain-rate model, a finished strain
 > grid that is often easier than interpolating NGL stations directly.
 
 ---
@@ -309,7 +309,7 @@ wget http://geodesy.unr.edu/gps_timeseries/tenv3/IGS14/<STATION>.tenv3
 
 Crustal **stress orientation** and **faulting regime**. Derived from focal mechanisms (Global CMT and
 regional moment tensors, §5) via stress inversion, plus the World Stress Map compilation. Yields
-rake / faulting style, P/T-axis orientation, and Coulomb stress-transfer (ΔCFS) triggering features —
+rake / faulting style, P/T-axis orientation, and Coulomb stress-transfer (ΔCFS) triggering features, 
 physically motivated but second-tier effort.
 
 | Field | Value |
@@ -332,36 +332,36 @@ physically motivated but second-tier effort.
 
 ---
 
-## 13. Tidal triggering — a physically-motivated, regularized covariate
+## 13. Tidal triggering: a physically-motivated, regularized covariate
 
-Tides are a **physically-motivated, regularized covariate** with an honestly small effect — never a
+Tides are a **physically-motivated, regularized covariate** with an honestly small effect, never a
 standalone predictor. This section states the source physics, the effect sizes by regime, and how the
 feature is computed. Tidal triggering is the most over-claimed phenomenon in popular discourse and the
 most disciplined to handle in an honest forecaster. (The *encoding* of the tidal feature into the
 model intensity is detailed in **[[Data-Types-and-Features]]** §5 and **[[Models-Classical]]**; here
 we document the underlying source.)
 
-### 13.1 The physics — two contributions, computed separately and summed
+### 13.1 The physics: two contributions, computed separately and summed
 
 Tidal stress on a fault has **two distinct contributions** that must be computed separately and
 summed:
 
-1. **Solid-Earth (body) tides** — the Moon and Sun deform the whole solid Earth, producing a
+1. **Solid-Earth (body) tides**: the Moon and Sun deform the whole solid Earth, producing a
    strain/stress field throughout the lithosphere. Dominant constituents: semidiurnal **M2**
    (12.421 h), **S2** (12.000 h); diurnal **O1** (25.819 h), **K1** (23.934 h); and the long-period
    **fortnightly Mf** (~13.66 d) and monthly **Mm**.
-2. **Ocean tidal loading (OTL)** — the redistributed weight of ocean water flexes the seabed and
+2. **Ocean tidal loading (OTL)**: the redistributed weight of ocean water flexes the seabed and
    adjacent crust. Near continental margins and on the ocean floor this can **dominate** the body
    tide. A 2 m tidal column imposes a vertical seafloor load of order
    $\rho_w g h \approx 1025 \times 9.81 \times 2 \approx 2.0\times10^{4}\ \text{Pa} \approx 20\ \text{kPa}$,
    attenuating inland and with depth. This is why **coastal/subduction thrusts** show the strongest
-   "tidal" signal — it is really *ocean-loading* stress, not body tide.
+   "tidal" signal, it is really *ocean-loading* stress, not body tide.
 
 > **Modeling consequence.** A correct tidal-stress series = body tide (tidal-potential catalog + Love
 > numbers) **+** ocean loading (global ocean-tide model convolved with elastic Green's functions).
 > Doing only the body tide underestimates the signal at coastal/subduction sites by a large factor.
 
-**Resolve to the fault — tidal Coulomb failure stress.** Form the full tidal stress tensor
+**Resolve to the fault, tidal Coulomb failure stress.** Form the full tidal stress tensor
 $\sigma_{ij}(t)$ at the hypocenter (body + OTL), then resolve it onto the fault plane with unit normal
 $\hat{n}$ and slip direction $\hat{s}$:
 
@@ -373,7 +373,7 @@ with $\mu_f \approx 0.4$ the (apparent) friction coefficient. A poroelastic vari
 with an effective $\mu' = \mu_f(1 - B)$ (Skempton coefficient $B$) for fluid-rich subduction
 interfaces.
 
-### 13.2 Why the effect is small — and where it is larger
+### 13.2 Why the effect is small: and where it is larger
 
 The decisive numbers:
 
@@ -384,11 +384,11 @@ The decisive numbers:
 | **Ratio tidal / stress-drop** | **~$10^{-3}$ to $10^{-4}$** |
 
 A tide therefore **cannot cause** an earthquake; at most it can advance or retard the timing of a
-rupture already within ~$10^{-3}$ of failure — a small minority at any instant. The
+rupture already within ~$10^{-3}$ of failure, a small minority at any instant. The
 **nucleation-duration argument** (Beeler & Lockner 2003) is the decisive one: if nucleation takes
 *longer* than a tidal period, the oscillating stress averages out and no phase preference survives.
 Lab + rate-state extrapolation put crustal nucleation on a major fault at **~1 year ≫ daily tide**, so
-daily tides should *not* strongly correlate — only the **fortnightly Mf** band, or settings with very
+daily tides should *not* strongly correlate, only the **fortnightly Mf** band, or settings with very
 short nucleation, should show a clean correlation. The signal is largest where (a) ocean loading is
 strong (margins, ridges, seafloor), (b) faults are **shallow** (less lithostatic clamping), and
 (c) the dominant tidal component aligns with the failure mode (thrust ↔ vertical ocean load; ridge
@@ -398,13 +398,13 @@ normal faults ↔ ridge-axis tension).
 
 | Study | Setting | Effect size |
 |---|---|---|
-| Tanaka, Ohtake & Sato (2002), *JGR* — DOI [`10.1029/2001JB001577`](https://doi.org/10.1029/2001JB001577) | 9,350 global M ≥ 5.5 | No correlation when lumped; **reverse (thrust) faults correlate** with tidal shear stress |
-| Cochran, Vidale & Tanaka (2004), *Science* — DOI [`10.1126/science.1103961`](https://doi.org/10.1126/science.1103961) | Shallow ocean-loaded thrusts | Rate varies by **factor ~3**; ~75% occur during encouraging stress at tides > 2 m; best at $\mu = 0.4$; chance < 1 in 10,000. **California: only ~1–2%.** |
-| Métivier et al. (2009), *EPSL* — DOI [`10.1016/j.epsl.2008.12.024`](https://doi.org/10.1016/j.epsl.2008.12.024) | 442,412 global events | ~**0.5–1.0%** rate excess at favorable phase, ~99% confidence; larger for smaller/shallower events |
-| Ide, Yabe & Tanaka (2016), *Nat. Geosci.* — DOI [`10.1038/ngeo2796`](https://doi.org/10.1038/ngeo2796) | Tidal stress vs event *size* | b-value decreases as tidal shear amplitude rises; 2004 Sumatra, 2010 Maule, 2011 Tohoku near peak. **Contested** (Hough 2018 found no lunar-phase effect for 204 M ≥ 8). |
-| Scholz, Tan & Albino (2019), *Nat. Comms* — DOI [`10.1038/s41467-019-10605-2`](https://doi.org/10.1038/s41467-019-10605-2) | Mid-ocean ridges | Phase inverts via axial magma-chamber response; clean rate-state $R/r=\exp(\Delta\mathrm{CFS}/A\sigma)$ with **no triggering threshold** |
+| Tanaka, Ohtake & Sato (2002), *JGR*, DOI [`10.1029/2001JB001577`](https://doi.org/10.1029/2001JB001577) | 9,350 global M ≥ 5.5 | No correlation when lumped; **reverse (thrust) faults correlate** with tidal shear stress |
+| Cochran, Vidale & Tanaka (2004), *Science*, DOI [`10.1126/science.1103961`](https://doi.org/10.1126/science.1103961) | Shallow ocean-loaded thrusts | Rate varies by **factor ~3**; ~75% occur during encouraging stress at tides > 2 m; best at $\mu = 0.4$; chance < 1 in 10,000. **California: only ~1–2%.** |
+| Métivier et al. (2009), *EPSL*, DOI [`10.1016/j.epsl.2008.12.024`](https://doi.org/10.1016/j.epsl.2008.12.024) | 442,412 global events | ~**0.5–1.0%** rate excess at favorable phase, ~99% confidence; larger for smaller/shallower events |
+| Ide, Yabe & Tanaka (2016), *Nat. Geosci.*, DOI [`10.1038/ngeo2796`](https://doi.org/10.1038/ngeo2796) | Tidal stress vs event *size* | b-value decreases as tidal shear amplitude rises; 2004 Sumatra, 2010 Maule, 2011 Tohoku near peak. **Contested** (Hough 2018 found no lunar-phase effect for 204 M ≥ 8). |
+| Scholz, Tan & Albino (2019), *Nat. Comms*, DOI [`10.1038/s41467-019-10605-2`](https://doi.org/10.1038/s41467-019-10605-2) | Mid-ocean ridges | Phase inverts via axial magma-chamber response; clean rate-state $R/r=\exp(\Delta\mathrm{CFS}/A\sigma)$ with **no triggering threshold** |
 
-**The much stronger, least-disputed channel is not regular earthquakes at all** — it is
+**The much stronger, least-disputed channel is not regular earthquakes at all**, it is
 **nonvolcanic tremor and slow-slip events**, which respond to the *same* ~kPa stresses far more
 strongly (exponential tremor rate, fortnightly Mf modulation used as an in-situ stressmeter;
 Rubinstein et al. 2008 DOI [`10.1126/science.1150558`](https://doi.org/10.1126/science.1150558);
@@ -429,15 +429,15 @@ forecast instant; its **rate** $\dot{S}(t_0)$; **phase** as $\sin\theta,\cos\the
 > tidal time series for a known site (e.g. Cascadia / Axial Seamount), confirm sign conventions
 > (tension- vs compression-positive) and the Green's-function reference frame (CE vs CM) match across
 > pygtide and SPOTL, then require positive **prospective** information gain (with-vs-without,
-> declustered) — never claim improvement from in-sample Schuster p-values (a large $N$ makes a tiny
+> declustered), never claim improvement from in-sample Schuster p-values (a large $N$ makes a tiny
 > effect "significant"). **License:** pygtide / SPOTL are open tools; TPXO has its own academic-use
-> terms (recorded). At coastal/subduction margins, **ocean loading dominates — skipping it is the
+> terms (recorded). At coastal/subduction margins, **ocean loading dominates, skipping it is the
 > single biggest tidal-modeling error.**
 
 ### 13.5 Honest expectation
 
 - **Most regions:** the learned coupling shrinks toward ~0, **negligible skill gain**, possibly a
-  tiny calibration improvement at the favorable phase — reported honestly, never buried.
+  tiny calibration improvement at the favorable phase, reported honestly, never buried.
 - **Shallow ocean-loaded thrust / ridge regions:** measurable but small (~few %) improvement, useful
   mostly for *calibration*, not sharpness.
 - **Regions with tremor/SSE:** the covariate can meaningfully sharpen the *slow-slip* forecast, which
@@ -454,11 +454,11 @@ credits notice is never forgotten.
 |---|---|
 | **USGS / ANSS ComCat** | Public domain (US Government work); credit USGS/ANSS. |
 | **ISC Bulletin / ISC-EHB** | Open for research with attribution. |
-| **ISC-GEM v12.1** | **CC-BY-SA 3.0** — share-alike: a redistributed derived catalog keeps CC-BY-SA + provenance. |
+| **ISC-GEM v12.1** | **CC-BY-SA 3.0**, share-alike: a redistributed derived catalog keeps CC-BY-SA + provenance. |
 | **Global CMT** | Free for research with citation (Dziewonski 1981; Ekström 2012). |
 | **EMSC SeismicPortal** | Open for research with attribution. |
 | **CSN (Chile)** | Public use with **mandatory CSN attribution** (since 2019-06). |
-| **GeoNet (NZ)** | **CC-BY 3.0 NZ** — attribute "Earth Sciences New Zealand." |
+| **GeoNet (NZ)** | **CC-BY 3.0 NZ**, attribute "Earth Sciences New Zealand." |
 | **INGV ISIDe** | CC-BY (verify exact version on the dataset page). |
 | **Slab2 / USGS** | Public domain; credit USGS. |
 | **GEM Active Faults** | CC-BY-SA 4.0 (verify repo LICENSE). |
@@ -466,7 +466,7 @@ credits notice is never forgotten.
 | **NGL GNSS / MIDAS** | Open with attribution (NGL; Blewitt et al. 2016). |
 | **TPXO ocean-tide model** | Academic-use terms (recorded). |
 
-These are **not** redistribution blockers — but the public app **must** display them. Any
+These are **not** redistribution blockers, but the public app **must** display them. Any
 agreement-gated raw files are used for internal training only and are never in the public repo or web
 app.
 
@@ -476,7 +476,7 @@ app.
 
 | Source | Cadence | Daily-inference role |
 |---|---|---|
-| USGS ComCat | Real-time | **Spine** — daily `updatedafter` delta |
+| USGS ComCat | Real-time | **Spine**, daily `updatedafter` delta |
 | EMSC SeismicPortal | Real-time + WS | Daily cross-check |
 | Global CMT (Quick CMT) | Monthly + near-RT | Mechanism on large events |
 | NGL GNSS / MIDAS | Daily–weekly | Strain-rate covariate (slow) |
@@ -519,6 +519,6 @@ faults `github.com/GEMScienceTools/gem-global-active-faults`.
 
 ---
 
-*See also:* **[[Data-Types-and-Features]]** — the record format and the feature set the model ingests ·
-**[[Pipeline]]** — how this data is cleaned, homogenized, and turned into features ·
-**[[Technical-Architecture]]** — how the global field, regime tiling, and daily job consume it.
+*See also:* **[[Data-Types-and-Features]]**, the record format and the feature set the model ingests ·
+**[[Pipeline]]**, how this data is cleaned, homogenized, and turned into features ·
+**[[Technical-Architecture]]**, how the global field, regime tiling, and daily job consume it.

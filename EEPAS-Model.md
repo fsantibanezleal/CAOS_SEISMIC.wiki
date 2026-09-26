@@ -1,7 +1,7 @@
-# EEPAS Model — Every Earthquake a Precursor According to Scale
+# EEPAS Model: Every Earthquake a Precursor According to Scale
 
 > EEPAS turns a counter-intuitive but well-documented observation into a forecast: **every
-> earthquake is, to some degree, a long-term precursor of a larger one to follow — and the bigger
+> earthquake is, to some degree, a long-term precursor of a larger one to follow, and the bigger
 > the precursor, the bigger, later, and farther the event it foreshadows.** Where
 > [Reasenberg–Jones](Reasenberg-Jones-Model) and [STEP](STEP-Model) forecast *aftershocks* on a
 > horizon of hours to days, EEPAS forecasts *future mainshocks* on a horizon of **months to years**,
@@ -10,7 +10,7 @@
 > and rate-density equations, parameter estimation, assumptions, strengths and limitations, its
 > place in operational forecasting, a structural diagram, and references.
 
-**Honest framing.** EEPAS produces a **medium-term rate density** — a smooth, bounded forecast of
+**Honest framing.** EEPAS produces a **medium-term rate density**, a smooth, bounded forecast of
 *where and at what rate* larger events are elevated, never a date, a place, or a magnitude
 certainty. It is a *forecast*, with probabilities in $(0,1)$, not a *prediction* (Jordan et al.,
 2011). It sits **outside** this product's 1-week primary window and is used as a **feature / context
@@ -42,12 +42,12 @@ source**, not a short-term core model. A single outcome neither confirms nor ref
 The aftershock models on this wiki run the clock *forward from a big event*: a mainshock occurs, and
 its aftershocks decay. EEPAS, developed by David Rhoades and Frank Evison in New Zealand, runs the
 logic the other way. They observed that minor-to-moderate earthquakes tend to **cluster in space and
-time before** a larger event — a long-term, low-level swarm-like increase in activity that
+time before** a larger event, a long-term, low-level swarm-like increase in activity that
 *precedes* the mainshock rather than following it. They called this the **precursory scale increase**,
 denoted $\Psi$ (Psi).
 
 The radical move in EEPAS is to refuse to identify *which* small events are precursors. Instead,
-**every** earthquake is treated as a precursor "according to its scale" — each event contributes a
+**every** earthquake is treated as a precursor "according to its scale", each event contributes a
 smooth bump of elevated probability for a larger future event, with the bump's magnitude, timing,
 and footprint all scaled to the precursor's own size. Summing these contributions over the whole
 recent catalog produces a forecast of where larger events are now more likely over the coming
@@ -58,7 +58,7 @@ the international **CSEP** forecasting experiments, where it has demonstrated ge
 significant medium-term forecasting skill in **New Zealand, Japan, California, and Italy**.
 
 > **Why "according to scale" is the load-bearing phrase.** EEPAS does not need to know which
-> earthquakes are "real" precursors — an unanswerable question in real time. By scaling *every*
+> earthquakes are "real" precursors, an unanswerable question in real time. By scaling *every*
 > event's contribution and summing, it converts an unidentifiable signal into a calibratable rate
 > density. That is the conceptual trick that makes it testable.
 
@@ -76,7 +76,7 @@ events, last **longer**, and cover a **wider** area.
 
 EEPAS inverts this: observing a precursor event of magnitude $M_p$ *now*, it predicts the
 distribution of the mainshock magnitude $M_m$, the elapsed time $T_P$ until it, and the area $A$ over
-which it may occur — all as functions of $M_p$.
+which it may occur, all as functions of $M_p$.
 
 ```mermaid
 flowchart TD
@@ -107,10 +107,10 @@ each with an associated spread $\sigma_M, \sigma_T, \sigma_A$ that becomes the w
 corresponding density below.
 
 - **Magnitude** ($M_m = a_M + b_M M_p$, with $b_M = 1$). Fixing $b_M = 1$ encodes that a precursor
-  foreshadows a mainshock a roughly **constant number of magnitude units larger** than itself — the
+  foreshadows a mainshock a roughly **constant number of magnitude units larger** than itself, the
   scale-invariance at the heart of the model.
 - **Time** ($\log_{10} T_P = a_T + b_T M_p$). The precursor time grows with precursor magnitude:
-  bigger precursors anticipate events further in the future — the basis of EEPAS's months-to-years
+  bigger precursors anticipate events further in the future, the basis of EEPAS's months-to-years
   horizon.
 - **Area** ($\log_{10} A = a_A + b_A M_p$). The precursory footprint widens with precursor
   magnitude.
@@ -125,7 +125,7 @@ parameters, fit to a region's catalog.
 ## 4. The forecast rate density
 
 EEPAS assembles a **space–time–magnitude rate density** as a baseline term plus a weighted sum over
-every prior earthquake, with each event contributing a **product of three densities** — normal in
+every prior earthquake, with each event contributing a **product of three densities**, normal in
 magnitude, lognormal in elapsed time, bivariate-normal in location:
 
 $$\lambda(t, m, x, y) = \mu\, \lambda_0(m, x, y)
@@ -133,19 +133,19 @@ $$\lambda(t, m, x, y) = \mu\, \lambda_0(m, x, y)
 
 where each factor follows from the corresponding scaling relation of §3:
 
-- **$f(m \mid M_i)$ — magnitude:** a normal density with mean $a_M + b_M M_i$ and standard deviation
+- **$f(m \mid M_i)$: magnitude:** a normal density with mean $a_M + b_M M_i$ and standard deviation
   $\sigma_M$. The precursor of magnitude $M_i$ predicts a mainshock about $a_M$ units larger, smeared
   by $\sigma_M$.
-- **$g(t - t_i \mid M_i)$ — time:** a **lognormal** density in elapsed time with median
+- **$g(t - t_i \mid M_i)$: time:** a **lognormal** density in elapsed time with median
   $10^{\,a_T + b_T M_i}$ and log-standard-deviation $\sigma_T$. Lognormal (not exponential) because
-  the precursor time is positive and multiplicatively scaled — the contribution rises, peaks at the
+  the precursor time is positive and multiplicatively scaled, the contribution rises, peaks at the
   predicted lead time, and tapers, rather than decaying monotonically like an aftershock.
-- **$h(x, y \mid x_i, y_i, M_i)$ — location:** a **bivariate-normal** density centred on the
-  precursor, with variance scaling as the predicted area $A \propto 10^{\,a_A + b_A M_i}$ — bigger
+- **$h(x, y \mid x_i, y_i, M_i)$: location:** a **bivariate-normal** density centred on the
+  precursor, with variance scaling as the predicted area $A \propto 10^{\,a_A + b_A M_i}$, bigger
   precursors spread their probability over a wider footprint.
-- **$w_i$ — weight:** down-weights events that are themselves likely to be aftershocks (so the model
+- **$w_i$: weight:** down-weights events that are themselves likely to be aftershocks (so the model
   forecasts *future* mainshocks, not the decay of past ones), and normalizes the contributions.
-- **$\mu\, \lambda_0(m, x, y)$ — baseline:** a mixing term that blends EEPAS with a time-invariant
+- **$\mu\, \lambda_0(m, x, y)$: baseline:** a mixing term that blends EEPAS with a time-invariant
   baseline (a Proximity-to-Past-Earthquakes / smoothed-seismicity model). $\mu$ is the mixing weight
   between the precursory signal and the baseline.
 
@@ -155,12 +155,12 @@ events that *follow* a trigger; EEPAS uses a **lognormal** that *rises to a peak
 precursor lead time, forecasting events that the precursor *anticipates*. That single difference is
 what makes EEPAS a medium-term anticipatory model rather than a short-term reactive one.
 
-> **Honest caveat — pin the constants, trust the structure.** The published EEPAS density constants
+> **Honest caveat, pin the constants, trust the structure.** The published EEPAS density constants
 > contain **known typos across papers**, acknowledged by the authors, and reference implementations
 > differ slightly in detail. If EEPAS is used in practice, **pin the exact constants and
 > normalizations to a reference implementation** (pyCSEP / floatCSEP) rather than transcribing them
-> from any single paper. The **structure** above — baseline plus a weighted sum of
-> normal × lognormal × bivariate-normal contributions — is the load-bearing, well-established part.
+> from any single paper. The **structure** above, baseline plus a weighted sum of
+> normal × lognormal × bivariate-normal contributions, is the load-bearing, well-established part.
 
 ---
 
@@ -173,7 +173,7 @@ what makes EEPAS a medium-term anticipatory model rather than a short-term react
 
   $$\ln L = \sum_i \ln \lambda(t_i, m_i, x_i, y_i) \;-\; \int \lambda(t, m, x, y)\, dt\, dm\, dx\, dy,$$
 
-  over a region's catalog above a completeness magnitude $M_c$ — the same likelihood form used for
+  over a region's catalog above a completeness magnitude $M_c$, the same likelihood form used for
   every point-process model in this stack ([[Methodology-History]]). The compensator (integral) term
   is what calibrates the density.
 - **Mixing weight $\mu$:** fit jointly, controlling how much weight the precursory signal carries
@@ -200,7 +200,7 @@ what makes EEPAS a medium-term anticipatory model rather than a short-term react
 | Aftershocks can be **down-weighted** cleanly via $w_i$. | Imperfect declustering leaks aftershock signal into the "precursor" sum. |
 
 The honest limitation is **horizon**: EEPAS forecasts months to years ahead, so it cannot answer the
-short-term "tomorrow" question at all — and its medium-term skill, while real and CSEP-verified, is
+short-term "tomorrow" question at all, and its medium-term skill, while real and CSEP-verified, is
 modest and best realized in a multi-year evaluation, not a single forecast.
 
 ---
@@ -211,22 +211,22 @@ modest and best realized in a multi-year evaluation, not a single forecast.
 
 **Strengths**
 
-- **Anticipatory, not reactive** — the only model in this family that forecasts *future mainshocks*
+- **Anticipatory, not reactive**: the only model in this family that forecasts *future mainshocks*
   from precursors, complementing the aftershock-focused R–J/STEP/ETAS.
-- **No precursor identification required** — treating every event as a scaled precursor sidesteps
+- **No precursor identification required**: treating every event as a scaled precursor sidesteps
   the unanswerable "is *this* a foreshock?" question and yields a calibratable density.
-- **CSEP-verified skill** — demonstrated, statistically significant medium-term forecasting skill in
+- **CSEP-verified skill**: demonstrated, statistically significant medium-term forecasting skill in
   New Zealand, Japan, California, and Italy.
-- **Smooth and bounded** — a rate-density surface, naturally combinable with other models in an
+- **Smooth and bounded**: a rate-density surface, naturally combinable with other models in an
   ensemble or as a feature.
 
 **Limitations**
 
-- **Medium-term only** — months-to-years horizon; **outside this product's 1-week core window**.
-- **Modest skill** — real but not large; meaningful only over long evaluation periods.
-- **Constant fragility** — published constants have documented typos; must be pinned to a reference
+- **Medium-term only**: months-to-years horizon; **outside this product's 1-week core window**.
+- **Modest skill**: real but not large; meaningful only over long evaluation periods.
+- **Constant fragility**: published constants have documented typos; must be pinned to a reference
   implementation.
-- **Region-specific** — scaling constants do not transfer between tectonic settings without
+- **Region-specific**: scaling constants do not transfer between tectonic settings without
   refitting.
 
 ---
@@ -238,10 +238,10 @@ modest and best realized in a multi-year evaluation, not a single forecast.
 EEPAS occupies a distinct niche in the operational landscape:
 
 - It is a **medium-term complement** to the short-term aftershock systems. Operational forecasting
-  spans horizons — hours/days (aftershocks: R–J, STEP, ETAS) up to months/years (background and
+  spans horizons, hours/days (aftershocks: R–J, STEP, ETAS) up to months/years (background and
   precursory: EEPAS, smoothed seismicity, renewal). EEPAS supplies the medium-term layer.
 - It has been a **standing participant in CSEP** forecasting experiments across multiple regions,
-  one of the few medium-term models with prospectively-tested skill — which is what distinguishes it
+  one of the few medium-term models with prospectively-tested skill, which is what distinguishes it
   from the discredited precursor schemes (AMR, LURR, RTL) discussed in [[Models-Classical]] §10. The
   difference is that EEPAS makes a **smooth, fully-specified, testable rate density** rather than an
   alarm, and it has been scored honestly and passed.
@@ -249,7 +249,7 @@ EEPAS occupies a distinct niche in the operational landscape:
   and a smoothed-seismicity background, each model carrying the horizon it forecasts best.
 
 > EEPAS is the standing example, in this product's reference set, that a *precursory* idea can be
-> made honest and operational — by refusing to identify precursors, building a smooth testable
+> made honest and operational, by refusing to identify precursors, building a smooth testable
 > density, and submitting it to prospective CSEP scoring rather than declaring alarms.
 
 ---
@@ -258,19 +258,19 @@ EEPAS occupies a distinct niche in the operational landscape:
 
 ## 9. Worked illustration
 
-*Illustrative only — schematic numbers, not a forecast.*
+*Illustrative only, schematic numbers, not a forecast.*
 
 Suppose a single precursor event of magnitude $M_p = 4.5$ is observed, and (for illustration) the
 fitted scaling gives $a_M = 1.0$ (so $M_m = 1.0 + M_p$), $a_T = 0.5,\ b_T = 0.3$, and a region-scaled
 area constant. EEPAS then contributes:
 
-1. **Magnitude:** a normal density centred at $M_m = 1.0 + 4.5 = 5.5$, smeared by $\sigma_M$ — i.e.
+1. **Magnitude:** a normal density centred at $M_m = 1.0 + 4.5 = 5.5$, smeared by $\sigma_M$: i.e.
    this precursor most strongly elevates the probability of an $\approx M\,5.5$ future event.
 2. **Time:** a lognormal in elapsed time with median $10^{\,0.5 + 0.3 \times 4.5} = 10^{1.85}
-   \approx 71$ days — the contribution rises toward a peak around two-to-three months out, then
+   \approx 71$ days, the contribution rises toward a peak around two-to-three months out, then
    tapers. (A larger precursor would push the peak years out.)
 3. **Location:** a bivariate-normal centred on the precursor, with a footprint set by the
-   area-scaling constant — wider for larger precursors.
+   area-scaling constant, wider for larger precursors.
 4. **Sum and baseline:** this one bump is added to the contributions of *every* other recent event,
    plus the smoothed-seismicity baseline $\mu\,\lambda_0$, producing the full medium-term rate
    density over the region.
@@ -278,7 +278,7 @@ area constant. EEPAS then contributes:
 No single bump is a forecast; the **sum over the whole catalog** is. The map that results is a smooth
 field of medium-term elevated probability, brightest where recent moderate events cluster.
 
-> **Read it honestly.** A region showing elevated medium-term rate is *more likely*, not *due* — the
+> **Read it honestly.** A region showing elevated medium-term rate is *more likely*, not *due*, the
 > density is scored over many regions and years (see [[Evaluation-and-Tests]]), never read as a
 > countdown for one place.
 
@@ -299,9 +299,9 @@ core forecaster (see [[Models-Employed]] and [[Methodology-History]]):
   short-term number.
 - If EEPAS is computed, its **constants are pinned to a reference implementation** (pyCSEP /
   floatCSEP) rather than transcribed from papers, per the documented-typo caveat, and refit to the
-  operating region — never reused across tectonic settings.
+  operating region, never reused across tectonic settings.
 - Any EEPAS contribution is **CSEP-scored** ([[Evaluation-and-Tests]]) before it can influence a
-  public number, and the output is always a bounded, calibrated rate density — never an alarm. See
+  public number, and the output is always a bounded, calibrated rate density, never an alarm. See
   **[[Honest-Limits]]**.
 
 ---

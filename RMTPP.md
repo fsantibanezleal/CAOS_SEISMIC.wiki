@@ -1,17 +1,17 @@
-# RMTPP — Recurrent Marked Temporal Point Process (Du et al., 2016)
+# RMTPP: Recurrent Marked Temporal Point Process (Du et al., 2016)
 
-> **One topic, in depth.** RMTPP is the first of the neural temporal point processes — the model that
+> **One topic, in depth.** RMTPP is the first of the neural temporal point processes, the model that
 > replaced a hand-designed Hawkes triggering kernel with a **recurrent neural network** that learns the
 > history representation, while keeping the [point-process log-likelihood](Temporal-Point-Processes)
 > as its training objective. This page derives its conditional intensity, explains the design choices,
 > works the likelihood, and gives an honest account of its (limited) relevance to seismic forecasting.
 
 **Honest framing up front (read before the math).** RMTPP was introduced and validated on
-**non-seismic** event streams — financial transactions, electronic health records, taxi trips,
+**non-seismic** event streams, financial transactions, electronic health records, taxi trips,
 social-media and music-listening logs. It is a foundational architecture, not a seismic forecaster.
 Its accuracy gains on those domains **do not automatically transfer to earthquakes**: in rigorous,
 prospective CSEP-style testing on earthquake catalogs, no neural point process has robustly beaten a
-well-fit ETAS as of 2026 (see [Models — ML §4](Models-ML)). RMTPP appears here because it is the
+well-fit ETAS as of 2026 (see [Models, ML §4](Models-ML)). RMTPP appears here because it is the
 conceptual root of [Neural Hawkes](Neural-Hawkes-Process) and
 [Transformer Hawkes](Transformer-Hawkes-Process), and because understanding *why* its intensity form
 is restrictive motivates the models that followed.
@@ -27,7 +27,7 @@ is restrictive motivates the models that followed.
 5. [Closed-form next-event density and prediction](#5-density)
 6. [Parameter estimation and practicalities](#6-estimation)
 7. [Strengths](#7-strengths)
-8. [Limitations — and why they matter for seismicity](#8-limitations)
+8. [Limitations: and why they matter for seismicity](#8-limitations)
 9. [Role in operational earthquake forecasting](#9-oef)
 10. [Worked illustration](#10-worked)
 11. [References](#references)
@@ -40,13 +40,13 @@ is restrictive motivates the models that followed.
 
 A classical Hawkes / ETAS process specifies its triggering kernel by hand: each past event adds a
 fixed-shape decaying "kick" to the intensity (Omori–Utsu in time, Utsu productivity in magnitude).
-That is powerful but rigid — the *functional form* of how history influences the future is decided in
+That is powerful but rigid, the *functional form* of how history influences the future is decided in
 advance by the modeller.
 
 **Du et al. (2016)** asked: what if a neural network *learns* how history maps to the future intensity,
 instead of us prescribing kernels? Their **Recurrent Marked Temporal Point Process (RMTPP)** feeds the
-sequence of past events — each carrying a **mark** (a categorical/continuous label; for seismicity,
-magnitude and location) and an inter-event time — through a recurrent neural network. The RNN compresses
+sequence of past events, each carrying a **mark** (a categorical/continuous label; for seismicity,
+magnitude and location) and an inter-event time, through a recurrent neural network. The RNN compresses
 the entire history into a fixed-length hidden vector $h_j$, and the intensity for the time *until the
 next event* is read out from $h_j$ plus an explicit elapsed-time term.
 
@@ -91,7 +91,7 @@ flowchart LR
 
 The hidden state $h_j$ is held fixed *between* events $j$ and $j+1$; only the explicit elapsed-time
 term varies the intensity over that interval. This is the design decision that makes the next-event
-density closed-form (§5) — and also the source of RMTPP's main limitation (§8).
+density closed-form (§5), and also the source of RMTPP's main limitation (§8).
 
 ---
 
@@ -99,27 +99,27 @@ density closed-form (§5) — and also the source of RMTPP's main limitation (§
 
 ## 3. The conditional intensity
 
-Between the $j$-th and $(j{+}1)$-th events — i.e. for $t \in (t_j, t_{j+1}]$ — RMTPP defines the
+Between the $j$-th and $(j{+}1)$-th events, i.e. for $t \in (t_j, t_{j+1}]$, RMTPP defines the
 conditional intensity as
 
 $$\boxed{\;\lambda^*(t) = \exp\!\big(\mathbf{v}^{\top} h_j + w\,(t - t_j) + b\big)\;}$$
 
 Term by term:
 
-- $\mathbf{v}^{\top} h_j$ — the **history contribution**: a learned linear projection of the RNN
+- $\mathbf{v}^{\top} h_j$: the **history contribution**: a learned linear projection of the RNN
   summary $h_j$. This sets the intensity *level* right after event $j$ and carries all marked history
   (magnitudes, locations, gaps).
-- $w\,(t - t_j)$ — the **current-influence / elapsed-time term**: a single scalar $w$ multiplying the
+- $w\,(t - t_j)$: the **current-influence / elapsed-time term**: a single scalar $w$ multiplying the
   time since the last event. With $w < 0$ the intensity **decays** as time passes (an Omori-like
   relaxation toward background); with $w > 0$ it grows; with $w = 0$ it is flat (a memoryless,
   homogeneous-Poisson segment). The sign and size of $w$ are *learned*, not prescribed.
-- $b$ — a **base** log-intensity offset.
+- $b$: a **base** log-intensity offset.
 - The outer $\exp(\cdot)$ guarantees $\lambda^*(t) \ge 0$ as any intensity must (cf. the
   [non-negativity requirement](Temporal-Point-Processes)).
 
 The crucial structural fact: $h_j$ is **constant** over the interval, so the **only** time-variation
 of $\log\lambda^*(t)$ within an interval is the linear term $w(t - t_j)$. Hence $\lambda^*(t)$ is a
-**log-linear (i.e. exponential) function of elapsed time** between events — *monotone* over each
+**log-linear (i.e. exponential) function of elapsed time** between events, *monotone* over each
 interval. This is exactly the property that yields a tractable likelihood but also restricts the shapes
 RMTPP can represent (§8).
 
@@ -144,14 +144,14 @@ $$\int_{t_j}^{t_{j+1}} \lambda^*(\tau)\,d\tau
 = \frac{1}{w}\Big(e^{\mathbf{v}^{\top}h_j + w(t_{j+1}-t_j) + b} - e^{\mathbf{v}^{\top}h_j + b}\Big).$$
 
 Summing these interval integrals gives the full survival penalty with **no Monte-Carlo approximation**
-— a notable practical advantage over later neural TPPs whose compensators must be numerically
+, a notable practical advantage over later neural TPPs whose compensators must be numerically
 integrated. The mark term is a standard cross-entropy from the softmax readout (categorical marks); for
 a continuous mark like magnitude one substitutes an appropriate density (in a seismic adaptation, a
-Gutenberg–Richter-style $f(m)$ — see [Temporal Point Processes §5](Temporal-Point-Processes)).
+Gutenberg–Richter-style $f(m)$, see [Temporal Point Processes §5](Temporal-Point-Processes)).
 
 The presence of the **compensator** is what keeps RMTPP a genuine *probabilistic* model rather than a
 regressor: it penalizes high intensity where no event occurred, which is exactly what makes the output
-calibratable — the dividing line emphasized throughout [Models — ML](Models-ML).
+calibratable, the dividing line emphasized throughout [Models, ML](Models-ML).
 
 ---
 
@@ -169,7 +169,7 @@ $$f^*(t) = \lambda^*(t)\,\exp\!\left(-\int_{t_j}^{t}\lambda^*(\tau)\,d\tau\right
 The **expected time to the next event** is then $\hat t_{j+1} = \int_{t_j}^{\infty} t\,f^*(t)\,dt$,
 which RMTPP evaluates by numerical integration of this closed-form density. The **next mark** is
 predicted from the softmax readout. The probability of **at least one event** within a horizon $H$ is
-$1 - \exp(-\int_{t_j}^{t_j+H}\lambda^*\,d\tau)$, using the closed-form compensator above — the same
+$1 - \exp(-\int_{t_j}^{t_j+H}\lambda^*\,d\tau)$, using the closed-form compensator above, the same
 exceedance shape the product publishes.
 
 ---
@@ -186,9 +186,9 @@ exceedance shape the product publishes.
 - **Sequence handling.** Long catalogs are processed in truncated-BPTT windows; the hidden state
   carries context across windows.
 - **Regularization / data hunger.** Like all neural TPPs, RMTPP needs many sequences to fit without
-  overfitting — a binding constraint for seismicity, where the number of *effectively independent*
+  overfitting, a binding constraint for seismicity, where the number of *effectively independent*
   large sequences is small (the central lesson of the DeVries–Mignan episode; see
-  [Models — ML §5](Models-ML)). The product's guardrail is that any neural model must clear ETAS in a
+  [Models, ML §5](Models-ML)). The product's guardrail is that any neural model must clear ETAS in a
   **strictly temporal, prospective** CSEP harness before it can ship.
 
 ---
@@ -201,7 +201,7 @@ exceedance shape the product publishes.
   drives the future rate, in principle capturing dependencies ETAS's fixed kernels cannot.
 - **Joint timing + mark model.** Time-to-next-event and next-mark are learned together, sharing $h_j$.
 - **Closed-form likelihood and density.** The frozen-$h_j$ design makes the compensator and the
-  next-event density analytic — fast, exact training with no Monte-Carlo compensator.
+  next-event density analytic, fast, exact training with no Monte-Carlo compensator.
 - **General-purpose.** The same architecture handles any marked stream; seismicity is just one
   instantiation (with magnitude/location marks).
 
@@ -209,15 +209,15 @@ exceedance shape the product publishes.
 
 <a name="8-limitations"></a>
 
-## 8. Limitations — and why they matter for seismicity
+## 8. Limitations: and why they matter for seismicity
 
 - **Monotone intra-interval intensity.** With $h_j$ frozen between events, $\log\lambda^*(t)$ is
   *linear* in elapsed time, so $\lambda^*$ can only rise or fall **monotonically** within an interval.
-  Real seismic relaxation after a mainshock — and especially **non-monotone** dynamics like a delayed
-  secondary surge — is not representable inside a single interval. This is the specific rigidity that
+  Real seismic relaxation after a mainshock, and especially **non-monotone** dynamics like a delayed
+  secondary surge, is not representable inside a single interval. This is the specific rigidity that
   [Neural Hawkes](Neural-Hawkes-Process) relaxes with a continuously evolving (LSTM) state.
 - **Single-vector history bottleneck.** The whole past is compressed into one fixed-length $h_j$; very
-  long-range or cross-fault dependencies can be lost to RNN memory decay — the gap
+  long-range or cross-fault dependencies can be lost to RNN memory decay, the gap
   [Transformer Hawkes](Transformer-Hawkes-Process) addresses with self-attention.
 - **No explicit spatial kernel.** RMTPP is fundamentally a *temporal*, *categorically*-marked model.
   Seismic forecasting needs a genuine spatial density; adapting RMTPP to space requires bolting on a
@@ -226,11 +226,11 @@ exceedance shape the product publishes.
   stability constraint unless added by hand. A purely learned RMTPP has no guarantee of the subcritical
   behaviour ETAS enforces.
 - **Validated off-domain.** Its reported wins are on retail/EHR/social streams. **Gains do not
-  auto-transfer to earthquakes** — the headline caveat of this entire model family. On earthquake
+  auto-transfer to earthquakes**, the headline caveat of this entire model family. On earthquake
   catalogs under fair temporal splits, neural TPPs have not robustly beaten ETAS.
 
 > **Net assessment for this product.** RMTPP is studied as the conceptual ancestor and as a baseline
-> in the neural-challenger research track — never as a default forecaster. Any version of it reaches
+> in the neural-challenger research track, never as a default forecaster. Any version of it reaches
 > the public map only behind the same hard gate as every neural model: a prospective CSEP win over a
 > well-fit ETAS, plus a passing calibration / reliability diagram.
 
@@ -243,8 +243,8 @@ exceedance shape the product publishes.
 RMTPP itself has **no operational role** in CAOS_SEISMIC. Its role is *conceptual and
 methodological*:
 
-- It establishes the template — *a neural network parameterizing a conditional intensity, trained on
-  the point-process log-likelihood* — that the product's gated neural challenger follows, but with a
+- It establishes the template: *a neural network parameterizing a conditional intensity, trained on
+  the point-process log-likelihood*, that the product's gated neural challenger follows, but with a
   **Hawkes inductive bias** (additive background + summed triggering) and **explicit magnitude
   modeling** that plain RMTPP lacks.
 - Its closed-form compensator is a useful property to inherit where possible (cheap, exact training).
@@ -269,7 +269,7 @@ $b = 0$ and a learned decay $w = -0.5\,\text{day}^{-1}$. The intensity at elapse
 $$\lambda^*(t_j + s) = e^{-2.0 - 0.5 s} \quad [\text{events/day}].$$
 
 So immediately after the event ($s=0$) the rate is $e^{-2.0} \approx 0.135$/day and it relaxes toward
-zero — a learned, Omori-flavoured decay (here monotone, by construction). The probability of **at least
+zero, a learned, Omori-flavoured decay (here monotone, by construction). The probability of **at least
 one** further event within the next $H = 2$ days uses the closed-form compensator:
 
 $$\Lambda = \int_0^{2} e^{-2.0 - 0.5 s}\,ds
@@ -280,9 +280,9 @@ $$\Lambda = \int_0^{2} e^{-2.0 - 0.5 s}\,ds
 $$P(\ge 1 \text{ event in 2 days}) = 1 - e^{-0.171} \approx 15.7\%.$$
 
 Two points. First, the entire forecast came from one scalar elapsed-time term and one frozen history
-vector — illustrating both the elegance and the rigidity of RMTPP: within this interval the rate can
+vector, illustrating both the elegance and the rigidity of RMTPP: within this interval the rate can
 only decay monotonically. Second, this is still a *rate-based, bounded probability* with a survival
-penalty — an honest forecast, not a prediction that an event *will* occur. If no event happens in the
+penalty, an honest forecast, not a prediction that an event *will* occur. If no event happens in the
 two days, the ~16% forecast was not refuted.
 
 ---
@@ -315,4 +315,4 @@ two days, the ~16% forecast was not refuted.
 
 *See also: [Temporal Point Processes](Temporal-Point-Processes) ·
 [Neural Hawkes Process](Neural-Hawkes-Process) · [Transformer Hawkes Process](Transformer-Hawkes-Process) ·
-[Models — ML](Models-ML) · [Models — Classical](Models-Classical) · [[Honest-Limits]].*
+[Models, ML](Models-ML) · [Models, Classical](Models-Classical) · [[Honest-Limits]].*

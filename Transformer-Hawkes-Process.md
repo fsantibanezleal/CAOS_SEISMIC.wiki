@@ -1,4 +1,4 @@
-# Transformer Hawkes Process — self-attentive intensity (Zuo et al., 2020)
+# Transformer Hawkes Process: self-attentive intensity (Zuo et al., 2020)
 
 > **One topic, in depth.** The Transformer Hawkes Process (THP) replaces the *recurrence* of
 > [RMTPP](RMTPP) and the [Neural Hawkes Process](Neural-Hawkes-Process) with **self-attention**: the
@@ -12,8 +12,8 @@ introduced and validated on **non-seismic** event-sequence benchmarks (social-me
 electronic health records, financial and synthetic streams). They report better log-likelihood than
 RMTPP/NHP *on those domains*. Those wins **do not automatically transfer to earthquakes**: in
 rigorous, prospective, CSEP-style testing on earthquake catalogs, self-attentive neural point
-processes — like every neural TPP — have not robustly beaten a well-fit ETAS as of 2026 (see
-[Models — ML §4](Models-ML)). THP is documented here as the most principled neural-forecasting option
+processes, like every neural TPP, have not robustly beaten a well-fit ETAS as of 2026 (see
+[Models, ML §4](Models-ML)). THP is documented here as the most principled neural-forecasting option
 to study (it *is* a point process, and its attention can in principle model long-range / cross-fault
 dependencies), not as a shipping capability.
 
@@ -33,7 +33,7 @@ dependencies), not as a shipping capability.
 5. [The likelihood and training](#5-likelihood)
 6. [Parameter estimation and practicalities](#6-estimation)
 7. [Strengths](#7-strengths)
-8. [Limitations — and why they matter for seismicity](#8-limitations)
+8. [Limitations: and why they matter for seismicity](#8-limitations)
 9. [Role in operational earthquake forecasting](#9-oef)
 10. [Worked illustration](#10-worked)
 11. [References](#references)
@@ -46,7 +46,7 @@ dependencies), not as a shipping capability.
 
 Recurrent neural TPPs ([RMTPP](RMTPP), [Neural Hawkes](Neural-Hawkes-Process)) push the entire history
 through a single evolving hidden state. Information from a distant, important event (say a large
-mainshock weeks ago) must survive every intervening update to still influence the present — and
+mainshock weeks ago) must survive every intervening update to still influence the present, and
 recurrent memory decays. This is the well-known long-range bottleneck of RNNs.
 
 **Zuo et al. (2020)** apply the Transformer's solution: **self-attention**. Each event attends
@@ -67,7 +67,7 @@ benchmarks.
 ## 2. Temporal encoding of event times
 
 A Transformer is permutation-invariant; it has no inherent notion of *when* events happened. THP injects
-time with a **temporal positional encoding** — a deterministic, sinusoidal map of each event time
+time with a **temporal positional encoding**, a deterministic, sinusoidal map of each event time
 $t_i$ to a vector $\mathbf{z}(t_i) \in \mathbb{R}^{d}$, analogous to the Transformer's positional
 encoding but using the *continuous timestamp* rather than the integer position:
 
@@ -79,7 +79,7 @@ $$\big[\mathbf{z}(t_i)\big]_{j} =
 
 This encoding is **added to** the event's mark embedding (magnitude/location embedding, in a seismic
 adaptation) to form the input token for event $i$. Encoding the *actual time* (not just order) is what
-lets the model reason about inter-event durations — essential for an Omori-like decay, where *how long
+lets the model reason about inter-event durations, essential for an Omori-like decay, where *how long
 ago* a mainshock occurred is what matters.
 
 ---
@@ -95,9 +95,9 @@ forms the attention output
 $$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}} + M\right) V,$$
 
 where $d_k$ is the key dimension and $M$ is a **causal mask** ($M_{ij} = -\infty$ for $j \ge i$) that
-forbids an event from attending to itself or the future — enforcing the point-process requirement that
+forbids an event from attending to itself or the future, enforcing the point-process requirement that
 the intensity at event $i$ depends only on the **strict history** $\mathcal{H}_{t_i}$. (Without this
-mask the model would leak future information, the cardinal sin of [Models — ML](Models-ML).) Multiple
+mask the model would leak future information, the cardinal sin of [Models, ML](Models-ML).) Multiple
 heads are concatenated and passed through a position-wise feed-forward network with residual
 connections and layer normalization, as in a standard Transformer encoder, producing a hidden
 representation $h(t_i)$ for each event that summarizes the whole causal history.
@@ -109,7 +109,7 @@ flowchart TB
     end
     T1 --> ATT["Masked multi-head<br/>self-attention<br/>softmax(QKᵀ/√d_k + M) V"]
     ATT --> FFN["Feed-forward + residual + LayerNorm"]
-    FFN --> H["h(t_i) — causal history summary"]
+    FFN --> H["h(t_i), causal history summary"]
     H --> INT["λ*(t) = softplus( α·(t−t_i)/t_i + wᵀh(t_i) + b )"]
     INT --> LL["log-likelihood: Σ log λ* − ∫ λ* dτ"]
 ```
@@ -129,12 +129,12 @@ $$\boxed{\;\lambda^*(t) = \text{softplus}\!\Big( \alpha\, \frac{t - t_i}{t_i}
 (for a multivariate / marked process, one such expression per mark $m$, with parameters
 $\alpha_m, \mathbf{w}_m, b_m$). Term by term:
 
-- $\mathbf{w}^{\top} h(t_i)$ — the **history contribution** from the attention summary; it sets the
+- $\mathbf{w}^{\top} h(t_i)$: the **history contribution** from the attention summary; it sets the
   intensity level and carries long-range dependencies via attention.
-- $\alpha\,\dfrac{t - t_i}{t_i}$ — the **continuous interpolation** term: a learned coefficient $\alpha$
+- $\alpha\,\dfrac{t - t_i}{t_i}$: the **continuous interpolation** term: a learned coefficient $\alpha$
   on the elapsed time since the last event, normalized by $t_i$. Its sign governs whether the intensity
   rises or relaxes between events (with $\alpha < 0$ giving Omori-like decay).
-- $b$ — a base offset; **softplus** keeps $\lambda^*(t) > 0$ (and, as in NHP, grows only linearly for
+- $b$: a base offset; **softplus** keeps $\lambda^*(t) > 0$ (and, as in NHP, grows only linearly for
   large arguments, avoiding $\exp$ blow-ups).
 
 So the intensity *level and shape* are set by attention over the full history, while a simple analytic
@@ -159,7 +159,7 @@ $$\int_{t_i}^{t_{i+1}} \lambda^*(\tau)\,d\tau \approx
 \frac{t_{i+1}-t_i}{L}\sum_{\ell=1}^{L}\lambda^*(\tau_\ell), \qquad \tau_\ell \sim \mathcal{U}(t_i,t_{i+1}).$$
 
 THP also commonly adds auxiliary heads (next-time and next-mark prediction losses) to stabilize
-training, but the **point-process likelihood with its compensator** remains the core objective — the
+training, but the **point-process likelihood with its compensator** remains the core objective, the
 survival penalty that keeps the model calibratable rather than a regressor, the dividing line
 emphasized across this wiki.
 
@@ -170,15 +170,15 @@ emphasized across this wiki.
 ## 6. Parameter estimation and practicalities
 
 - **Parameters.** Mark embeddings, the attention projection matrices $W^Q, W^K, W^V$ (per head),
-  feed-forward and layer-norm weights, the intensity readout $\{\alpha, \mathbf{w}, b\}$ (per mark) —
+  feed-forward and layer-norm weights, the intensity readout $\{\alpha, \mathbf{w}, b\}$ (per mark), 
   trained end-to-end by stochastic gradient ascent on the (MC-approximated) log-likelihood.
 - **Causal masking is mandatory.** The mask $M$ must forbid attending to current/future events;
   omitting it leaks the label and invalidates every evaluation.
-- **Compute.** Self-attention is $O(n^2)$ in sequence length but fully parallel — fast to train, and
+- **Compute.** Self-attention is $O(n^2)$ in sequence length but fully parallel: fast to train, and
   cheap at inference for the daily-forecast use case.
 - **Data hunger / overfitting.** Transformers are parameter-rich and notoriously data-hungry; seismic
   catalogs offer few effectively-independent large sequences, the regime where over-parameterized
-  models overfit (the DeVries–Mignan lesson, [Models — ML §5](Models-ML)). The product's guardrails are
+  models overfit (the DeVries–Mignan lesson, [Models, ML §5](Models-ML)). The product's guardrails are
   unchanged: strictly temporal (rolling-origin) splits, trivial + ETAS baselines alongside, proper
   scoring + CSEP consistency tests, and **calibration as a release blocker**.
 
@@ -189,28 +189,28 @@ emphasized across this wiki.
 ## 7. Strengths
 
 - **Long-range dependencies without recurrence decay.** Direct attention edges let a distant mainshock
-  influence the present intensity — in principle capturing cross-fault / long-memory structure that
+  influence the present intensity, in principle capturing cross-fault / long-memory structure that
   RNN-based TPPs lose.
 - **Parallel, scalable training.** No sequential recurrence; attention is parallel across the sequence.
 - **Best neural-TPP likelihood on standard benchmarks.** THP/SAHP generally top RMTPP/NHP on
   non-seismic event-sequence log-likelihood.
 - **Principled point process.** Trained on the true likelihood with a compensator, so it yields a
-  proper, calibratable intensity — not a black-box classifier. Of the neural options, it is the most
+  proper, calibratable intensity, not a black-box classifier. Of the neural options, it is the most
   *methodologically* aligned with what forecasting requires.
 
 ---
 
 <a name="8-limitations"></a>
 
-## 8. Limitations — and why they matter for seismicity
+## 8. Limitations: and why they matter for seismicity
 
 - **Validated off-domain; gains do not auto-transfer.** THP's wins are on retail/EHR/social/synthetic
   streams. On earthquake catalogs under fair, prospective, temporal splits, self-attentive (and all)
-  neural TPPs have **not** robustly beaten ETAS (EarthquakeNPP; see [Models — ML §4](Models-ML)). This
+  neural TPPs have **not** robustly beaten ETAS (EarthquakeNPP; see [Models, ML §4](Models-ML)). This
   is the single most important caveat.
 - **Data hunger vs. scarce sequences.** Transformers want large, diverse training corpora; the supply
-  of effectively-independent large seismic sequences is small, inviting overfitting that vanishes —
-  or reverses — under honest temporal testing.
+  of effectively-independent large seismic sequences is small, inviting overfitting that vanishes, 
+  or reverses, under honest temporal testing.
 - **No native spatial kernel.** THP is a *temporal* (optionally marked) process. Seismic forecasting
   needs a continuous spatial density over $(x,y)$; bolting space on as discrete marks is crude.
 - **No built-in seismic physics.** No Omori law, no Gutenberg–Richter, no branching-ratio
@@ -237,11 +237,11 @@ emphasized across this wiki.
 THP has **no direct operational role** in CAOS_SEISMIC today. Its relevance is forward-looking:
 
 - **The principled neural backbone.** If the research track pursues a neural challenger, a THP-style
-  self-attention encoder is the most defensible history summarizer — it is itself a point process and
+  self-attention encoder is the most defensible history summarizer, it is itself a point process and
   trains on the same likelihood the product grades on, so it slots directly into the CSEP harness.
 - **Long-range / cross-fault structure** is the specific capability worth testing: whether attention
   over a long event history adds *prospective* skill over ETAS's local triggering, for some region, is
-  an open empirical question — to be answered in the harness, not asserted.
+  an open empirical question, to be answered in the harness, not asserted.
 - **A cautionary data-point.** That the strongest-likelihood neural TPP still does not beat ETAS on
   earthquakes under fair testing is exactly why the product ships an ETAS-class core and gates all
   neural work behind demonstrated prospective skill + calibration.
@@ -272,7 +272,7 @@ Evaluate:
 | 2.0 | $-1.50$ | $0.201$ |
 | 7.0 | $-3.50$ | $0.030$ |
 
-The intensity starts at ~0.40/day and relaxes smoothly — an Omori-flavoured decay whose *level* was set
+The intensity starts at ~0.40/day and relaxes smoothly, an Omori-flavoured decay whose *level* was set
 by attention over the entire history (so a large mainshock far in the past could have lifted that
 starting level through a direct attention edge, where an RNN might have forgotten it). The probability
 of **at least one** event within $H = 2$ days uses the compensator (numerically,
@@ -280,7 +280,7 @@ $\Lambda = \int_0^2 \lambda^*\,ds \approx 0.59$):
 
 $$P(\ge 1 \text{ event in 2 days}) = 1 - e^{-0.59} \approx 45\%.$$
 
-As always, this is a bounded, calibratable probability conditioned on history — never an alarm, never a
+As always, this is a bounded, calibratable probability conditioned on history, never an alarm, never a
 deterministic call. A passing reliability diagram, not a single outcome, is what would validate it.
 
 ---
@@ -310,5 +310,5 @@ deterministic call. A passing reliability diagram, not a single outcome, is what
 ---
 
 *See also: [Temporal Point Processes](Temporal-Point-Processes) · [RMTPP](RMTPP) ·
-[Neural Hawkes Process](Neural-Hawkes-Process) · [Models — ML](Models-ML) ·
-[Models — Classical](Models-Classical) · [Evaluation](Evaluation-and-Tests) · [[Honest-Limits]].*
+[Neural Hawkes Process](Neural-Hawkes-Process) · [Models, ML](Models-ML) ·
+[Models, Classical](Models-Classical) · [Evaluation](Evaluation-and-Tests) · [[Honest-Limits]].*
